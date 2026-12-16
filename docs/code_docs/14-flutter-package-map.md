@@ -84,6 +84,7 @@ launcher icons) — run it bare for a menu or pass an entry name/number.
 | `hive_flutter` | `^1.1.0` | **Wired (backing)** | Flutter init for Hive. Together they back `LocalStore` (`lib/core/storage/local_store.dart`), which opens a single `Box<String>` named `detoxo` and exposes a deliberately **simple key→JSON-string** seam (`read`/`write`/`delete`). The rest of the app never touches Hive types directly. Keys are centralised in `StoreKeys` (`app_settings`, `web_blocklist`, `app_blocklist`, `daily_limit`, `premium_dev_unlock`, `usage_daily`, `dismissed_notices`, `install_id`, …). |
 | `flutter_secure_storage` | `^10.3.1` | **Wired** | Secret partition of `LocalStore` (`readSecret`/`writeSecret`). Holds the PIN config (`StoreKeys.pinConfig`). `clearAll()` wipes both the Hive box and every secret for "Reset app data". |
 | `local_auth` | `^3.0.1` | **Wired** | Biometric / device-credential unlock for the app-lock (PIN) flow (`lib/features/access_protection/`). |
+| `local_auth_android` | `^2.0.9` | **Wired** | `AndroidAuthMessages`: the biometric prompt's own words in the app's language. Came with `local_auth` already; named so it can be imported. |
 | `crypto` | `^3.0.6` | **Wired** | Hashing the app-lock PIN before storage — `lib/features/access_protection/domain/pin_hasher.dart` (PINs are never stored in plaintext). |
 | `path` | `^1.9.1` | **Wired** | Filesystem path composition (used alongside `path_provider`). |
 | `path_provider` | `^2.1.5` | **Wired** | Resolves platform directories (e.g. for Hive init / file locations). |
@@ -113,7 +114,8 @@ launcher icons) — run it bare for a menu or pass an entry name/number.
 | `sleek_circular_slider` | `^2.1.0` | **Wired** | The Session sheet's value ring, both kinds (`core/design_system/components/session_sheet.dart`; the sheet wraps it in the slider semantics, keys and focus ring it lacks), and Today's live-session countdown gauge (`TimeLeftRing(live:)`, read-only). Re-added after the Today rebuild had dropped it with the old countdown ring. |
 | `flutter_svg` | `^2.3.0` | **Wired** (through FlutterGen's `SvgGenImage`) | Renders the spec glyphs in `assets/svg/` through `Glyph` (`components/dx_icons.dart`), §9. |
 | `cached_network_image` | — | **Removed** | Its one job, the remote-icon branch of `AppIconAvatar`, went when app icons became the device's own (the engine's installed-app scan); it took `flutter_cache_manager`, `sqflite` and `rxdart` with it. |
-| `intl` | `^0.20.2` | **Wired** (2 files) | Number/date formatting and localisation-safe strings. |
+| `intl` | `^0.20.2` | **Wired** | Number/date formatting, and the runtime behind the generated `AppLocalizations` ([32](32-localization.md)). |
+| `flutter_localizations` | SDK | **Wired** | Flutter's own widget texts (date pickers, tooltips, the back button) in our nine languages. `flutter: generate: true` + `l10n.yaml` run `gen-l10n` on every `pub get` and build. |
 
 ---
 
@@ -212,7 +214,8 @@ Re-add any of these only when something actually imports them.
   `initial_config.json`; loaded as `AppConstants.bundledPlatformsConfig` /
   `bundledInitialConfig`).
 - `assets/content/` — only the block screen's motivational quotes
-  (`motivational_quotes.json`, read natively by `overlay/QuoteBook.kt`). The five emoji-band
+  (`motivational_quotes.json` + one `motivational_quotes_<lang>.json` per language, read natively by
+  `overlay/QuoteBook.kt`). The five emoji-band
   JSONs and `mindful_timer_quotes.json` went with the unmounted emoji/quote engine
   (Frozen Glass M13; [05](05-plans-pause-conscious.md) §8).
 - `assets/images/` — no longer an asset root, only the parent of `icons/` below. Its two logo files went in Frozen Glass M12 once the splash, the

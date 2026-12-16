@@ -333,8 +333,10 @@ void main() {
     await _open(tester, content: const Text('15 min'));
     expect(tester.getSize(_track).height, 64);
     expect(tester.getSize(_knob), const Size.square(56));
-    expect(tester.widget<Text>(find.text(_title)).maxLines, 2);
-    expect(tester.widget<Text>(find.text(_message)).maxLines, 3);
+    // Never cut: the same warning runs longer in other languages, and the
+    // body scrolls.
+    expect(tester.widget<Text>(find.text(_title)).maxLines, isNull);
+    expect(tester.widget<Text>(find.text(_message)).maxLines, isNull);
     expect(tester.getSemantics(find.text(_title)), isSemantics(isHeader: true));
     final content = tester.getCenter(find.text('15 min')).dy;
     expect(content, greaterThan(tester.getBottomLeft(find.text(_message)).dy));
@@ -369,7 +371,10 @@ void main() {
       reason: 'a flat text cancel',
     );
     final before = tester.getTopLeft(cancel).dy;
-    await tester.drag(find.text('15 min'), const Offset(0, -300));
+    await tester.drag(
+      find.text('Lift the Work hours rule for a while?'),
+      const Offset(0, -300),
+    );
     await tester.pump();
     expect(tester.getTopLeft(cancel).dy, lessThan(before));
     expect(tester.takeException(), isNull);

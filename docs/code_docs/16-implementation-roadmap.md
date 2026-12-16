@@ -269,7 +269,8 @@ release.
 - **AccessibilityService use + prominent disclosure.** Google Play requires a qualifying use for
   `BIND_ACCESSIBILITY_SERVICE` **plus a prominent in-app disclosure** of what the service does with
   on-screen content. The app ships a disclosure string in
-  `android/app/src/main/res/values/strings.xml` (`accessibility_service_description`: it detects
+  `lib/l10n/app_en.arb` → `res/values*/strings_l10n.xml` (`accessibility_service_description`, in nine
+  languages: it detects
   short-form video and blocks it, "reads on-screen content only to find and block distracting
   feeds; it does not collect or transmit your screen content") and the permission funnel explains
   the grant. Keep the disclosure prominent, accurate, and shown **before** requesting the grant.
@@ -332,7 +333,7 @@ release.
 - `README.md`
 - `pubspec.yaml`
 - `tool/check_boundaries.sh`
-- `tool/dev.sh` (`t_precommit`: `design_tokens` / `widget_tokens` checks, `native_tests`)
+- `tool/dev.sh` (`t_precommit`: `design_tokens` / `widget_tokens` / `android_strings` checks, `native_tests`)
 - `test/core/design_system/`, `test/app/live_accent_test.dart`, `test/design_system_text_scale_test.dart`
 - `test/domain_test.dart`, `test/app_settings_test.dart`, `test/plans_pause_curious_test.dart`, `test/access_protection_test.dart`, `test/web_blocker_test.dart`, `test/blocklist_install_filter_test.dart`, `test/counter_style_test.dart`, `test/content_counter_test.dart`, `test/app_feedback_test.dart`
 - `lib/core/storage/local_store.dart`
@@ -345,7 +346,7 @@ release.
 - `android/app/build.gradle.kts`
 - `android/settings.gradle.kts`
 - `android/app/src/main/AndroidManifest.xml`
-- `android/app/src/main/res/values/strings.xml`
+- `android/app/src/main/res/values/strings.xml`, `res/values*/strings_l10n.xml`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/ConfigStore.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/WebBlockEngine.kt`

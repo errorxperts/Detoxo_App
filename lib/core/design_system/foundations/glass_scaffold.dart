@@ -154,7 +154,14 @@ class GlassAppBar extends StatelessWidget implements PreferredSizeWidget {
               child: Center(child: lead),
             ),
       titleSpacing: lead == null ? AppSpacing.gutter : AppSpacing.sm,
-      title: title,
+      // Shrinks rather than cuts: one line, and some languages need more of it.
+      title: title == null
+          ? null
+          : FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: title,
+            ),
       actions: [
         ...?actions,
         ...globals,

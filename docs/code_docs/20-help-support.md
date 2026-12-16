@@ -59,9 +59,9 @@ A searchable, category-grouped list of static content that mirrors
 
 - [`FaqEntry` + `FaqCategory`](../../lib/features/help/faq/domain/entities/faq_entry.dart) — the
   immutable model; `FaqCategory` order is render order.
-- [`faq_data.dart`](../../lib/features/help/faq/data/faq_data.dart) — the `kFaqEntries` list and a
-  pure, unit-testable `filterFaqs(query)` (blank query → all; else case-insensitive match on
-  question + answer).
+- [`faq_data.dart`](../../lib/features/help/faq/data/faq_data.dart) — `faqEntries(l10n)` and a
+  pure, unit-testable `filterFaqs(l10n, query)` (blank query → all; else case-insensitive match on
+  question + answer, in the language on screen).
 - [`FaqCubit`](../../lib/features/help/faq/presentation/faq_cubit.dart) — holds only the search
   query (`Cubit<String>`); the view derives the filtered/grouped list.
 - [`FaqScreen`](../../lib/features/help/faq/presentation/faq_screen.dart) — `AppSearchField` +
@@ -100,7 +100,7 @@ says the tour points it out and turns it on):
   tiles at `featureShowcaseSteps[5]` / `[6]`. `showcaseTarget(radius:)` rounds the spotlight to its target
   (`AppRadius.chip` 20 for the mode options by default; the tiles pass `AppRadius.card` 28; the
   scoped header-button target is a pill). Each step's badge shows the same spec 3D icon as the
-  widget it points at: `ShowcaseStep.image` is an `AssetGenImage`
+  widget it points at (`title` and `body` are `L10nText`, [32](32-localization.md)): `ShowcaseStep.image` is an `AssetGenImage`
   (`Assets.images.icons.iconBlockAll`, `iconConscious`, `iconPause` — the stopwatch —,
   `iconOneReel`, `iconReelCount`, `iconAppBlocker`, `iconWebBlocker` — the globe), drawn bare by `Icon3d` at 56,
   **uncropped** (the spec never crops its icons). `ShowcaseStep.accentTint` (true for the five

@@ -241,7 +241,8 @@ scale; the overlay's `setOpens` reaches the backdrop as a `QuoteWallView`.
   DateFormat.is24HourFormat)`: the device's 12/24-hour setting, a zero minute dropped on a 12-hour
   clock as Dart's `formatLocalTime` does); stats `wall_count_today` (plurals), `wall_bank`
   (mm:ss), `wall_allowance_left` (plurals), `wall_opens_today` (plurals, "Instagram opened 7 times
-  today"); `name` (§5b). All in `res/values/strings.xml`, mirrored by Dart `BlockScreenCopy`. The
+  today"); `name` (§5b). All in the generated `res/values*/strings_l10n.xml`, read in the
+  app's language ([32](32-localization.md)), from the same ARB keys as Dart `BlockScreenCopy`. The
   plan's own label (`planLabel(token, allowance)`, `"CURIOUS"` → "Conscious") is not on the wall —
   the reason line names the plan — but stays a pure file-level function for the home widgets; the
   wire token `curious` never reaches a screen, asserted natively and in Dart.
@@ -296,7 +297,8 @@ for an adult hit (never named). The art (`DxArt`) is decoded once per process fr
 `flutter_assets/assets/images/icons/`; a missing file draws nothing and never fails.
 
 **Quotes.** `QuoteBook` reads `flutter_assets/assets/content/motivational_quotes.json` (100
-quotes, `{quotes: [{quote, writer, …}]}`) once per process — the `Manrope.kt` pattern — and draws
+quotes, `{quotes: [{quote, writer, …}]}`), or `motivational_quotes_<lang>.json` in the app's language
+([32](32-localization.md); English when that file is missing), once per language — and draws
 one per wall at random, never the same twice in a row (pure `parse` / `pick`); a missing or
 unreadable file falls back to "Stay focused. The feed can wait." The overlay owns the standing
 wall's quote: an in-place rebuild of the same block (a newer payload, `onStyleChanged`) keeps it
@@ -349,7 +351,7 @@ Dart (`lib/features/blocking/block_screen/`):
 | presentation | `block_screen_style_screen.dart` | route `Routes.blockScreenStyle` = `/block-screen/style`: an ⓘ `InfoButton` in the app bar ("Shows a quote when something is blocked. It follows your app theme. Off, app and website blocks show a short message instead."); a **Show block screen** switch at the top — the hub card's own, on one `PanelGroup`, caption "For app & website blocks"; one big live preview (the user's current plan and allowance, selected as two-field records so counter ticks don't rebuild the editor) on a quiet `fill-quiet` stage, cross-fading on a theme flip; the hint "Follows your app theme"; **Try it on your phone** (disabled while off or without the grant, with the `NoticeLine` fix under it); **Options** — a `SectionHeader` over one `PanelGroup` of three flat switch rows (`_SwitchRow`, in the `GlassListTile` metrics: 56 min height, an ink-2 glyph, `label` title, `subhead` caption): Reel count today, Times opened today ("Needs Usage access"), Wait 5 seconds to go back; each row is one `MergeSemantics` node, so TalkBack reads a caption with its own switch; while the block screen is off the options fade and their switches announce as disabled (`_SwitchRow.enabled`) |
 | presentation | `widgets/block_screen_preview.dart` | Flutter mirror of the wall (public API frozen: `style`, `payload`, `height`, `compact`), drawn on a fixed board in native dp (360 × 780, or the Appearance card's 352 × 220 `compact` crop: the header, a two-line quote at `headline` size on the panel, the button row) that a `FittedBox` scales to `height`, text scaling off inside — so every size is the native one; `IgnorePointer` + `ExcludeFocus`, one `Semantics` label. The same layout as §5b on DS widgets and the generated `AppTokens`: the `bg-top → bg-bottom` ground; the ambient `RadialGradient(accent.main @ kAmb)` of radius 120 on the well; `DetoxoLogo(height: 44)` + "Detoxo" in `AppTypography.titleXl`; the 88 well (`well-from → well-to` at (−.3, −.4), radius .955) with `Icon3d(58, accentTint:)` for a mode icon — the private `_heroIcon` mirrors Kotlin's `heroIconFor`, with the same table in both tests; the quote on a `GlassContainer` panel (radius 28) in `AppTypography.title` (`maxLines` is the guard) with its writer as the uppercase `eyebrow`; the line (`body`) and meta (`subhead`) in ink-2; `GlassIconButton(Icons.home_rounded)`, `LiquidPill(tint: context.accent.main)` "Open Detoxo" and the text exits in `label` ink-2 (a locked one at 55 %). The accent is `context.accent`, the live one. The entrance plays once on the full stage — the quote fades up 10 dp over 1.2 s and the writer 0.3 s later, through `context.motion` (nothing under Reduce Motion) — and then nothing moves: no ticker, so `pumpAndSettle` returns. Switched off (`style.enabled` false) it eases over 300 ms to a 60 % greyscale — through an always-mounted `ColorFiltered`, the identity while on, so a toggle never rebuilds the wall and replays the fade-up — an **Off** `AppBadge` fades in, and the label reads "Block screen preview, off." |
 
-The plan label itself lives with the enum — `planLabel(BlockingPlan?, {allowance})` in
+The plan label itself lives with the enum — `planLabel(l10n, BlockingPlan?, {allowance})` in
 `blocking/shared/domain/entities/enums.dart` — and the dashboard status label and the Unblock
 dialog's base label delegate to it, so the wire token maps to "Conscious" in one Dart place.
 
@@ -564,7 +566,7 @@ EVO-034) and joins them onto the meta line after `WallCopy.stats` (§5b).
 `sameWall` guards the late post: if the wall moved on while the query was in
 flight, the result is dropped.
 
-Kotlin `UsageQuery.formatHm` mirrors Dart `formatHm`
+Kotlin `formatHm` (`l10n/AppStrings.kt`) mirrors Dart `formatHm`
 (`lib/core/utils/duration_format.dart`) so the same span never reads two ways
 across the process boundary; both truncate seconds rather than rounding up.
 Pinned by `UsageQueryTest`.
@@ -572,7 +574,7 @@ Pinned by `UsageQueryTest`.
 ## Source files
 
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenOverlay.kt` (`show`, `close` / `fadeOutPreview`, `detach`, the countdown and relabel)
-- `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenRenderer.kt` (payload, style spec, `planLabel`, `wallIsDark`, `build`, the button column with `addUnblock` / `fitChips`, `WallCopy` with `clockAt`)
+- `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenRenderer.kt` (payload, style spec, `wallIsDark`, `build`, the button column with `addUnblock` / `fitChips`, `WallCopy` with `clockAt`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/WallButtons.kt` (`WallButtons`: `primary` / `home` / `text` / `chip` + `select`, the press animators), `overlay/SlideToConfirmView.kt` (the wait + slide)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/QuoteWall.kt` (`QuoteWallView`, `reduceMotion`), `overlay/QuoteBook.kt` (`Quote`, `QuoteBook`), `res/drawable/ic_wall_home.xml`, `ic_dx_check.xml`, `ic_dx_chevrons_right.xml`, `assets/content/motivational_quotes.json`, `assets/images/icons/*.webp` (the 3D icons) and `detoxo_logo.png`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/FrozenGlass.kt` (the pure helpers, `DxTheme`, `DxDrawable`, `DxArt`), `overlay/AccentResolver.kt` (`resolve`, `modeOf`, `usedFraction`, `forWall`), `overlay/DxTokens.kt` (generated)
@@ -585,13 +587,13 @@ Pinned by `UsageQueryTest`.
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/DetectionConfig.kt` (`PlatformRule.platformName`, `homeTabId`), `assets/config/platforms_config.json` (`homeTabId` on Instagram's wall surfaces)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/ContentCounter.kt` (`todayCount()`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/widget/ColorMath.kt` (`blend` / `withAlpha`), `widget/WidgetBitmapRenderer.kt` (`isSystemDark`), `widget/ReelWidgetSync.kt` (`plan`), `engine/RuleEngine.kt` (`DAILY_REEL_LIMIT_ID`)
-- `android/app/src/main/res/values/strings.xml` (`wall_*`)
+- `android/app/src/main/res/values*/strings_l10n.xml` (`wall_*`, generated)
 - `android/app/src/test/kotlin/com/errorxperts/detoxo/overlay/BlockScreenGeometryTest.kt`, `FrozenGlassTest.kt`, `AccentResolverTest.kt`, `WallPolicyTest.kt`, `QuoteBookTest.kt`, `engine/UsageQueryTest.kt`, `engine/DetectionConfigTest.kt`, `widget/Fixtures.kt` (`repoFile`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt` (`BLOCK_MODES` / `THEME_MODES` whitelists on `pushSettings`)
 - `lib/features/blocking/block_screen/**`
 - `lib/features/blocking/blocking.dart`
 - `lib/features/blocking/shared/domain/entities/enums.dart` (`planLabel`, `BlockingMode.blockScreen`), `engine_event.dart` (`BlockEvent.wall`)
-- `lib/features/settings/presentation/widgets/block_mode_picker.dart` (`blockModes`, `BlockModeOptions` — the modes as selectable rows — `BlockModeTile`, `PermissionNeededRow`) and the `_BlockModeSheet` / `_BlockModeTile` wrappers in `settings_screen.dart`
+- `lib/features/settings/presentation/widgets/block_mode_picker.dart` (`blockModes(l10n)`, `BlockModeOptions` — the modes as selectable rows — `BlockModeTile`, `PermissionNeededRow`) and the `_BlockModeSheet` / `_BlockModeTile` wrappers in `settings_screen.dart`
 - `lib/features/limits/daily_limit/presentation/daily_limit_screen.dart` (the overlay-missing banner branch)
 - `lib/core/design_system/tokens/app_tokens.g.dart` (the spec tokens and palettes), `foundations/accent.dart` (`resolveAccent`, `accentIconFilter`), `components/dx_icons.dart` (`Icon3d`, `DetoxoLogo`), `components/buttons.dart` (`LiquidPill`, `GlassIconButton`), `foundations/glass_container.dart` (`GlassContainer`), `components/list_tiles.dart` (`PanelGroup`)
 - `lib/features/additional_feature/appearance/presentation/appearance_screen.dart` (`_BlockScreenSection`)

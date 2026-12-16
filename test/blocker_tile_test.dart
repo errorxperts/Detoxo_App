@@ -27,7 +27,12 @@ Future<void> _pump(
   MaterialApp(
     theme: dark ? AppTheme.dark() : AppTheme.light(),
     home: MediaQuery(
-      data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+      // The status label is bounded by a share of the screen's width: here
+      // one that fits two of these tiles.
+      data: MediaQueryData(
+        size: const Size(_tileWidth * 2 + 50, 960),
+        textScaler: TextScaler.linear(textScale),
+      ),
       child: Scaffold(
         // A scroll view, as on Today: the tile's height is never bounded.
         body: ListView(

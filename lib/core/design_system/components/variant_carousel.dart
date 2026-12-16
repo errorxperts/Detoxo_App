@@ -134,12 +134,15 @@ class _VariantCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xxs),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.tab.copyWith(
-                color: selected ? t.ink : t.ink2,
+            // Shrinks to the card, as the mode card's labels do.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: AppTypography.tab.copyWith(
+                  color: selected ? t.ink : t.ink2,
+                ),
               ),
             ),
           ],

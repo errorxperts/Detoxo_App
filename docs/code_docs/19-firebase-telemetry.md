@@ -58,12 +58,12 @@ Event and parameter names are constants in `analytics_events.dart` (`AnalyticsEv
 ### The onboarding funnel
 
 `onboarding_step { step, direction }` fires on every first-run step change.
-`step` is the `OnboardingStepId` wire token (`WELCOME` … `PERMISSIONS`);
+`step` is the `OnboardingStepId` wire token (`LANGUAGE`, `WELCOME` … `PERMISSIONS`);
 `direction` is `ENTER` (first render or a resume onto a saved step), `FORWARD` or
 `BACK`.
 
 Both halves are load-bearing rather than decorative. Without the `ENTER` event
-the first step never fires at all, so welcome→survey drop-off — the most valuable
+the first step never fires at all, so language→welcome drop-off — the most valuable
 number in the funnel — has no denominator. Without `direction`, a Back tap is the
 same `advance` call as a Next tap and inflates every step total by an unknown
 amount.

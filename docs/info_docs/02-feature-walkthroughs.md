@@ -19,32 +19,35 @@ opens the sidebar: **Daily limit**, **Appearance**, **PIN lock**, **Settings** a
 
 ## 1. First run: the setup conversation
 
-The first time you open Detoxo you'll walk through four short steps. It's a
+The first time you open Detoxo you'll walk through five short steps. It's a
 conversation, not a slideshow — most steps ask you something, and the answers
 decide what Detoxo sets up for you.
 
-1. **Take your time back** — the Detoxo logo and one line: Detoxo spots reels the
+1. **Choose your language** — English, हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી,
+   ಕನ್ನಡ or മലയാളം. Your phone's language is already picked when Detoxo has it; tap
+   another and the whole app switches at once.
+2. **Take your time back** — the Detoxo logo and one line: Detoxo spots reels the
    moment they play and pulls you back out, right inside the apps you already use.
    It blocks the reels, not the app.
-2. **A few quick things** — one question at a time: your first name
+3. **A few quick things** — one question at a time: your first name
    (optional), roughly how long you spend on reels a day (tap or drag the bars,
    or pick *Not sure*), and what matters most right now (Focus, Sleep,
    Presence, Mood or Other). Each pick moves on by itself, and answered
    questions stay just above — tap one to change it. A summary card then shows
    the rule Detoxo will start you on and your starting point.
-3. **What should Detoxo guard?** — pick the feeds to protect from the apps you
+4. **What should Detoxo guard?** — pick the feeds to protect from the apps you
    actually have installed. Instagram's Feed, Reels and Stories collapse under
    one tile, so you can be as broad or as picky as you like. You need to pick at
    least one. Below the feeds, a **Block adult content (18+)** switch turns on the
    website filter right away — the same switch as in the Web Blocker (§5).
-4. **Here's the deal** — your first rule, in your phone's own time format (for
+5. **Here's the deal** — your first rule, in your phone's own time format (for
    example *Every day from 10 PM to 7 AM*), plus a **drag dial** for your daily
    short-form time, from 15 minutes to 5 hours. Spin it to set the **daily limit**
    the Today ring fills toward (change it any time in **Settings → Daily limit**).
 
 Tap **Continue** through the questions and **Next** to move on (**Get started**
-on the last step), **Back** (top-left) to change an answer, or **Skip** (top-right) on the first two steps to jump straight
-to picking your feeds. If you skip the questions, Detoxo sets up the *30m of feed a
+on the last step), **Back** (top-left) to change an answer, or **Skip** (top-right) on the second and third steps to jump
+straight to picking your feeds. If you skip the questions, Detoxo sets up the *30m of feed a
 day* budget it shows you on the last step — you always get the rule you were
 promised.
 
@@ -683,6 +686,9 @@ Insights). It's grouped into:
 
 **General**
 
+- **Language** — the language of everything Detoxo shows, including the block screen,
+  widgets and notifications. Pick one from the list, or **Same as phone** to follow
+  your phone. It changes at once; names you gave your rules stay as they are.
 - **Appearance** — opens the Appearance screen: choose a **Theme** — **System**
   (follows your device), **Light** or **Dark** (the default). Manage the
   **reel counter** here too

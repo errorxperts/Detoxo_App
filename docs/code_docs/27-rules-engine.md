@@ -90,9 +90,10 @@ failed read can never be saved back over the real list.
   Daily Limit.
 - **Presets** (EVO-031): `RulePreset.all` is a `const` list of starter rules ("Work hours",
   "Sleep", "Dinner", "Reel budget" — `RulePreset.reelBudget`, the one a skipped onboarding survey
-  maps to). Tapping one opens the editor **pre-filled**; nothing is saved until the user confirms,
+  maps to). Its `name(l10n)` follows the app's language; a saved rule keeps the name it was saved with
+  ([32](32-localization.md)). Tapping one opens the editor **pre-filled**; nothing is saved until the user confirms,
   and a saved preset is an ordinary rule with no marker on it. A preset keeps only its `scope`
-  words ("reels and social"); its row line is `describe(TimeFormat time)`, built from the template
+  words ("reels and social"); its row line is `describe(l10n, TimeFormat time)`, built from the template
   so the hours cannot drift from what the editor opens with: `RuleSummary.days` + `time(start)–time(end)`
   + the scope ("Weekdays 9 AM–5 PM · reels and social" on a 12-hour device, "Weekdays 09:00–17:00 · …"
   on a 24-hour one), or for a limit "30m of reels a day, then blocked until midnight".
@@ -422,7 +423,7 @@ re-resolved by rule id at tap time: a rule deleted meanwhile stays deleted. Turn
 direct, with no toast. Deleting a rule stays on the editor's `ConfirmSheet`.
 
 With no rules the screen shows `EmptyState` (a still icon) followed by **Start from a preset** —
-`RulePreset.all` as one panel of rows, each subtitled `preset.describe(localTimeFormat(context))`:
+`RulePreset.all` as one panel of rows, each subtitled `preset.describe(l10n, localTimeFormat(context))`:
 the FAB is the blank-page entry point, these are the shortcut past it.
 
 **`RuleEditorScreen`** (`Routes.ruleEditor = '/rules/edit'`, `extra: RuleEditorArgs{kind, rule?}` —
@@ -482,7 +483,8 @@ the meter is disabled (`ContentCount.enabled == false`).
 `showTimePicker` honours it — picking "5:00 PM" and reading back "17:00" was a real mismatch.
 `RuleSchedule.formatHHmm` stays the storage and wire form; `RuleSummary`'s `describe` / `status` /
 `nextEvent` / `clock` take an optional `TimeFormat` and the UI passes the locale-aware one, as do
-the presets' `describe(time)`. Spans read compact through `formatHm`: a time limit is "30m a day"
+the presets' `describe(l10n, time)`. All of `RuleSummary` takes `l10n`, and `Rule.validate` returns an
+`L10nText` ([32](32-localization.md)). Spans read compact through `formatHm`: a time limit is "30m a day"
 and its status "22m of 30m".
 `formatLocalTime` drops a zero minute on a 12-hour clock ("11 PM", "7:30 AM"; checked through
 `hourFormat(of: timeOfDayFormat(...)) == HourFormat.h`, so a locale that is 24-hour by default is
@@ -584,7 +586,7 @@ document and the wire.
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt` (`pushRules`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt` (`refreshRules`, `checkRuleBoundary`, the three arms, `onAppBlocked(pkg, reason)`, `onDetected(..., ruleReason)`, `reelPayload(..., reason)`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/receivers/WatchdogJobService.kt` (`checkRuleBoundary`, `reconcileLimits`)
-- `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenRenderer.kt` (`unlocksAtMs` + the "Unlocks at" copy), `android/app/src/main/res/values/strings.xml`
+- `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenRenderer.kt` (`unlocksAtMs` + the "Unlocks at" copy), `android/app/src/main/res/values*/strings_l10n.xml`
 - `android/app/build.gradle.kts` (`org.json` test dependency)
 - `android/app/src/test/kotlin/com/errorxperts/detoxo/engine/{RuleEngineTest,LimitReconcilerTest}.kt`
 - `test/rules_calendar_test.dart`, `test/rules_engine_test.dart`, `test/rules_screen_semantics_test.dart`, `test/resume_sync_test.dart`, `test/rule_editor_test.dart`, `test/core/design_system/chip_rail_test.dart`

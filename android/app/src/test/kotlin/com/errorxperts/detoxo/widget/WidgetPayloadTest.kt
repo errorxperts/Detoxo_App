@@ -1,6 +1,7 @@
 package com.errorxperts.detoxo.widget
 
 import com.errorxperts.detoxo.l10n.EnglishStrings
+import com.errorxperts.detoxo.l10n.XmlStrings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -113,6 +114,15 @@ class WidgetPayloadTest {
         // The time left of 2 h flips one second past a minute of watch time.
         val atMinute = base.copy(watchSeconds = 4260)
         assertNotEquals(key(atMinute), key(atMinute.copy(watchSeconds = 4261)))
+    }
+
+    @Test
+    fun visibleKeyChangesWithTheLanguage() {
+        // Even on a face that shows digits only, so a switch redraws every placed widget.
+        val now = 1_791_668_400_000L
+        val p = WidgetPayload.demo(30, "dark", true, now)
+        val keys = listOf("en", "hi", "mr", "ta").map { WidgetPayload.visibleKey(XmlStrings(it), p, now, 60, false, false) }
+        assertEquals(keys.size, keys.toSet().size)
     }
 
     @Test

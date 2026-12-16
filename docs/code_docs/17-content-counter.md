@@ -311,8 +311,8 @@ the widget all read one source of truth. Keys:
 | `cc_hourly_today` | CSV of 24 longs (ms) | today's usage time per local hour — the Rhythm face's bars. Written by `recordCount` / `recordUsage` with the hour, zeroed by the shared `cc_date` rollover |
 | `cc_reel_limits` | JSON array | mirror of the `pushRules` snapshot's **reel-meter** entries only (`RuleEngine.reelMetersJson`), so Time limit can show the soonest limit with the service down. Empty until the first `pushRules` after an upgrade (`ponytail:`) |
 | `widget_payload` | JSON (IM-02, 9 keys) | the last payload `ReelWidgetSync` wrote — what every pinned widget draws (§5.2) |
-| `widget_rendered_key` | string | `WidgetPayload.visibleKey` of the last full render; an equal key skips the redraw |
-| `widget_previews_version` | long | the versionCode whose Android 15+ picker previews were published |
+| `widget_rendered_key` | string | `WidgetPayload.visibleKey` of the last full render; an equal key skips the redraw; includes the language |
+| `widget_previews` | string | `versionCode\|language` whose Android 15+ picker previews were published |
 
 > `cc_enabled` / `cc_bubble_enabled` are cached per `ContentCounterStore`
 > instance (the service gates every event on `enabled`, so the hot path never
@@ -985,7 +985,7 @@ Native (Android, `android/app/src/main/kotlin/com/errorxperts/detoxo/…`):
   `takePendingWidgetTap`, and the `pushRules` reel-limit mirror.
 - `MainActivity.kt` — `pendingWidgetTap` from the tap intent.
 - `AndroidManifest.xml` — the six widget receivers + `MidnightJobService`;
-  `res/values/strings.xml` — `widget_label_*`, `cc_widget_description`.
+  `res/values*/strings_l10n.xml` (generated, [32](32-localization.md)) — the models' words, `widget_label_*`, `cc_widget_description`.
 - `res/xml/content_counter_widget_info.xml` — widget metadata shared by all six.
 - `res/layout/content_counter_widget.xml`, `res/layout/content_counter_widget_preview.xml`
   — the `RemoteViews` host (`cc_widget_root` / `cc_widget_image`) and the static

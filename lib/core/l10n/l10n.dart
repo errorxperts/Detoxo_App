@@ -20,8 +20,8 @@ extension L10nContext on BuildContext {
   ///
   /// English when no [AppLocalizations] is above this context, so a widget
   /// pumped bare in a test (or a surface outside `MaterialApp`) shows copy
-  /// rather than throwing. `test/l10n_test.dart` pins that the real app does
-  /// provide it.
+  /// rather than throwing. `integration_test/onboarding_e2e_test.dart` pins that
+  /// the real app does provide it.
   AppLocalizations get l10n =>
       Localizations.of<AppLocalizations>(this, AppLocalizations) ?? englishL10n;
 }
@@ -41,4 +41,25 @@ extension AppLanguageLocale on AppLanguage {
     );
     return AppLanguage.fromWire(locale.languageCode);
   }
+}
+
+/// Drops the design's letter-spacing from every [Text] below when the app is
+/// not in English. Tracking suits capitals; Flutter would also put it between
+/// the joined letters of हिन्दी and cut the line that runs along their top.
+/// Android's own text engine already skips it for these scripts.
+class ScriptSpacing extends StatelessWidget {
+  const ScriptSpacing({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.applyTextStyleOverrides(
+    lineHeightScaleFactorOverride: null,
+    letterSpacingOverride: context.l10n.localeName == AppLanguage.english.wire
+        ? null
+        : 0,
+    wordSpacingOverride: null,
+    paragraphSpacingOverride: null,
+    child: child,
+  );
 }

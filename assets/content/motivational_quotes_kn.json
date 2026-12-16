@@ -1,0 +1,613 @@
+{
+  "title": "Top 100 Motivational Quotes",
+  "total": 100,
+  "categories": [
+    "Work",
+    "Success",
+    "Peace of Mind",
+    "Time Efficiency",
+    "Achievement"
+  ],
+  "quotes": [
+    {
+      "sr_no": 1,
+      "quote": "ಶ್ರೇಷ್ಠ ಕೆಲಸ ಮಾಡಲು ಇರುವ ಒಂದೇ ದಾರಿ, ನೀವು ಮಾಡುವ ಕೆಲಸವನ್ನು ಪ್ರೀತಿಸುವುದು.",
+      "writer": "Steve Jobs",
+      "category": "Work"
+    },
+    {
+      "sr_no": 2,
+      "quote": "ಕೆಲಸದಲ್ಲಿ ಸಿಗುವ ಆನಂದ ಆ ಕೆಲಸಕ್ಕೆ ಪರಿಪೂರ್ಣತೆ ತರುತ್ತದೆ.",
+      "writer": "Aristotle",
+      "category": "Work"
+    },
+    {
+      "sr_no": 3,
+      "quote": "ನೀವು ಕೆಲಸ ಮಾಡದ ಹೊರತು ಯಾವುದೂ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.",
+      "writer": "Maya Angelou",
+      "category": "Work"
+    },
+    {
+      "sr_no": 4,
+      "quote": "ಬದುಕು ಕೊಡುವ ಅತಿ ದೊಡ್ಡ ಬಹುಮಾನವೆಂದರೆ, ಮಾಡಲು ಯೋಗ್ಯವಾದ ಕೆಲಸದಲ್ಲಿ ಕಷ್ಟಪಟ್ಟು ದುಡಿಯುವ ಅವಕಾಶ.",
+      "writer": "Theodore Roosevelt",
+      "category": "Work"
+    },
+    {
+      "sr_no": 5,
+      "quote": "ಪ್ರತಿಭೆ ಎಂದರೆ ಶೇಕಡಾ ಒಂದು ಸ್ಫೂರ್ತಿ, ಶೇಕಡಾ ತೊಂಬತ್ತೊಂಬತ್ತು ಬೆವರು.",
+      "writer": "Thomas A. Edison",
+      "category": "Work"
+    },
+    {
+      "sr_no": 6,
+      "quote": "ಪ್ರತಿಭೆ ಕಷ್ಟಪಡದಿದ್ದಾಗ, ಕಠಿಣ ಪರಿಶ್ರಮ ಪ್ರತಿಭೆಯನ್ನು ಸೋಲಿಸುತ್ತದೆ.",
+      "writer": "Tim Notke",
+      "category": "Work"
+    },
+    {
+      "sr_no": 7,
+      "quote": "ನಾವು ಪದೇ ಪದೇ ಏನು ಮಾಡುತ್ತೇವೋ ಅದೇ ನಾವು. ಹಾಗಾಗಿ ಶ್ರೇಷ್ಠತೆ ಎನ್ನುವುದು ಒಂದು ಕ್ರಿಯೆಯಲ್ಲ, ಅದೊಂದು ಅಭ್ಯಾಸ.",
+      "writer": "Will Durant",
+      "category": "Work"
+    },
+    {
+      "sr_no": 8,
+      "quote": "ಒಬ್ಬ ಮನುಷ್ಯನ ಪಾಲಿಗೆ ಬೀದಿ ಗುಡಿಸುವ ಕೆಲಸ ಬಂದರೆ, ಮೈಕೆಲ್ಯಾಂಜೆಲೊ ಚಿತ್ರ ಬಿಡಿಸಿದಂತೆ, ಬೀಥೋವನ್ ಸಂಗೀತ ರಚಿಸಿದಂತೆ, ಶೇಕ್ಸ್‌ಪಿಯರ್ ಕಾವ್ಯ ಬರೆದಂತೆ ಅವನು ಬೀದಿಗಳನ್ನು ಗುಡಿಸಬೇಕು.",
+      "writer": "Martin Luther King Jr.",
+      "category": "Work"
+    },
+    {
+      "sr_no": 9,
+      "quote": "ನಿಮ್ಮ ಎಲ್ಲಾ ಯೋಚನೆಗಳನ್ನು ಕೈಯಲ್ಲಿರುವ ಕೆಲಸದ ಮೇಲೆ ಕೇಂದ್ರೀಕರಿಸಿ. ಸೂರ್ಯನ ಕಿರಣಗಳು ಒಂದೇ ಬಿಂದುವಿನಲ್ಲಿ ಸೇರುವವರೆಗೆ ಸುಡುವುದಿಲ್ಲ.",
+      "writer": "Alexander Graham Bell",
+      "category": "Work"
+    },
+    {
+      "sr_no": 10,
+      "quote": "ಕಠಿಣ ಪರಿಶ್ರಮವಿಲ್ಲದೆ ಕಳೆಯ ಹೊರತು ಬೇರೇನೂ ಬೆಳೆಯುವುದಿಲ್ಲ.",
+      "writer": "Gordon B. Hinckley",
+      "category": "Work"
+    },
+    {
+      "sr_no": 11,
+      "quote": "ಚೆನ್ನಾಗಿ ಹೇಳುವುದಕ್ಕಿಂತ ಚೆನ್ನಾಗಿ ಮಾಡುವುದು ಮೇಲು.",
+      "writer": "Benjamin Franklin",
+      "category": "Work"
+    },
+    {
+      "sr_no": 12,
+      "quote": "ಹವ್ಯಾಸಿಗಳು ಕುಳಿತು ಸ್ಫೂರ್ತಿಗಾಗಿ ಕಾಯುತ್ತಾರೆ, ಉಳಿದ ನಾವು ಎದ್ದು ಕೆಲಸಕ್ಕೆ ಹೋಗುತ್ತೇವೆ.",
+      "writer": "Stephen King",
+      "category": "Work"
+    },
+    {
+      "sr_no": 13,
+      "quote": "ಪರಿಪೂರ್ಣತೆಯನ್ನು ತಲುಪಲು ಆಗುವುದಿಲ್ಲ, ಆದರೆ ಅದರ ಬೆನ್ನು ಹತ್ತಿದರೆ ಶ್ರೇಷ್ಠತೆಯನ್ನು ಹಿಡಿಯಬಹುದು.",
+      "writer": "Vince Lombardi",
+      "category": "Work"
+    },
+    {
+      "sr_no": 14,
+      "quote": "ಶುರು ಮಾಡುವ ದಾರಿ ಎಂದರೆ ಮಾತು ನಿಲ್ಲಿಸಿ ಕೆಲಸ ಆರಂಭಿಸುವುದು.",
+      "writer": "Walt Disney",
+      "category": "Work"
+    },
+    {
+      "sr_no": 15,
+      "quote": "ದುರದೃಷ್ಟವನ್ನು ಗೆಲ್ಲುವುದು ಕಠಿಣ ಪರಿಶ್ರಮ ಒಂದೇ.",
+      "writer": "Harry Golden",
+      "category": "Work"
+    },
+    {
+      "sr_no": 16,
+      "quote": "ಗಡಿಯಾರ ನೋಡುತ್ತಾ ಕೂರಬೇಡಿ; ಅದು ಮಾಡುವುದನ್ನೇ ಮಾಡಿ. ಮುಂದೆ ಸಾಗುತ್ತಿರಿ.",
+      "writer": "Sam Levenson",
+      "category": "Work"
+    },
+    {
+      "sr_no": 17,
+      "quote": "ಯೋಜನೆಗಳು ತಕ್ಷಣ ಕಠಿಣ ಪರಿಶ್ರಮವಾಗಿ ಬದಲಾಗದಿದ್ದರೆ, ಅವು ಬರೀ ಒಳ್ಳೆಯ ಉದ್ದೇಶಗಳಷ್ಟೇ.",
+      "writer": "Peter Drucker",
+      "category": "Work"
+    },
+    {
+      "sr_no": 18,
+      "quote": "ನಾನು ಎಂದೂ ಯಶಸ್ಸಿನ ಕನಸು ಕಾಣಲಿಲ್ಲ. ಅದಕ್ಕಾಗಿ ದುಡಿದೆ.",
+      "writer": "Estée Lauder",
+      "category": "Work"
+    },
+    {
+      "sr_no": 19,
+      "quote": "ಸ್ಫೂರ್ತಿ ಎನ್ನುವುದು ಇದೆ, ಆದರೆ ಅದು ಬಂದಾಗ ನೀವು ಕೆಲಸದಲ್ಲಿ ತೊಡಗಿರಬೇಕು.",
+      "writer": "Pablo Picasso",
+      "category": "Work"
+    },
+    {
+      "sr_no": 20,
+      "quote": "ಯಾವುದೇ ವಿಷಯದ ಪರಿಣತರೂ ಒಮ್ಮೆ ಹೊಸಬರೇ ಆಗಿದ್ದರು.",
+      "writer": "Helen Hayes",
+      "category": "Work"
+    },
+    {
+      "sr_no": 21,
+      "quote": "ನಾನು ಸೋತಿಲ್ಲ. ಕೆಲಸಕ್ಕೆ ಬಾರದ 10,000 ದಾರಿಗಳನ್ನು ಕಂಡುಕೊಂಡಿದ್ದೇನೆ ಅಷ್ಟೇ.",
+      "writer": "Thomas A. Edison",
+      "category": "Success"
+    },
+    {
+      "sr_no": 22,
+      "quote": "ಯಶಸ್ವಿ ವ್ಯಕ್ತಿಯಾಗಲು ಪ್ರಯತ್ನಿಸಬೇಡಿ, ಬದಲಿಗೆ ಮೌಲ್ಯವುಳ್ಳ ವ್ಯಕ್ತಿಯಾಗಲು ಪ್ರಯತ್ನಿಸಿ.",
+      "writer": "Albert Einstein",
+      "category": "Success"
+    },
+    {
+      "sr_no": 23,
+      "quote": "ದಿನವೂ ಮತ್ತೆ ಮತ್ತೆ ಮಾಡುವ ಸಣ್ಣ ಪ್ರಯತ್ನಗಳ ಮೊತ್ತವೇ ಯಶಸ್ಸು.",
+      "writer": "Robert Collier",
+      "category": "Success"
+    },
+    {
+      "sr_no": 24,
+      "quote": "ಸಾಮಾನ್ಯ ಕೆಲಸವನ್ನು ಅಸಾಮಾನ್ಯವಾಗಿ ಚೆನ್ನಾಗಿ ಮಾಡುವುದೇ ಯಶಸ್ಸಿನ ಗುಟ್ಟು.",
+      "writer": "John D. Rockefeller Jr.",
+      "category": "Success"
+    },
+    {
+      "sr_no": 25,
+      "quote": "ನಿಜವಾಗಿ ಹತ್ತಿರದಿಂದ ನೋಡಿದರೆ, ರಾತ್ರೋರಾತ್ರಿ ಬಂದಂತೆ ಕಾಣುವ ಹೆಚ್ಚಿನ ಯಶಸ್ಸುಗಳಿಗೆ ತುಂಬಾ ಸಮಯ ಹಿಡಿದಿರುತ್ತದೆ.",
+      "writer": "Steve Jobs",
+      "category": "Success"
+    },
+    {
+      "sr_no": 26,
+      "quote": "ಗೆಲ್ಲುವ ಯೋಧ ಒಬ್ಬ ಸಾಮಾನ್ಯ ಮನುಷ್ಯನೇ, ಆದರೆ ಅವನ ಏಕಾಗ್ರತೆ ಲೇಸರ್‌ನಂತಿರುತ್ತದೆ.",
+      "writer": "Bruce Lee",
+      "category": "Success"
+    },
+    {
+      "sr_no": 27,
+      "quote": "ಯಶಸ್ಸು ಎಂದರೆ ನಿಮ್ಮನ್ನು ನೀವು ಇಷ್ಟಪಡುವುದು, ಮಾಡುವ ಕೆಲಸವನ್ನು ಇಷ್ಟಪಡುವುದು, ಅದನ್ನು ಮಾಡುವ ರೀತಿಯನ್ನೂ ಇಷ್ಟಪಡುವುದು.",
+      "writer": "Maya Angelou",
+      "category": "Success"
+    },
+    {
+      "sr_no": 28,
+      "quote": "ಶಾಲಾ ಕಾಲೇಜು ಶಿಕ್ಷಣ ನಿಮಗೆ ಜೀವನೋಪಾಯ ಕೊಡುತ್ತದೆ; ಸ್ವಯಂ ಶಿಕ್ಷಣ ನಿಮಗೆ ಸಂಪತ್ತು ಕೊಡುತ್ತದೆ.",
+      "writer": "Jim Rohn",
+      "category": "Success"
+    },
+    {
+      "sr_no": 29,
+      "quote": "ಯಶಸ್ವಿ ಜನರಿಗೂ ನಿಜವಾಗಿ ತುಂಬಾ ಯಶಸ್ವಿಯಾದ ಜನರಿಗೂ ಇರುವ ವ್ಯತ್ಯಾಸ ಇಷ್ಟೇ: ತುಂಬಾ ಯಶಸ್ವಿಯಾದವರು ಬಹುತೇಕ ಎಲ್ಲದಕ್ಕೂ “ಇಲ್ಲ” ಎನ್ನುತ್ತಾರೆ.",
+      "writer": "Warren Buffett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 30,
+      "quote": "ಯಶಸ್ಸಿಗೂ ಕ್ರಿಯೆಗೂ ನಂಟು ಇರುವಂತಿದೆ. ಯಶಸ್ವಿ ಜನರು ಮುಂದೆ ಸಾಗುತ್ತಲೇ ಇರುತ್ತಾರೆ. ಅವರು ತಪ್ಪು ಮಾಡುತ್ತಾರೆ, ಆದರೆ ಪ್ರಯತ್ನ ಬಿಡುವುದಿಲ್ಲ.",
+      "writer": "Conrad Hilton",
+      "category": "Success"
+    },
+    {
+      "sr_no": 31,
+      "quote": "ಯಶಸ್ಸು ಕೆಟ್ಟ ಗುರು. ತಾವು ಸೋಲುವುದೇ ಇಲ್ಲ ಎಂದು ಜಾಣರೂ ನಂಬುವಂತೆ ಅದು ಮರುಳು ಮಾಡುತ್ತದೆ.",
+      "writer": "Bill Gates",
+      "category": "Success"
+    },
+    {
+      "sr_no": 32,
+      "quote": "ದುಡಿಮೆಗಿಂತ ಮೊದಲು ಗೆಲುವು ಬರುವ ಒಂದೇ ಜಾಗ ನಿಘಂಟು.",
+      "writer": "Vidal Sassoon",
+      "category": "Success"
+    },
+    {
+      "sr_no": 33,
+      "quote": "ಏಳು ಬಾರಿ ಬಿದ್ದರೂ, ಎಂಟನೇ ಬಾರಿ ಎದ್ದು ನಿಲ್ಲಿ.",
+      "writer": "Japanese Proverb",
+      "category": "Success"
+    },
+    {
+      "sr_no": 34,
+      "quote": "ಸಿದ್ಧತೆ ಮತ್ತು ಅವಕಾಶ ಸಂಧಿಸುವ ಜಾಗವೇ ಯಶಸ್ಸು.",
+      "writer": "Bobby Unser",
+      "category": "Success"
+    },
+    {
+      "sr_no": 35,
+      "quote": "ಸೋಲಿನ ರುಚಿ ಕಂಡವರಿಗೆ ಗೆಲುವು ಅತಿ ಸಿಹಿ.",
+      "writer": "Malcolm Forbes",
+      "category": "Success"
+    },
+    {
+      "sr_no": 36,
+      "quote": "ಯಶಸ್ಸು ಸಂತೋಷದ ಕೀಲಿಯಲ್ಲ. ಸಂತೋಷವೇ ಯಶಸ್ಸಿನ ಕೀಲಿ. ನೀವು ಮಾಡುತ್ತಿರುವುದನ್ನು ಪ್ರೀತಿಸಿದರೆ, ಯಶಸ್ವಿಯಾಗುತ್ತೀರಿ.",
+      "writer": "Albert Schweitzer",
+      "category": "Success"
+    },
+    {
+      "sr_no": 37,
+      "quote": "ಶ್ರೇಷ್ಠವಾದದ್ದನ್ನು ಪಡೆಯಲು ಒಳ್ಳೆಯದನ್ನು ಬಿಟ್ಟುಕೊಡಲು ಹೆದರಬೇಡಿ.",
+      "writer": "John D. Rockefeller",
+      "category": "Success"
+    },
+    {
+      "sr_no": 38,
+      "quote": "ಯಶಸ್ಸಿನ ದಾರಿಯುದ್ದಕ್ಕೂ ಗಾಡಿ ನಿಲ್ಲಿಸಲು ಆಸೆ ಹುಟ್ಟಿಸುವ ಜಾಗಗಳು ತುಂಬಾ ಇವೆ.",
+      "writer": "Will Rogers",
+      "category": "Success"
+    },
+    {
+      "sr_no": 39,
+      "quote": "ಯಶಸ್ಸು ಎಂದರೆ ನೀವು ಎಷ್ಟು ಎತ್ತರ ಏರಿದ್ದೀರಿ ಎಂಬುದಲ್ಲ, ಜಗತ್ತಿನಲ್ಲಿ ಎಂಥ ಒಳ್ಳೆಯ ಬದಲಾವಣೆ ತರುತ್ತೀರಿ ಎಂಬುದು.",
+      "writer": "Roy T. Bennett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 40,
+      "quote": "ಯಶಸ್ಸು ಬೇಕೆಂದರೆ ಅದನ್ನೇ ಗುರಿಯಾಗಿಸಬೇಡಿ; ನೀವು ಪ್ರೀತಿಸುವ, ನಂಬುವ ಕೆಲಸ ಮಾಡಿ, ಅದು ತಾನಾಗಿಯೇ ಬರುತ್ತದೆ.",
+      "writer": "David Frost",
+      "category": "Success"
+    },
+    {
+      "sr_no": 41,
+      "quote": "ನಿಮಗೆ ಶಾಂತಿ ತರಬಲ್ಲವರು ನೀವು ಮಾತ್ರ.",
+      "writer": "Ralph Waldo Emerson",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 42,
+      "quote": "ನಿಮ್ಮ ಬದುಕಿನ ಸಂತೋಷ ನಿಮ್ಮ ಯೋಚನೆಗಳ ಗುಣಮಟ್ಟವನ್ನು ಅವಲಂಬಿಸಿದೆ.",
+      "writer": "Marcus Aurelius",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 43,
+      "quote": "ನಾವು ವಾಸ್ತವಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿ ಕಲ್ಪನೆಯಲ್ಲೇ ನರಳುತ್ತೇವೆ.",
+      "writer": "Seneca",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 44,
+      "quote": "ಮನುಷ್ಯರನ್ನು ಕಾಡುವುದು ಸಂಗತಿಗಳಲ್ಲ, ಆ ಸಂಗತಿಗಳ ಬಗ್ಗೆ ಅವರು ತಳೆಯುವ ಅಭಿಪ್ರಾಯಗಳು.",
+      "writer": "Epictetus",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 45,
+      "quote": "ಸಾವಿರ ಪೊಳ್ಳು ಮಾತುಗಳಿಗಿಂತ ಶಾಂತಿ ತರುವ ಒಂದೇ ಒಂದು ಮಾತು ಮೇಲು.",
+      "writer": "Gautama Buddha (Dhammapada)",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 46,
+      "quote": "ಇತರರ ವರ್ತನೆ ನಿಮ್ಮ ಮನಶ್ಶಾಂತಿಯನ್ನು ಕೆಡಿಸಲು ಬಿಡಬೇಡಿ.",
+      "writer": "Dalai Lama",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 47,
+      "quote": "ಶಾಂತಿ ಒಂದು ನಗುವಿನಿಂದ ಶುರುವಾಗುತ್ತದೆ.",
+      "writer": "Mother Teresa",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 48,
+      "quote": "ನಿಮ್ಮೊಳಗೇ ಒಂದು ನಿಶ್ಚಲತೆ, ಒಂದು ಆಶ್ರಯವಿದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಅಲ್ಲಿಗೆ ಹೋಗಿ ನೀವು ನೀವಾಗಿರಬಹುದು.",
+      "writer": "Hermann Hesse",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 49,
+      "quote": "ಕೆಲವು ನಿಮಿಷ ಪ್ಲಗ್ ತೆಗೆದಿಟ್ಟರೆ ಬಹುತೇಕ ಎಲ್ಲವೂ ಮತ್ತೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ನೀವೂ ಕೂಡ.",
+      "writer": "Anne Lamott",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 50,
+      "quote": "ಒತ್ತಡದ ವಿರುದ್ಧ ಅತಿ ದೊಡ್ಡ ಅಸ್ತ್ರವೆಂದರೆ, ಒಂದು ಯೋಚನೆಯ ಬದಲು ಇನ್ನೊಂದನ್ನು ಆರಿಸಿಕೊಳ್ಳುವ ನಮ್ಮ ಸಾಮರ್ಥ್ಯ.",
+      "writer": "William James",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 51,
+      "quote": "ಶಾಂತತೆಯೇ ಶಕ್ತಿಯ ತೊಟ್ಟಿಲು.",
+      "writer": "Josiah Gilbert Holland",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 52,
+      "quote": "ಬಿರುಗಾಳಿಯನ್ನು ಶಾಂತಗೊಳಿಸಲು ನಿಮಗೆ ಆಗುವುದಿಲ್ಲ, ಹಾಗಾಗಿ ಆ ಪ್ರಯತ್ನ ಬಿಡಿ. ನೀವು ಮಾಡಬಹುದಾದದ್ದು ನಿಮ್ಮನ್ನು ಶಾಂತಗೊಳಿಸಿಕೊಳ್ಳುವುದು. ಬಿರುಗಾಳಿ ಹಾದುಹೋಗುತ್ತದೆ.",
+      "writer": "Timber Hawkeye",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 53,
+      "quote": "ಚಿಂತೆ ನಾಳೆಯ ದುಃಖವನ್ನು ಖಾಲಿ ಮಾಡುವುದಿಲ್ಲ, ಅದು ಇಂದಿನ ಶಕ್ತಿಯನ್ನು ಖಾಲಿ ಮಾಡುತ್ತದೆ.",
+      "writer": "Corrie ten Boom",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 54,
+      "quote": "ಮನಸ್ಸು ಬಿಂಬಿಸುವಷ್ಟು ಬದುಕು ಗಂಭೀರವಲ್ಲ.",
+      "writer": "Eckhart Tolle",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 55,
+      "quote": "ಗಾಳಿ ಬೀಸುವ ಆಕಾಶದ ಮೋಡಗಳಂತೆ ಭಾವನೆಗಳು ಬಂದು ಹೋಗುತ್ತವೆ. ಅರಿವಿನ ಉಸಿರಾಟವೇ ನನ್ನ ಲಂಗರು.",
+      "writer": "Thich Nhat Hanh",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 56,
+      "quote": "ಮನಶ್ಶಾಂತಿಯನ್ನು ನಿಮ್ಮ ಅತಿ ದೊಡ್ಡ ಗುರಿಯಾಗಿಸಿ, ಅದರ ಸುತ್ತ ನಿಮ್ಮ ಬದುಕನ್ನು ರೂಪಿಸಿಕೊಳ್ಳಿ.",
+      "writer": "Brian Tracy",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 57,
+      "quote": "ಪ್ರಕೃತಿ ಅವಸರ ಪಡುವುದಿಲ್ಲ, ಆದರೂ ಎಲ್ಲವೂ ನೆರವೇರುತ್ತದೆ.",
+      "writer": "Lao Tzu",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 58,
+      "quote": "ನೀವು ಯೋಚಿಸುವುದು, ಹೇಳುವುದು ಮತ್ತು ಮಾಡುವುದು ಹೊಂದಿಕೆಯಲ್ಲಿ ಇರುವುದೇ ಸಂತೋಷ.",
+      "writer": "Mahatma Gandhi",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 59,
+      "quote": "ನಿಮ್ಮ ಮನಸ್ಸನ್ನು ನೀವು ಆಳಿ, ಇಲ್ಲದಿದ್ದರೆ ಅದು ನಿಮ್ಮನ್ನು ಆಳುತ್ತದೆ.",
+      "writer": "Horace",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 60,
+      "quote": "ಬದುಕು ಹೇಗಿರಬೇಕು ಎಂದು ನೀವು ಅಂದುಕೊಳ್ಳುತ್ತೀರೋ ಹಾಗಲ್ಲ, ಅದು ಇರುವಂತೆಯೇ ನೋಡಲು ಮನಸ್ಸನ್ನು ಮತ್ತೆ ಪಳಗಿಸಿದಾಗ ಸಿಗುವ ಫಲವೇ ಶಾಂತಿ.",
+      "writer": "Wayne Dyer",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 61,
+      "quote": "ನಮಗೆ ಅತಿ ಹೆಚ್ಚು ಬೇಕಾಗಿರುವುದು ಸಮಯ, ಆದರೆ ನಾವು ಅತಿ ಕೆಟ್ಟದಾಗಿ ಬಳಸುವುದೂ ಅದನ್ನೇ.",
+      "writer": "William Penn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 62,
+      "quote": "ಕಳೆದುಹೋದ ಸಮಯ ಮತ್ತೆ ಎಂದೂ ಸಿಗದು.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 63,
+      "quote": "ನೀವು ಬದುಕನ್ನು ಪ್ರೀತಿಸುತ್ತೀರಾ? ಹಾಗಾದರೆ ಸಮಯವನ್ನು ಪೋಲು ಮಾಡಬೇಡಿ, ಏಕೆಂದರೆ ಬದುಕು ಆಗಿರುವುದೇ ಸಮಯದಿಂದ.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 64,
+      "quote": "ನಮಗೆ ಬದುಕಲು ಇರುವ ಸಮಯ ಕಡಿಮೆ ಎಂದಲ್ಲ, ಅದರಲ್ಲಿ ತುಂಬಾ ಸಮಯವನ್ನು ನಾವು ವ್ಯರ್ಥ ಮಾಡುತ್ತೇವೆ.",
+      "writer": "Seneca",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 65,
+      "quote": "ಮುಖ್ಯವಾದದ್ದು ನಿಮ್ಮ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ ಇರುವುದಕ್ಕೆ ಆದ್ಯತೆ ಕೊಡುವುದಲ್ಲ, ನಿಮ್ಮ ಆದ್ಯತೆಗಳಿಗೆ ವೇಳಾಪಟ್ಟಿಯಲ್ಲಿ ಜಾಗ ಕೊಡುವುದು.",
+      "writer": "Stephen R. Covey",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 66,
+      "quote": "ದಕ್ಷತೆ ಎಂದರೆ ಕೆಲಸಗಳನ್ನು ಸರಿಯಾಗಿ ಮಾಡುವುದು; ಪರಿಣಾಮಕಾರಿತ್ವ ಎಂದರೆ ಸರಿಯಾದ ಕೆಲಸಗಳನ್ನು ಮಾಡುವುದು.",
+      "writer": "Peter Drucker",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 67,
+      "quote": "ನಿಮ್ಮ ಸಮಯ ಸೀಮಿತ, ಹಾಗಾಗಿ ಬೇರೊಬ್ಬರ ಬದುಕನ್ನು ಬದುಕುತ್ತಾ ಅದನ್ನು ವ್ಯರ್ಥ ಮಾಡಬೇಡಿ.",
+      "writer": "Steve Jobs",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 68,
+      "quote": "ಕೆಟ್ಟ ಸುದ್ದಿ ಎಂದರೆ ಸಮಯ ಹಾರುತ್ತದೆ. ಒಳ್ಳೆಯ ಸುದ್ದಿ ಎಂದರೆ ಪೈಲಟ್ ನೀವೇ.",
+      "writer": "Michael Altshuler",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 69,
+      "quote": "ನಿಮಗೆ ಸಾಕಷ್ಟು ಸಮಯವಿಲ್ಲ ಎಂದು ಹೇಳಬೇಡಿ. ಹೆಲೆನ್ ಕೆಲ್ಲರ್, ಪಾಶ್ಚರ್, ಮೈಕೆಲ್ಯಾಂಜೆಲೊ, ಮದರ್ ತೆರೇಸಾ, ಲಿಯೊನಾರ್ಡೊ ಡಾ ವಿಂಚಿ, ಥಾಮಸ್ ಜೆಫರ್ಸನ್ ಮತ್ತು ಆಲ್ಬರ್ಟ್ ಐನ್‌ಸ್ಟೈನ್ ಅವರಿಗೆ ದಿನಕ್ಕೆ ಎಷ್ಟು ಗಂಟೆಗಳು ಸಿಕ್ಕಿದ್ದವೋ, ನಿಮಗೂ ಸರಿಯಾಗಿ ಅಷ್ಟೇ ಇವೆ.",
+      "writer": "H. Jackson Brown Jr.",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 70,
+      "quote": "ಕೆಲಸ ಮುಂದೂಡುವುದು ಸಮಯದ ಕಳ್ಳ.",
+      "writer": "Edward Young",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 71,
+      "quote": "ತಾಳ್ಮೆ ಮತ್ತು ಸಮಯ, ಇವೇ ಅತಿ ಶಕ್ತಿಶಾಲಿಯಾದ ಇಬ್ಬರು ಯೋಧರು.",
+      "writer": "Leo Tolstoy",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 72,
+      "quote": "ಸಮಯದ ನಿರ್ವಹಣೆಯೇ ಬದುಕಿನ ನಿರ್ವಹಣೆ.",
+      "writer": "Robin Sharma",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 73,
+      "quote": "ದಿನವನ್ನು ನೀವು ನಡೆಸುತ್ತೀರಿ, ಇಲ್ಲವೇ ದಿನ ನಿಮ್ಮನ್ನು ನಡೆಸುತ್ತದೆ.",
+      "writer": "Jim Rohn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 74,
+      "quote": "ಅತಿ ಮುಖ್ಯವಾದ ವಿಷಯಗಳು ಎಂದಿಗೂ ಅತಿ ಕಡಿಮೆ ಮುಖ್ಯವಾದ ವಿಷಯಗಳ ಹಂಗಿನಲ್ಲಿ ಇರಬಾರದು.",
+      "writer": "Johann Wolfgang von Goethe",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 75,
+      "quote": "ಬ್ಯುಸಿ ಆಗಿರುವುದರ ಬದಲು, ಫಲ ಕೊಡುವ ಕೆಲಸದತ್ತ ಗಮನ ಕೊಡಿ.",
+      "writer": "Tim Ferriss",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 76,
+      "quote": "ಮುಖ್ಯವಾದದ್ದು ತುರ್ತಾಗಿರುವುದು ಅಪರೂಪ, ತುರ್ತಾದದ್ದು ಮುಖ್ಯವಾಗಿರುವುದೂ ಅಪರೂಪ.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 77,
+      "quote": "ಮನುಷ್ಯ ಖರ್ಚು ಮಾಡಬಹುದಾದ ಅತ್ಯಂತ ಅಮೂಲ್ಯ ವಸ್ತು ಸಮಯ.",
+      "writer": "Theophrastus",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 78,
+      "quote": "ಸಾಮಾನ್ಯ ಜನರು ಸಮಯವನ್ನು ಹೇಗೆ ಕಳೆಯುವುದು ಎಂದಷ್ಟೇ ಯೋಚಿಸುತ್ತಾರೆ; ಪ್ರತಿಭಾವಂತ ವ್ಯಕ್ತಿ ಅದನ್ನು ಬಳಸಿಕೊಳ್ಳಲು ಪ್ರಯತ್ನಿಸುತ್ತಾನೆ.",
+      "writer": "Arthur Schopenhauer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 79,
+      "quote": "ಒಂದು ವಿಷಯದ ಬಗ್ಗೆ ಯೋಚಿಸುತ್ತಲೇ ತುಂಬಾ ಸಮಯ ಕಳೆದರೆ, ಅದನ್ನು ಎಂದಿಗೂ ಮಾಡಿ ಮುಗಿಸುವುದಿಲ್ಲ.",
+      "writer": "Bruce Lee",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 80,
+      "quote": "ಉತ್ಪಾದಕತೆ ಎಂದೂ ಆಕಸ್ಮಿಕವಲ್ಲ. ಅದು ಯಾವಾಗಲೂ ಶ್ರೇಷ್ಠತೆಯ ಬದ್ಧತೆ, ಜಾಣ ಯೋಜನೆ ಮತ್ತು ಏಕಾಗ್ರ ಪ್ರಯತ್ನದ ಫಲ.",
+      "writer": "Paul J. Meyer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 81,
+      "quote": "ನೀವು ನಿಲ್ಲದಿರುವವರೆಗೆ, ಎಷ್ಟು ನಿಧಾನವಾಗಿ ಸಾಗುತ್ತೀರಿ ಎಂಬುದು ಮುಖ್ಯವಲ್ಲ.",
+      "writer": "Confucius",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 82,
+      "quote": "ತಮ್ಮ ಕನಸುಗಳ ಸೌಂದರ್ಯವನ್ನು ನಂಬುವವರದೇ ಭವಿಷ್ಯ.",
+      "writer": "Eleanor Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 83,
+      "quote": "ಗುರಿಗಳನ್ನು ಸಾಧಿಸಿ ನೀವು ಏನು ಪಡೆಯುತ್ತೀರಿ ಎಂಬುದಕ್ಕಿಂತ, ಅವನ್ನು ಸಾಧಿಸುತ್ತಾ ನೀವು ಏನಾಗುತ್ತೀರಿ ಎಂಬುದು ಹೆಚ್ಚು ಮುಖ್ಯ.",
+      "writer": "Zig Ziglar",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 84,
+      "quote": "ಕಾಣದ್ದನ್ನು ಕಾಣುವಂತೆ ಮಾಡುವ ಮೊದಲ ಹೆಜ್ಜೆ, ಗುರಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದು.",
+      "writer": "Tony Robbins",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 85,
+      "quote": "ನೀವು ಹೊಡೆಯದೇ ಬಿಟ್ಟ ಹೊಡೆತಗಳಲ್ಲಿ 100% ಗುರಿ ತಪ್ಪುತ್ತವೆ.",
+      "writer": "Wayne Gretzky",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 86,
+      "quote": "ಹೋರಾಟ ಎಷ್ಟು ಕಠಿಣವೋ, ಗೆಲುವು ಅಷ್ಟೇ ವೈಭವದ್ದು.",
+      "writer": "Thomas Paine",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 87,
+      "quote": "ಸಣ್ಣ ಸಣ್ಣ ಕೆಲಸಗಳ ಸರಣಿ ಒಂದಾಗಿ ಸೇರಿದಾಗ ದೊಡ್ಡ ಕೆಲಸಗಳು ಆಗುತ್ತವೆ.",
+      "writer": "Vincent van Gogh",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 88,
+      "quote": "ನೀವು ಇರುವಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡಿ. ನಿಮ್ಮಲ್ಲಿರುವುದನ್ನು ಬಳಸಿ. ನಿಮ್ಮಿಂದ ಆಗುವುದನ್ನು ಮಾಡಿ.",
+      "writer": "Arthur Ashe",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 89,
+      "quote": "ಸದಾ ಇನ್ನೂ ಚೆನ್ನಾಗಿ ಮಾಡಲು ಶ್ರಮಿಸುವುದರಿಂದ ನಿಧಾನವಾಗಿ ಸಿಗುವ ಫಲವೇ ಶ್ರೇಷ್ಠತೆ.",
+      "writer": "Pat Riley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 90,
+      "quote": "ಸಾಧನೆ ಎನ್ನುವುದು ಒಂದು ಪಯಣ, ತಲುಪುವ ಜಾಗವಲ್ಲ ಎಂದು ನಿಮಗೇ ಗೊತ್ತಾಗುತ್ತದೆ.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 91,
+      "quote": "ಒಂದು ಕನಸು ನನಸಾಗಲು ಹಿಡಿಯುವ ಸಮಯದ ಕಾರಣಕ್ಕೆ ಅದನ್ನು ಎಂದಿಗೂ ಕೈಬಿಡಬೇಡಿ. ಸಮಯ ಹೇಗಿದ್ದರೂ ಕಳೆದುಹೋಗುತ್ತದೆ.",
+      "writer": "Earl Nightingale",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 92,
+      "quote": "ಮಹತ್ವಾಕಾಂಕ್ಷೆ ಯಶಸ್ಸಿನ ದಾರಿ. ಛಲ ನಿಮ್ಮನ್ನು ಅಲ್ಲಿಗೆ ತಲುಪಿಸುವ ವಾಹನ.",
+      "writer": "Bill Bradley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 93,
+      "quote": "ಛಲದ ಜಾಗವನ್ನು ಈ ಜಗತ್ತಿನ ಯಾವುದೂ ತುಂಬಲಾರದು.",
+      "writer": "Calvin Coolidge",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 94,
+      "quote": "ಗುರಿಯಿಂದ ಕಣ್ಣು ಸರಿಸಿದಾಗ ಕಾಣುವ ಭಯಾನಕ ಸಂಗತಿಗಳೇ ಅಡೆತಡೆಗಳು.",
+      "writer": "Henry Ford",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 95,
+      "quote": "ನಾಳೆಯನ್ನು ನನಸಾಗಿಸಲು ನಮಗಿರುವ ಒಂದೇ ಮಿತಿ ಎಂದರೆ ಇಂದಿನ ನಮ್ಮ ಸಂದೇಹಗಳು.",
+      "writer": "Franklin D. Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 96,
+      "quote": "ನೀವು ಕೆಲಸ ಮಾಡದ ಹೊರತು ಕನಸುಗಳು ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.",
+      "writer": "John C. Maxwell",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 97,
+      "quote": "ಗುರಿ ಮತ್ತು ಸಾಧನೆಯ ನಡುವಿನ ಸೇತುವೆಯೇ ಶಿಸ್ತು.",
+      "writer": "Jim Rohn",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 98,
+      "quote": "ಸಾಮಾನ್ಯಕ್ಕೂ ಅಸಾಮಾನ್ಯಕ್ಕೂ ಇರುವ ವ್ಯತ್ಯಾಸ, ಆ “ಸ್ವಲ್ಪ ಹೆಚ್ಚು” ಅಷ್ಟೇ.",
+      "writer": "Jimmy Johnson",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 99,
+      "quote": "ಅತಿ ಹೆಚ್ಚು ಛಲ ಹಿಡಿದವರಿಗೇ ಗೆಲುವು ಸೇರುತ್ತದೆ.",
+      "writer": "Napoleon Bonaparte",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 100,
+      "quote": "ಇದು ಹಣ ಅಥವಾ ಸಂಪರ್ಕಗಳ ವಿಷಯವಲ್ಲ. ಎಲ್ಲರಿಗಿಂತ ಹೆಚ್ಚು ದುಡಿಯುವ, ಎಲ್ಲರಿಗಿಂತ ಹೆಚ್ಚು ಕಲಿಯುವ ಮನಸ್ಸಿನ ವಿಷಯ.",
+      "writer": "Mark Cuban",
+      "category": "Achievement"
+    }
+  ]
+}

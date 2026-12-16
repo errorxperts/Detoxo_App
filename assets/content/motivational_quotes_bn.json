@@ -1,0 +1,613 @@
+{
+  "title": "Top 100 Motivational Quotes",
+  "total": 100,
+  "categories": [
+    "Work",
+    "Success",
+    "Peace of Mind",
+    "Time Efficiency",
+    "Achievement"
+  ],
+  "quotes": [
+    {
+      "sr_no": 1,
+      "quote": "মহৎ কাজ করার একমাত্র উপায় হলো নিজের কাজকে ভালোবাসা।",
+      "writer": "Steve Jobs",
+      "category": "Work"
+    },
+    {
+      "sr_no": 2,
+      "quote": "কাজে আনন্দ থাকলে সেই কাজ নিখুঁত হয়ে ওঠে।",
+      "writer": "Aristotle",
+      "category": "Work"
+    },
+    {
+      "sr_no": 3,
+      "quote": "আপনি নিজে কাজে না নামলে কোনো কিছুতেই কাজ হবে না।",
+      "writer": "Maya Angelou",
+      "category": "Work"
+    },
+    {
+      "sr_no": 4,
+      "quote": "জীবন যত পুরস্কার দেয়, তার মধ্যে সবার সেরা হলো করার মতো কোনো কাজে মনপ্রাণ দিয়ে খাটার সুযোগ।",
+      "writer": "Theodore Roosevelt",
+      "category": "Work"
+    },
+    {
+      "sr_no": 5,
+      "quote": "প্রতিভা মানে এক শতাংশ অনুপ্রেরণা আর নিরানব্বই শতাংশ ঘাম ঝরানো পরিশ্রম।",
+      "writer": "Thomas A. Edison",
+      "category": "Work"
+    },
+    {
+      "sr_no": 6,
+      "quote": "প্রতিভা যখন পরিশ্রম করে না, পরিশ্রম তখন প্রতিভাকে হারিয়ে দেয়।",
+      "writer": "Tim Notke",
+      "category": "Work"
+    },
+    {
+      "sr_no": 7,
+      "quote": "আমরা বারবার যা করি, আমরা আসলে তা-ই। তাই উৎকর্ষ কোনো একটি কাজ নয়, একটি অভ্যাস।",
+      "writer": "Will Durant",
+      "category": "Work"
+    },
+    {
+      "sr_no": 8,
+      "quote": "কারও কাজ যদি হয় রাস্তা ঝাঁট দেওয়া, তাঁর উচিত ঠিক সেভাবেই রাস্তা ঝাঁট দেওয়া, যেভাবে মাইকেলেঞ্জেলো ছবি আঁকতেন, বিঠোফেন সুর বাঁধতেন বা শেক্সপিয়র কবিতা লিখতেন।",
+      "writer": "Martin Luther King Jr.",
+      "category": "Work"
+    },
+    {
+      "sr_no": 9,
+      "quote": "হাতের কাজটিতে আপনার সমস্ত চিন্তা একাগ্র করুন। সূর্যের রশ্মি এক বিন্দুতে না আনা পর্যন্ত পোড়ায় না।",
+      "writer": "Alexander Graham Bell",
+      "category": "Work"
+    },
+    {
+      "sr_no": 10,
+      "quote": "কঠোর পরিশ্রম ছাড়া আগাছা বাদে আর কিছুই গজায় না।",
+      "writer": "Gordon B. Hinckley",
+      "category": "Work"
+    },
+    {
+      "sr_no": 11,
+      "quote": "ভালো বলার চেয়ে ভালো করা শ্রেয়।",
+      "writer": "Benjamin Franklin",
+      "category": "Work"
+    },
+    {
+      "sr_no": 12,
+      "quote": "শৌখিনরা বসে অনুপ্রেরণার অপেক্ষা করে, আমরা বাকিরা উঠে কাজে লেগে পড়ি।",
+      "writer": "Stephen King",
+      "category": "Work"
+    },
+    {
+      "sr_no": 13,
+      "quote": "নিখুঁত হওয়া সম্ভব নয়, কিন্তু নিখুঁত হওয়ার পিছনে ছুটলে উৎকর্ষকে ধরা যায়।",
+      "writer": "Vince Lombardi",
+      "category": "Work"
+    },
+    {
+      "sr_no": 14,
+      "quote": "শুরু করার উপায় হলো কথা থামিয়ে কাজে হাত দেওয়া।",
+      "writer": "Walt Disney",
+      "category": "Work"
+    },
+    {
+      "sr_no": 15,
+      "quote": "দুর্ভাগ্যকে হারাতে পারে একমাত্র কঠোর পরিশ্রম।",
+      "writer": "Harry Golden",
+      "category": "Work"
+    },
+    {
+      "sr_no": 16,
+      "quote": "ঘড়ির দিকে তাকিয়ে থাকবেন না; ঘড়ি যা করে, তা-ই করুন। এগিয়ে চলুন।",
+      "writer": "Sam Levenson",
+      "category": "Work"
+    },
+    {
+      "sr_no": 17,
+      "quote": "পরিকল্পনা সঙ্গে সঙ্গে কঠোর পরিশ্রমে পরিণত না হলে তা শুধুই সদিচ্ছা।",
+      "writer": "Peter Drucker",
+      "category": "Work"
+    },
+    {
+      "sr_no": 18,
+      "quote": "আমি কখনও সাফল্যের স্বপ্ন দেখিনি। আমি তার জন্য খেটেছি।",
+      "writer": "Estée Lauder",
+      "category": "Work"
+    },
+    {
+      "sr_no": 19,
+      "quote": "অনুপ্রেরণা আছে ঠিকই, তবে সে এসে যেন আপনাকে কাজের মধ্যেই পায়।",
+      "writer": "Pablo Picasso",
+      "category": "Work"
+    },
+    {
+      "sr_no": 20,
+      "quote": "যেকোনো বিষয়ে আজ যিনি দক্ষ, একদিন তিনিও নতুন ছিলেন।",
+      "writer": "Helen Hayes",
+      "category": "Work"
+    },
+    {
+      "sr_no": 21,
+      "quote": "আমি ব্যর্থ হইনি। আমি শুধু এমন 10,000টি উপায় খুঁজে পেয়েছি, যেগুলোতে কাজ হবে না।",
+      "writer": "Thomas A. Edison",
+      "category": "Success"
+    },
+    {
+      "sr_no": 22,
+      "quote": "সফল মানুষ হওয়ার চেষ্টা না করে বরং মূল্যবান মানুষ হওয়ার চেষ্টা করুন।",
+      "writer": "Albert Einstein",
+      "category": "Success"
+    },
+    {
+      "sr_no": 23,
+      "quote": "সাফল্য হলো দিনের পর দিন করে যাওয়া ছোট ছোট চেষ্টার যোগফল।",
+      "writer": "Robert Collier",
+      "category": "Success"
+    },
+    {
+      "sr_no": 24,
+      "quote": "সাফল্যের রহস্য হলো সাধারণ কাজ অসাধারণ ভালোভাবে করা।",
+      "writer": "John D. Rockefeller Jr.",
+      "category": "Success"
+    },
+    {
+      "sr_no": 25,
+      "quote": "ভালো করে লক্ষ করলে দেখবেন, রাতারাতি পাওয়া বেশিরভাগ সাফল্যের পিছনে লেগেছে অনেকটা সময়।",
+      "writer": "Steve Jobs",
+      "category": "Success"
+    },
+    {
+      "sr_no": 26,
+      "quote": "সফল যোদ্ধা আসলে একজন সাধারণ মানুষ, যার মনোযোগ লেজারের মতো তীক্ষ্ণ।",
+      "writer": "Bruce Lee",
+      "category": "Success"
+    },
+    {
+      "sr_no": 27,
+      "quote": "সাফল্য হলো নিজেকে ভালো লাগা, নিজের কাজ ভালো লাগা, আর কাজটি যেভাবে করছেন তা-ও ভালো লাগা।",
+      "writer": "Maya Angelou",
+      "category": "Success"
+    },
+    {
+      "sr_no": 28,
+      "quote": "প্রথাগত শিক্ষা আপনাকে রুজি দেবে; নিজে নিজে শেখা আপনাকে এনে দেবে বিপুল সম্পদ।",
+      "writer": "Jim Rohn",
+      "category": "Success"
+    },
+    {
+      "sr_no": 29,
+      "quote": "সফল মানুষ আর সত্যিকারের সফল মানুষের তফাত হলো, সত্যিকারের সফল মানুষ প্রায় সবকিছুকেই “না” বলেন।",
+      "writer": "Warren Buffett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 30,
+      "quote": "সাফল্যের সঙ্গে কাজের যোগ আছে বলেই মনে হয়। সফল মানুষ থেমে থাকেন না। তাঁরা ভুল করেন, কিন্তু হাল ছাড়েন না।",
+      "writer": "Conrad Hilton",
+      "category": "Success"
+    },
+    {
+      "sr_no": 31,
+      "quote": "সাফল্য খুব বাজে শিক্ষক। সে বুদ্ধিমান মানুষকে ভুলিয়ে ভাবায় যে তারা হারতেই পারে না।",
+      "writer": "Bill Gates",
+      "category": "Success"
+    },
+    {
+      "sr_no": 32,
+      "quote": "পরিশ্রমের আগে সাফল্য আসে শুধু ডিকশনারিতে।",
+      "writer": "Vidal Sassoon",
+      "category": "Success"
+    },
+    {
+      "sr_no": 33,
+      "quote": "সাতবার পড়ে গেলে আটবার উঠে দাঁড়ান।",
+      "writer": "Japanese Proverb",
+      "category": "Success"
+    },
+    {
+      "sr_no": 34,
+      "quote": "প্রস্তুতি আর সুযোগ যেখানে মেলে, সাফল্য সেখানেই।",
+      "writer": "Bobby Unser",
+      "category": "Success"
+    },
+    {
+      "sr_no": 35,
+      "quote": "পরাজয়ের স্বাদ জানা থাকলে জয় সবচেয়ে মধুর লাগে।",
+      "writer": "Malcolm Forbes",
+      "category": "Success"
+    },
+    {
+      "sr_no": 36,
+      "quote": "সাফল্য সুখের চাবিকাঠি নয়। সুখই সাফল্যের চাবিকাঠি। যা করছেন তা ভালোবাসলে আপনি সফল হবেন।",
+      "writer": "Albert Schweitzer",
+      "category": "Success"
+    },
+    {
+      "sr_no": 37,
+      "quote": "দারুণ কিছুর জন্য ভালো কিছু ছেড়ে দিতে ভয় পাবেন না।",
+      "writer": "John D. Rockefeller",
+      "category": "Success"
+    },
+    {
+      "sr_no": 38,
+      "quote": "সাফল্যের রাস্তার ধারে ধারে গাড়ি থামানোর অনেক লোভনীয় জায়গা থাকে।",
+      "writer": "Will Rogers",
+      "category": "Success"
+    },
+    {
+      "sr_no": 39,
+      "quote": "আপনি কত উঁচুতে উঠেছেন তা সাফল্য নয়, সাফল্য হলো পৃথিবীতে আপনি কীভাবে ভালো বদল আনছেন।",
+      "writer": "Roy T. Bennett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 40,
+      "quote": "সাফল্য চাইলে তাকে লক্ষ্য বানাবেন না; যা ভালোবাসেন আর যাতে বিশ্বাস করেন, শুধু তা-ই করুন, সাফল্য নিজে থেকেই আসবে।",
+      "writer": "David Frost",
+      "category": "Success"
+    },
+    {
+      "sr_no": 41,
+      "quote": "আপনি নিজে ছাড়া আর কিছুই আপনাকে শান্তি এনে দিতে পারে না।",
+      "writer": "Ralph Waldo Emerson",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 42,
+      "quote": "আপনার জীবনের সুখ নির্ভর করে আপনার চিন্তার মানের উপর।",
+      "writer": "Marcus Aurelius",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 43,
+      "quote": "বাস্তবের চেয়ে কল্পনাতেই আমরা বেশি কষ্ট পাই।",
+      "writer": "Seneca",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 44,
+      "quote": "ঘটনা মানুষকে বিচলিত করে না, বিচলিত করে ঘটনা সম্পর্কে তার ধারণা।",
+      "writer": "Epictetus",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 45,
+      "quote": "হাজারটি ফাঁপা কথার চেয়ে সেই একটি কথা শ্রেয়, যা শান্তি এনে দেয়।",
+      "writer": "Gautama Buddha (Dhammapada)",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 46,
+      "quote": "অন্যের আচরণকে আপনার মনের শান্তি নষ্ট করতে দেবেন না।",
+      "writer": "Dalai Lama",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 47,
+      "quote": "শান্তির শুরু একটি হাসি দিয়ে।",
+      "writer": "Mother Teresa",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 48,
+      "quote": "আপনার ভিতরেই আছে এক নীরবতা, এক আশ্রয়, যেখানে আপনি যখন খুশি ফিরে গিয়ে নিজের মতো হতে পারেন।",
+      "writer": "Hermann Hesse",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 49,
+      "quote": "কয়েক মিনিট প্লাগ খুলে রাখলে প্রায় সবকিছুই আবার কাজ করে, আপনিও।",
+      "writer": "Anne Lamott",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 50,
+      "quote": "মানসিক চাপের বিরুদ্ধে সবচেয়ে বড় অস্ত্র হলো একটি চিন্তার বদলে অন্য একটি চিন্তা বেছে নেওয়ার ক্ষমতা।",
+      "writer": "William James",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 51,
+      "quote": "প্রশান্তিই শক্তির আঁতুড়ঘর।",
+      "writer": "Josiah Gilbert Holland",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 52,
+      "quote": "ঝড়কে আপনি শান্ত করতে পারবেন না, তাই সে চেষ্টা ছাড়ুন। যা পারেন, তা হলো নিজেকে শান্ত করা। ঝড় কেটে যাবে।",
+      "writer": "Timber Hawkeye",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 53,
+      "quote": "দুশ্চিন্তা আগামীকালের দুঃখ কমায় না, আজকের শক্তিটুকু শুষে নেয়।",
+      "writer": "Corrie ten Boom",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 54,
+      "quote": "মন জীবনকে যতটা গুরুগম্ভীর করে দেখায়, জীবন ততটা নয়।",
+      "writer": "Eckhart Tolle",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 55,
+      "quote": "অনুভূতি আসে আর যায়, ঝোড়ো আকাশে মেঘের মতো। সচেতন শ্বাসই আমার নোঙর।",
+      "writer": "Thich Nhat Hanh",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 56,
+      "quote": "মনের শান্তিকে আপনার সবচেয়ে বড় লক্ষ্য করুন, আর তাকে ঘিরেই জীবন সাজান।",
+      "writer": "Brian Tracy",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 57,
+      "quote": "প্রকৃতি তাড়াহুড়ো করে না, তবু সবকিছুই সম্পন্ন হয়।",
+      "writer": "Lao Tzu",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 58,
+      "quote": "আপনি যা ভাবেন, যা বলেন আর যা করেন, তার মধ্যে যখন মিল থাকে, সেটিই সুখ।",
+      "writer": "Mahatma Gandhi",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 59,
+      "quote": "মনকে শাসন করুন, নইলে মনই আপনাকে শাসন করবে।",
+      "writer": "Horace",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 60,
+      "quote": "শান্তি আসে মনকে নতুন করে শেখালে: জীবন যেমন হওয়া উচিত ভাবেন তেমন করে নয়, জীবন আসলে যেমন, তেমন করেই তাকে নিতে।",
+      "writer": "Wayne Dyer",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 61,
+      "quote": "সময়ই আমরা সবচেয়ে বেশি চাই, অথচ তার ব্যবহারই করি সবচেয়ে খারাপভাবে।",
+      "writer": "William Penn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 62,
+      "quote": "হারানো সময় আর কখনও ফিরে পাওয়া যায় না।",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 63,
+      "quote": "জীবনকে ভালোবাসেন? তাহলে সময় নষ্ট করবেন না, কারণ জীবন তো সময় দিয়েই গড়া।",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 64,
+      "quote": "আমাদের জীবনে সময় কম, তা নয়; আসলে আমরা তার অনেকটাই নষ্ট করি।",
+      "writer": "Seneca",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 65,
+      "quote": "আসল কথা শিডিউলের কাজগুলোকে অগ্রাধিকার দেওয়া নয়, নিজের অগ্রাধিকারগুলোকে শিডিউলে জায়গা দেওয়া।",
+      "writer": "Stephen R. Covey",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 66,
+      "quote": "দক্ষতা হলো কাজ ঠিকভাবে করা; কার্যকারিতা হলো ঠিক কাজটি করা।",
+      "writer": "Peter Drucker",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 67,
+      "quote": "আপনার সময় সীমিত, তাই অন্য কারও জীবন কাটিয়ে তা নষ্ট করবেন না।",
+      "writer": "Steve Jobs",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 68,
+      "quote": "খারাপ খবর হলো, সময় উড়ে যায়। ভালো খবর হলো, পাইলট আপনি নিজে।",
+      "writer": "Michael Altshuler",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 69,
+      "quote": "বলবেন না যে আপনার হাতে যথেষ্ট সময় নেই। হেলেন কেলার, পাস্তুর, মাইকেলেঞ্জেলো, মাদার টেরেসা, লিওনার্দো দা ভিঞ্চি, টমাস জেফারসন আর আলবার্ট আইনস্টাইন দিনে যত ঘণ্টা পেয়েছিলেন, আপনিও ঠিক তত ঘণ্টাই পান।",
+      "writer": "H. Jackson Brown Jr.",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 70,
+      "quote": "গড়িমসিই সময়ের চোর।",
+      "writer": "Edward Young",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 71,
+      "quote": "সবচেয়ে শক্তিশালী দুই যোদ্ধা হলো ধৈর্য আর সময়।",
+      "writer": "Leo Tolstoy",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 72,
+      "quote": "সময়কে সামলানো মানেই জীবনকে সামলানো।",
+      "writer": "Robin Sharma",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 73,
+      "quote": "হয় আপনি দিনকে চালাবেন, নয়তো দিন আপনাকে চালাবে।",
+      "writer": "Jim Rohn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 74,
+      "quote": "যা সবচেয়ে গুরুত্বপূর্ণ, তাকে কখনও সবচেয়ে কম গুরুত্বপূর্ণ জিনিসের দয়ায় ছেড়ে দেওয়া চলবে না।",
+      "writer": "Johann Wolfgang von Goethe",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 75,
+      "quote": "ব্যস্ত থাকায় নয়, কাজের কাজ করায় মন দিন।",
+      "writer": "Tim Ferriss",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 76,
+      "quote": "যা গুরুত্বপূর্ণ তা কদাচিৎ জরুরি, আর যা জরুরি তা কদাচিৎ গুরুত্বপূর্ণ।",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 77,
+      "quote": "মানুষ যা কিছু খরচ করতে পারে, তার মধ্যে সময়ই সবচেয়ে মূল্যবান।",
+      "writer": "Theophrastus",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 78,
+      "quote": "সাধারণ মানুষ শুধু ভাবে সময় কীভাবে কাটাবে; প্রতিভাবান মানুষ চেষ্টা করে সময়কে কাজে লাগাতে।",
+      "writer": "Arthur Schopenhauer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 79,
+      "quote": "কোনো কাজ নিয়ে খুব বেশি সময় ধরে ভাবলে সেটি আর কখনও করা হয়ে উঠবে না।",
+      "writer": "Bruce Lee",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 80,
+      "quote": "কর্মদক্ষতা কখনও হঠাৎ আসে না। তা সবসময়ই উৎকর্ষের প্রতি দায়বদ্ধতা, বুদ্ধিদীপ্ত পরিকল্পনা আর একাগ্র চেষ্টার ফল।",
+      "writer": "Paul J. Meyer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 81,
+      "quote": "কত ধীরে চলছেন তাতে কিছু যায় আসে না, যতক্ষণ না আপনি থেমে যাচ্ছেন।",
+      "writer": "Confucius",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 82,
+      "quote": "ভবিষ্যৎ তাঁদেরই, যাঁরা নিজেদের স্বপ্নের সৌন্দর্যে বিশ্বাস করেন।",
+      "writer": "Eleanor Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 83,
+      "quote": "লক্ষ্যে পৌঁছে আপনি কী পেলেন, তার চেয়ে বেশি গুরুত্বপূর্ণ হলো লক্ষ্যে পৌঁছে আপনি কী হয়ে উঠলেন।",
+      "writer": "Zig Ziglar",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 84,
+      "quote": "লক্ষ্য স্থির করাই অদৃশ্যকে দৃশ্যমান করে তোলার প্রথম ধাপ।",
+      "writer": "Tony Robbins",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 85,
+      "quote": "যে শটগুলো আপনি নেন না, তার 100%-ই আপনি মিস করেন।",
+      "writer": "Wayne Gretzky",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 86,
+      "quote": "লড়াই যত কঠিন, জয় তত গৌরবময়।",
+      "writer": "Thomas Paine",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 87,
+      "quote": "ছোট ছোট অনেক জিনিস একসঙ্গে জুড়েই মহৎ কিছু গড়ে ওঠে।",
+      "writer": "Vincent van Gogh",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 88,
+      "quote": "যেখানে আছেন, সেখান থেকেই শুরু করুন। যা আছে, তা-ই কাজে লাগান। যতটুকু পারেন, করুন।",
+      "writer": "Arthur Ashe",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 89,
+      "quote": "সবসময় আরও ভালো করার চেষ্টা থেকেই ধীরে ধীরে উৎকর্ষ আসে।",
+      "writer": "Pat Riley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 90,
+      "quote": "দেখা যাবে, সাফল্য একটি যাত্রা, কোনো গন্তব্য নয়।",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 91,
+      "quote": "কোনো স্বপ্ন পূরণ করতে সময় লাগবে, শুধু এই কারণে স্বপ্নটি কখনও ছাড়বেন না। সময় তো এমনিতেও কেটে যাবে।",
+      "writer": "Earl Nightingale",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 92,
+      "quote": "উচ্চাকাঙ্ক্ষা হলো সাফল্যের পথ। অধ্যবসায় হলো সেই গাড়ি, যাতে চড়ে আপনি পৌঁছান।",
+      "writer": "Bill Bradley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 93,
+      "quote": "এই পৃথিবীতে কোনো কিছুই অধ্যবসায়ের জায়গা নিতে পারে না।",
+      "writer": "Calvin Coolidge",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 94,
+      "quote": "লক্ষ্য থেকে চোখ সরালে যে ভয়ংকর জিনিসগুলো দেখা যায়, সেগুলোই বাধা।",
+      "writer": "Henry Ford",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 95,
+      "quote": "আমাদের আগামীকালকে বাস্তব করে তোলার পথে একমাত্র সীমা হবে আমাদের আজকের সংশয়।",
+      "writer": "Franklin D. Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 96,
+      "quote": "আপনি কাজ না করলে স্বপ্নও কাজ করে না।",
+      "writer": "John C. Maxwell",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 97,
+      "quote": "লক্ষ্য আর সাফল্যের মাঝখানের সেতু হলো শৃঙ্খলা।",
+      "writer": "Jim Rohn",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 98,
+      "quote": "সাধারণ আর অসাধারণের মধ্যে তফাত ওই বাড়তি একটুখানির।",
+      "writer": "Jimmy Johnson",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 99,
+      "quote": "জয় তাঁদেরই, যাঁরা সবচেয়ে বেশি লেগে থাকেন।",
+      "writer": "Napoleon Bonaparte",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 100,
+      "quote": "টাকা বা চেনাজানার ব্যাপার নয়। আসল হলো সবার চেয়ে বেশি খাটার আর সবার চেয়ে বেশি শেখার ইচ্ছে।",
+      "writer": "Mark Cuban",
+      "category": "Achievement"
+    }
+  ]
+}

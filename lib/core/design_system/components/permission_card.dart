@@ -78,10 +78,9 @@ class PermissionCard extends StatelessWidget {
               actionLabel!,
               title,
             ),
-            child: Text(
-              actionLabel!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(actionLabel!, maxLines: 1),
             ),
           )
         : unknown && !granted
@@ -159,7 +158,7 @@ class PermissionCard extends StatelessWidget {
         if (!stacked && control != null) ...[
           const SizedBox(width: AppSpacing.sm),
           // Not a flex child — that would halve the text column. Room for
-          // "Open settings" beside a long title, ellipsized past the cap.
+          // "Open settings" beside a long title; the label shrinks past the cap.
           ConstrainedBox(
             constraints: BoxConstraints(
               maxWidth: MediaQuery.sizeOf(context).width * 0.4,

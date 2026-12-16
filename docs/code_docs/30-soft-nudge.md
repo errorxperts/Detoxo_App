@@ -142,7 +142,7 @@ A wall's job is to interrupt; a nudge's job is the opposite — it must never ta
 meant for the feed. Shared with the bubble and the wall: `overlayType()` from `OverlayWindows.kt`,
 the `Settings.canDrawOverlays` guard with its `OVERLAY_RECHECK_MS` throttle and one-shot warning,
 and the `removeView`-swallowing teardown. The card is a `LinearLayout` — no custom `onDraw`;
-copy is in `res/values/strings.xml` as `nudge_title` / `nudge_body` / `nudge_dismiss`.
+copy is in `res/values*/strings_l10n.xml` ([32](32-localization.md)) as `nudge_title` / `nudge_body` / `nudge_dismiss`.
 
 **The look** is the app's Frozen Glass kit ([25](25-block-screen.md), `overlay/FrozenGlass.kt`)
 in the app's own theme: light or dark by `wallIsDark(ConfigStore.appThemeMode, isSystemDark)`,
@@ -154,7 +154,7 @@ keeps `shadow-glass`'s inset edge layers; its outer drop shadow is left out
 (`ponytail:` the window is exactly the card — that is the passthrough contract — so the shadow
 would only be clipped, and a margin for it would swallow feed taps around the card). Type is
 Manrope with tabular figures: the title in `label` 15 Bold ink, compact — "Instagram · 15m"
-(`nudge_title`, `UsageQuery.formatHm`, the app's duration form) — the body in `subhead` 13
+(`nudge_title`, `formatHm`, the app's duration form) — the body in `subhead` 13
 SemiBold ink-2. No teal and no system font is left.
 
 The card carries one action, **Leave** (`goHome`) — a `fill-quiet` pill in `label` ink, at least
@@ -299,7 +299,7 @@ android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/FrozenGlass.kt   (DxT
 android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt
 android/app/src/main/kotlin/com/errorxperts/detoxo/engine/ConfigStore.kt
 android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt
-android/app/src/main/res/values/strings.xml
+android/app/src/main/res/values*/strings_l10n.xml
 android/app/src/test/kotlin/com/errorxperts/detoxo/engine/NudgeTrackerTest.kt
 android/app/src/test/kotlin/com/errorxperts/detoxo/overlay/BlockScreenGeometryTest.kt
 

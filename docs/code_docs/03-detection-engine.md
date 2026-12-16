@@ -850,7 +850,7 @@ writes don't re-serialise it.
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/ConfigStore.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/RuleEngine.kt` — the rules snapshot the two rule arms and the boundary check consult ([27](27-rules-engine.md))
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/DateKeys.kt`
-- `android/app/src/main/res/values/strings.xml` — block toast (`toast_blocked`, now the fallback when the block screen cannot be raised) + the block screen's `wall_*` copy + FGS notification strings
+- `android/app/src/main/res/values*/strings_l10n.xml` (generated, [32](32-localization.md)) — block toast (`toast_blocked`, now the fallback when the block screen cannot be raised) + the block screen's `wall_*` copy + FGS notification strings
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/BlockScreenOverlay.kt`, `BlockScreenRenderer.kt` — the intervention wall the block sites raise ([25](25-block-screen.md))
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/NudgeTracker.kt` — the soft-nudge dwell machine `tickNudge` drives ([30](30-soft-nudge.md))
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/overlay/NudgeOverlay.kt` — the card it raises ([30](30-soft-nudge.md))

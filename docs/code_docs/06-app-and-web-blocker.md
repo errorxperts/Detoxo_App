@@ -168,7 +168,7 @@ inside the app when the block lands. `onAppBlocked(pkg)`:
    blocks-today stat as reel blocks.
 4. Toast **"\<app label\> is blocked by Detoxo"** (label resolved via
    PackageManager, falling back to the package; the copy is the shared
-   `strings.xml` `toast_blocked` — one string for both whole-app and web
+   `strings_l10n.xml` `toast_blocked` ([32](32-localization.md)) — one string for both whole-app and web
    blocks so they can never drift apart), block vibration, then
    `performGlobalAction(GLOBAL_ACTION_HOME)` — HOME, not BACK, because BACK
    would just navigate within the blocked app.
@@ -828,7 +828,7 @@ must not reach logcat); the `webBlocked` event is consumed by
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt` (`handleBrowser` web branch; `onAppBlocked` + `refreshAppBlocklist`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt` (`pushWebBlocklist`, `pushAppBlocklist`, `pushSettings`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/ConfigStore.kt` (web-block persistence + counters; `blockedAppPackages`)
-- `android/app/src/main/res/values/strings.xml` (`toast_blocked` — shared web/whole-app block toast; `toast_blocked_adult` — unnamed adult-list toast)
+- `android/app/src/main/res/values*/strings_l10n.xml` (`toast_blocked` — shared web/whole-app block toast; `toast_blocked_adult` — unnamed adult-list toast)
 - `android/app/src/main/assets/adult_domains.txt.gz` (GENERATED 18+ list — never hand-edited)
 - `tool/web_blocker/blocked_websites.json` (18+ list source: `domains`, `tlds`, `allow`)
 - `tool/web_blocker/compile_adult_list.py` (`bash tool/dev.sh adultlist` — compiles the source into the asset)

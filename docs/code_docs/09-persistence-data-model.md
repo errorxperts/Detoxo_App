@@ -111,7 +111,7 @@ Each key maps to exactly one repository that owns its JSON shape:
 
 ### 1.2 Per-key value shapes
 
-- **`app_settings`** — the whole `AppSettings` entity as a single JSON object
+- **`app_settings`** — the whole `AppSettings` entity (incl. `language`: `SYSTEM` or an ISO code, [32](32-localization.md)) as a single JSON object
   (`activePlan`, `baseMode` [the sticky base plan an override reverts to — wire key
   `baseMode`, only ever `BLOCK_ALL`/`CURIOUS`; `fromJson` collapses anything else,
   incl. an override plan or legacy `paused`, to Block All], `defaultBlockMode`,
@@ -357,9 +357,10 @@ are cached per store instance (see [17](17-content-counter.md) §3).
 | `cc_hourly_today` | String (CSV) | "" | Today's usage ms per local hour, 24 values — the Rhythm widget's bars; zeroed by the shared `cc_date` rollover |
 | `cc_reel_limits` | String (JSON array) | "" | Mirror of the `pushRules` snapshot's reel-meter entries (`RuleEngine.reelMetersJson`) — the Time limit widget's soonest limit, readable with the service down |
 | `widget_payload` | String (JSON) | — | The last home-widget payload (IM-02's nine keys) `ReelWidgetSync` wrote; what every pinned widget draws |
-| `widget_rendered_key` | String | — | `WidgetPayload.visibleKey` of the last full render — an equal key skips the redraw |
-| `widget_previews_version` | Long | −1 | versionCode whose Android 15+ widget-picker previews were published |
+| `widget_rendered_key` | String | — | `WidgetPayload.visibleKey` of the last full render — an equal key skips the redraw; the language is part of it |
+| `widget_previews` | String | "" | `versionCode\|language` whose Android 15+ widget-picker previews were published |
 | `block_screen_style` | String (JSON) | "" | Block-screen appearance **+ its `enabled` switch** (Dart `BlockScreenStyle.toWire`: `enabled`, `showCount`, `showOpens`, `backDelaySec`; an older map's `theme` / `background` / `design` / `accentByUsage` are ignored); owned by `ConfigStore`, read once per debounced block in `BlockScreenOverlay.show` ([25](25-block-screen.md) §6). No Hive counterpart — native is the single source of truth. **New installs persist `showOpens: false`**: the onboarding hand-off writes it before `setOnboarded` ([13](13-onboarding-permissions.md)); the entity and native defaults stay `true`, so an upgraded install keeps its stored choice |
+| `app_language` | String | `SYSTEM` | The language picked in Detoxo (`SYSTEM` or `en` / `hi` / `bn` / …), pushed with `pushSettings`; every native text is read in it, also while the app is closed ([32](32-localization.md)) |
 | `app_theme_mode` | String | "" | The app's theme choice (`SYSTEM` / `LIGHT` / `DARK`, Dart `AppThemeMode`), pushed with `pushSettings` (`themeMode`, whitelisted): the block screen's light/dark look follows it ([25](25-block-screen.md) §6). "" = never pushed → the device's night mode |
 
 **Counting** (`recordCount(pkg, dateKey)`): on a stored-date mismatch it resets

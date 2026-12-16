@@ -127,6 +127,12 @@ progress. Unlock with your fingerprint or face where supported, with a lockout a
 too many wrong tries. Optional device-admin protection makes Detoxo harder to uninstall
 on impulse — a real commitment device for future-you.
 
+### In your language
+Detoxo speaks **English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada and
+Malayalam** — every screen, the block screen and its quotes, the widgets, the bubble
+and the notifications. It starts in your phone's language, and you can pick another one
+just for Detoxo.
+
 ### Runs quietly, always on
 Once set up, Detoxo does its job in the background with a small status notification so
 you always know it's watching your back. It keeps working even if you swipe the app
@@ -136,7 +142,7 @@ away, and comes back after a restart.
 
 ## Getting started (Android)
 
-1. Open Detoxo and follow the short walkthrough.
+1. Open Detoxo, choose your language and follow the short walkthrough.
 2. Grant two key permissions — **Accessibility** (so Detoxo can see when a reel is on
    screen) and **Display over other apps** (so the block screen, the bubble and nudges
    can appear).

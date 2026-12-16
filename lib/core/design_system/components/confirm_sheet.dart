@@ -259,8 +259,6 @@ class _ConfirmBodyState extends State<_ConfirmBody>
                 child: Text(
                   widget.title,
                   textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.titleSheet.copyWith(color: t.ink),
                 ),
               ),
@@ -271,8 +269,6 @@ class _ConfirmBodyState extends State<_ConfirmBody>
                   child: Text(
                     message,
                     textAlign: TextAlign.center,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
                     style: AppTypography.message.copyWith(color: t.ink2),
                   ),
                 ),

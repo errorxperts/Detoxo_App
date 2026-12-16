@@ -71,9 +71,9 @@ class GlassListTile extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
+                      // No line cap: the row grows, and some languages need a
+                      // third line for what English says in two.
                       style: AppTypography.subhead.copyWith(color: t.ink2),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                     ),
                 ],
               ),

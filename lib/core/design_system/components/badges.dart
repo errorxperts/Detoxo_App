@@ -66,8 +66,8 @@ class Pill extends StatelessWidget {
       // A label lives in trailing slots that are NOT flex children (see
       // GlassListTile — making one squeezes the title's Expanded instead), so
       // it has to bound itself: a long word ("Needs usage access") at large
-      // system font scale otherwise overflows the row it sits in. Ellipsis
-      // beats overflow, and no status is legitimately this wide.
+      // system font scale otherwise overflows the row it sits in. A second
+      // line takes what one cannot (Tamil), then ellipsis beats overflow.
       constraints: BoxConstraints(
         maxWidth: MediaQuery.sizeOf(context).width * 0.4,
       ),
@@ -78,7 +78,7 @@ class Pill extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.subhead.copyWith(color: context.tokens.ink2),
             ),

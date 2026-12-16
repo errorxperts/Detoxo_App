@@ -65,8 +65,9 @@ flutter test test/<feature>_test.dart   # while iterating on one feature — sec
 bash tool/dev.sh precommit     # before every commit — format, token checks, analyze, test, native tests (JDK 17), boundaries
 ```
 
-`precommit` checks both generated token sets before it analyzes anything:
-`widget_tokens` (`tool/home_widget/gen_tokens.dart --check`) and `design_tokens`
+`precommit` checks the generated files before it analyzes anything:
+`widget_tokens` (`tool/home_widget/gen_tokens.dart --check`), `android_strings`
+(`tool/l10n/gen_android_strings.dart --check`, [32](32-localization.md)) and `design_tokens`
 (`tool/design/gen_design_tokens.dart --check`, which fails when `app_tokens.g.dart` or
 `DxTokens.kt` no longer match `tool/design/{tokens,recipes}.json`). After editing either JSON,
 run the generator without `--check` and commit its outputs.

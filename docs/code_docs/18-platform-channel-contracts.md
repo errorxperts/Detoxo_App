@@ -96,6 +96,7 @@ Method-name constants live in `ChannelMethods` (Dart) and are matched by string 
 | `blockAdultWebsites` | `bool` | |
 | `blockWebsitesForBlockedApps` | `bool` | |
 | `suppressNotifications` | `bool` | Notification suppression on/off. Set-if-changed: on a real change native persists it **and** binds/unbinds the notification listener (`DetoxoNotificationListener.syncBinding`). That is only the responsive half of the "off ⇒ unbound" guarantee — the durable half is `onListenerConnected` re-reading the stored flag, since the OS rebinds on boot regardless ([29](29-notification-suppression.md) §5). Only the switch crosses the channel — the suppressed set is derived natively ([29](29-notification-suppression.md)). |
+| `language` | `String` | `AppLanguage.wire`: `SYSTEM` or an ISO 639-1 code; anything else is dropped. Stored as `ConfigStore.appLanguage`; on a change the notification, bubble and widgets are re-worded at once ([32](32-localization.md)) |
 | `themeMode` | `String` | `AppThemeMode.wire`: `SYSTEM` \| `LIGHT` \| `DARK`; whitelisted (`THEME_MODES`) into `ConfigStore.appThemeMode` — the block screen's light/dark look follows it ([25](25-block-screen.md) §6). An unknown value is dropped. |
 
 **`pushWebBlocklist` payload** — `json` is a JSON-encoded array of

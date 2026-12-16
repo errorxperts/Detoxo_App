@@ -241,7 +241,7 @@ mid-session → silent degradation, no crash; toggle accessibility → unrelated
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/engine/RuleEngine.kt` (`blockingForPackage` — the second consumer)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt` (`shouldSuppressNotification`, the `suppressNotifications` mirror, `reload()`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt` (the `pushSettings` field + the two new arms)
-- `android/app/src/main/AndroidManifest.xml` (the `<service>`), `android/app/src/main/res/values/strings.xml` (`notification_listener_label`)
+- `android/app/src/main/AndroidManifest.xml` (the `<service>`), `android/app/src/main/res/values*/strings_l10n.xml` (`notification_listener_label`)
 - `lib/core/constants/channel_constants.dart`, `lib/core/platform_channels/engine_channel.dart`
 - `lib/features/blocking/shared/domain/entities/app_settings.dart` (`suppressNotifications`)
 - `lib/features/blocking/shared/data/repositories/engine_repository_impl.dart` (`pushSettings`)

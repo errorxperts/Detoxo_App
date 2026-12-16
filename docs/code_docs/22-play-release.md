@@ -170,9 +170,10 @@ and disclosed.
 **Prominent disclosure (in-app, shown before the grant):** implemented in
 `lib/features/permissions/presentation/permission_actions.dart` — an `AppDialog` titled
 *"How Detoxo uses Accessibility"* with **Continue** / **Not now**, shown before the system
-Accessibility screen opens. Its wording mirrors `accessibility_service_description` in
-`android/app/src/main/res/values/strings.xml`; **keep the two in sync**, since review
-compares the in-app disclosure with the service description.
+Accessibility screen opens. Its wording mirrors `accessibilityServiceDescription`; both live in
+`lib/l10n/app_*.arb` ([32](32-localization.md)). **Keep the two in sync in every language**, since review
+compares the in-app disclosure with the service description, and have a fluent reader check each
+translation: it is policy text.
 
 Take a screenshot of that dialog for the Console — reviewers ask where the disclosure is.
 
@@ -353,6 +354,7 @@ conservative.
 
 ## 7. Pre-submission checklist
 
+- [ ] Texts changed since the last release read by a fluent speaker of each language ([32](32-localization.md))
 - [ ] `bash tool/dev.sh precommit` green (format, analyze, test, boundaries)
 - [ ] versionCode bumped in `pubspec.yaml`; `AppConstants.appVersion` matches the build-name
 - [ ] `bash tool/dev.sh release` produces a **release-signed** `.aab` (no debug-signing warning)

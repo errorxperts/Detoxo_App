@@ -57,7 +57,7 @@ On `onServiceConnected` the service sets its static `instance`, marks `ConfigSto
 `startAsForeground()`:
 
 - Creates notification channel `detoxo_protection_channel` (name **"Detoxo Service Status"**, `IMPORTANCE_LOW`, no badge, description "Focus protection active") on API 26+.
-- Builds an ongoing, `PRIORITY_MIN` notification ("Detoxo is active" / "Monitoring and blocking short-form video.", small icon `ic_launcher`). All four user-facing strings come from `res/values/strings.xml` (`fgs_channel_name` / `fgs_channel_description` / `fgs_title` / `fgs_text`), not hardcoded Kotlin.
+- Builds an ongoing, `PRIORITY_MIN` notification ("Detoxo is active" / "Monitoring and blocking short-form video.", small icon `ic_launcher`). All four user-facing strings come from `res/values*/strings_l10n.xml`, read in the app's language (`fgs_channel_name` / `fgs_channel_description` / `fgs_title` / `fgs_text`), not hardcoded Kotlin.
 - Calls `startForeground(NOTIF_ID, notification, FOREGROUND_SERVICE_TYPE_SPECIAL_USE)` on Android 14+ (`UPSIDE_DOWN_CAKE`), else the 2-arg overload.
 
 | Constant | Value |
@@ -231,7 +231,7 @@ try/catch; neither adds a job, an alarm or a permission:
 1. `!store.masterEnabled` → return (the user turned protection off themselves).
 2. `DetoxoAccessibilityService.instance != null` → **recovery**: `clearAlert` cancels any standing notification and zeroes `lastWatchdogNotifiedMs` (so a stale "Protection stopped" never outlives the outage, and a NEW outage isn't silently swallowed by the old debounce), then return. `onServiceConnected` calls the same `clearAlert` so recovery clears immediately rather than at the next 15-min check.
 3. Neither `AccessibilityCheck.isEnabled` nor `store.serviceEverConnected` → return (only nag someone who actually had protection — the setting still lists the dead service after a force-stop, or it connected at least once before the OS/OEM cleared the setting).
-4. Within the 6 h debounce → return; else record the time and post the notification: **"Protection stopped"** / "Detoxo is no longer blocking. Tap to re-enable it.", auto-cancel, deep-linking to `ACTION_ACCESSIBILITY_SETTINGS` (exactly where the re-toggle happens). Channel name/description and title/text come from `res/values/strings.xml` (`watchdog_channel_name` / `watchdog_channel_description` / `watchdog_title` / `watchdog_text`).
+4. Within the 6 h debounce → return; else record the time and post the notification: **"Protection stopped"** / "Detoxo is no longer blocking. Tap to re-enable it.", auto-cancel, deep-linking to `ACTION_ACCESSIBILITY_SETTINGS` (exactly where the re-toggle happens). Channel name/description and title/text come from `res/values*/strings_l10n.xml`, read in the app's language (`watchdog_channel_name` / `watchdog_channel_description` / `watchdog_title` / `watchdog_text`).
 
 Scheduling is idempotent (a still-pending `JOB_ID` is left alone) and armed from two places: the service's own `onServiceConnected` and `BootReceiver`. Everything is try/caught — a missing `POST_NOTIFICATIONS` grant must never crash the job.
 
@@ -261,7 +261,7 @@ Policy set (`res/xml/device_admin_policies.xml`) is deliberately minimal:
 </device-admin>
 ```
 
-Manifest declaration: `exported="true"`, guarded by `android.permission.BIND_DEVICE_ADMIN`, `<meta-data android:name="android.app.device_admin">` → the policies XML, and an `intent-filter` for `DEVICE_ADMIN_ENABLED`. The admin's user-facing strings come from `strings.xml` (`device_admin_label` "Detoxo Uninstall Protection", `device_admin_description`).
+Manifest declaration: `exported="true"`, guarded by `android.permission.BIND_DEVICE_ADMIN`, `<meta-data android:name="android.app.device_admin">` → the policies XML, and an `intent-filter` for `DEVICE_ADMIN_ENABLED`. The admin's user-facing strings come from `strings_l10n.xml` (`device_admin_label` "Detoxo Uninstall Protection", `device_admin_description`).
 
 Admin is opt-in and reversible: `CommandHandler.requestDeviceAdmin()` fires `ACTION_ADD_DEVICE_ADMIN` (with an explanation extra); `removeDeviceAdmin()` calls `dpm.removeActiveAdmin(...)`.
 
@@ -393,9 +393,9 @@ Provider metadata (`res/xml/content_counter_widget_info.xml`, shared by all six)
 
 See §8.
 
-### `strings.xml`
+### `strings.xml` and `strings_l10n.xml`
 
-`app_name` (Detoxo), the accessibility description/summary, `device_admin_label`/`device_admin_description`, `widget_label_*` (the six widget picker names) and `cc_widget_description` ("Today's reels at a glance") — plus the **engine surfaces**: `toast_blocked` (`"%1$s is blocked by Detoxo"`, one shared string for both web and whole-app block toasts so the copy can never drift apart), `toast_blocked_adult` (`"Adult site blocked by Detoxo"` — adult-list hits are never named on screen, EVO-018), the FGS notification strings (`fgs_*`) and the watchdog notification strings (`watchdog_*`).
+`strings.xml` holds only `app_name` (Detoxo, not translatable). Everything else is in `strings_l10n.xml`, one per language, **generated** from `lib/l10n/*.arb` — edit the ARB, never the XML ([32](32-localization.md)): the accessibility description/summary, `device_admin_label`/`device_admin_description`, `widget_label_*` (the six widget picker names) and `cc_widget_description` ("Today's reels at a glance") — plus the **engine surfaces**: `toast_blocked` (`"%1$s is blocked by Detoxo"`, one shared string for both web and whole-app block toasts so the copy can never drift apart), `toast_blocked_adult` (`"Adult site blocked by Detoxo"` — adult-list hits are never named on screen, EVO-018), the FGS notification strings (`fgs_*`) and the watchdog notification strings (`watchdog_*`).
 
 ---
 
@@ -425,7 +425,8 @@ See §8.
 - `android/app/src/main/res/xml/accessibility_service_config.xml`
 - `android/app/src/main/res/xml/device_admin_policies.xml`
 - `android/app/src/main/res/xml/content_counter_widget_info.xml`
-- `android/app/src/main/res/values/strings.xml`
+- `android/app/src/main/res/values/strings.xml`, `res/values*/strings_l10n.xml` (generated)
+- `android/app/src/main/kotlin/com/errorxperts/detoxo/l10n/AppStrings.kt` (`appStrings`, `inAppLanguage`, the shared `formatHm` / `clockLabel` / `planLabel`)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/MainActivity.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt`

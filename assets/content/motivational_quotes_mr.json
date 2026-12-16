@@ -1,0 +1,613 @@
+{
+  "title": "Top 100 Motivational Quotes",
+  "total": 100,
+  "categories": [
+    "Work",
+    "Success",
+    "Peace of Mind",
+    "Time Efficiency",
+    "Achievement"
+  ],
+  "quotes": [
+    {
+      "sr_no": 1,
+      "quote": "उत्तम काम करण्याचा एकमेव मार्ग म्हणजे तुम्ही जे करता त्यावर प्रेम करणे.",
+      "writer": "Steve Jobs",
+      "category": "Work"
+    },
+    {
+      "sr_no": 2,
+      "quote": "कामातला आनंद कामात परिपूर्णता आणतो.",
+      "writer": "Aristotle",
+      "category": "Work"
+    },
+    {
+      "sr_no": 3,
+      "quote": "तुम्ही काम केल्याशिवाय काहीही चालणार नाही.",
+      "writer": "Maya Angelou",
+      "category": "Work"
+    },
+    {
+      "sr_no": 4,
+      "quote": "आयुष्य देऊ करते ते सर्वात मोठे बक्षीस म्हणजे करण्याजोग्या कामासाठी कठोर मेहनत करण्याची संधी.",
+      "writer": "Theodore Roosevelt",
+      "category": "Work"
+    },
+    {
+      "sr_no": 5,
+      "quote": "प्रतिभा म्हणजे एक टक्का प्रेरणा आणि नव्याण्णव टक्के घाम.",
+      "writer": "Thomas A. Edison",
+      "category": "Work"
+    },
+    {
+      "sr_no": 6,
+      "quote": "प्रतिभा मेहनत करत नाही, तेव्हा मेहनत प्रतिभेवर मात करते.",
+      "writer": "Tim Notke",
+      "category": "Work"
+    },
+    {
+      "sr_no": 7,
+      "quote": "आपण जे वारंवार करतो, तेच आपण असतो. म्हणून उत्कृष्टता ही एखादी कृती नसून सवय आहे.",
+      "writer": "Will Durant",
+      "category": "Work"
+    },
+    {
+      "sr_no": 8,
+      "quote": "एखाद्याच्या वाट्याला रस्ते झाडण्याचे काम आले, तर त्याने रस्ते तसे झाडावेत, जशी मायकेलअँजेलोने चित्रे काढली, बीथोव्हेनने संगीत रचले किंवा शेक्सपिअरने कविता लिहिली.",
+      "writer": "Martin Luther King Jr.",
+      "category": "Work"
+    },
+    {
+      "sr_no": 9,
+      "quote": "तुमचे सगळे विचार हातातल्या कामावर एकाग्र करा. सूर्यकिरण एका बिंदूवर एकवटल्याशिवाय जाळत नाहीत.",
+      "writer": "Alexander Graham Bell",
+      "category": "Work"
+    },
+    {
+      "sr_no": 10,
+      "quote": "मेहनत नसेल, तर तणाशिवाय काहीही उगवत नाही.",
+      "writer": "Gordon B. Hinckley",
+      "category": "Work"
+    },
+    {
+      "sr_no": 11,
+      "quote": "चांगले बोलण्यापेक्षा चांगले करणे श्रेष्ठ.",
+      "writer": "Benjamin Franklin",
+      "category": "Work"
+    },
+    {
+      "sr_no": 12,
+      "quote": "हौशी लोक प्रेरणेची वाट पाहत बसतात; बाकीचे आम्ही सरळ उठतो आणि कामाला लागतो.",
+      "writer": "Stephen King",
+      "category": "Work"
+    },
+    {
+      "sr_no": 13,
+      "quote": "परिपूर्णता गाठता येत नाही, पण तिचा पाठलाग केला तर उत्कृष्टता गाठता येते.",
+      "writer": "Vince Lombardi",
+      "category": "Work"
+    },
+    {
+      "sr_no": 14,
+      "quote": "सुरुवात करण्याचा मार्ग म्हणजे बोलणे थांबवणे आणि काम सुरू करणे.",
+      "writer": "Walt Disney",
+      "category": "Work"
+    },
+    {
+      "sr_no": 15,
+      "quote": "दुर्दैवावर मात करणारी एकच गोष्ट आहे, ती म्हणजे मेहनत.",
+      "writer": "Harry Golden",
+      "category": "Work"
+    },
+    {
+      "sr_no": 16,
+      "quote": "घड्याळाकडे पाहत बसू नका; ते जे करते तेच करा. चालत राहा.",
+      "writer": "Sam Levenson",
+      "category": "Work"
+    },
+    {
+      "sr_no": 17,
+      "quote": "योजना लगेच कठोर मेहनतीत उतरल्या नाहीत, तर त्या फक्त चांगले हेतू असतात.",
+      "writer": "Peter Drucker",
+      "category": "Work"
+    },
+    {
+      "sr_no": 18,
+      "quote": "मी यशाची स्वप्ने कधीच पाहिली नाहीत. मी त्यासाठी काम केले.",
+      "writer": "Estée Lauder",
+      "category": "Work"
+    },
+    {
+      "sr_no": 19,
+      "quote": "प्रेरणा असते, पण ती येते तेव्हा तिला तुम्ही काम करताना सापडायला हवे.",
+      "writer": "Pablo Picasso",
+      "category": "Work"
+    },
+    {
+      "sr_no": 20,
+      "quote": "कोणत्याही क्षेत्रातली तज्ज्ञ व्यक्ती कधीतरी नवशिकीच होती.",
+      "writer": "Helen Hayes",
+      "category": "Work"
+    },
+    {
+      "sr_no": 21,
+      "quote": "मी अपयशी ठरलो नाही. मला फक्त न चालणारे 10,000 मार्ग सापडले आहेत.",
+      "writer": "Thomas A. Edison",
+      "category": "Success"
+    },
+    {
+      "sr_no": 22,
+      "quote": "यशस्वी माणूस बनण्यापेक्षा मूल्यवान माणूस बनण्याचा प्रयत्न करा.",
+      "writer": "Albert Einstein",
+      "category": "Success"
+    },
+    {
+      "sr_no": 23,
+      "quote": "यश म्हणजे रोज पुन्हा पुन्हा केलेल्या छोट्या प्रयत्नांची बेरीज.",
+      "writer": "Robert Collier",
+      "category": "Success"
+    },
+    {
+      "sr_no": 24,
+      "quote": "यशाचे रहस्य म्हणजे साधी गोष्ट असाधारणपणे चांगली करणे.",
+      "writer": "John D. Rockefeller Jr.",
+      "category": "Success"
+    },
+    {
+      "sr_no": 25,
+      "quote": "नीट पाहिले, तर एका रात्रीत मिळालेल्या बहुतेक यशांना खूप काळ लागलेला असतो.",
+      "writer": "Steve Jobs",
+      "category": "Success"
+    },
+    {
+      "sr_no": 26,
+      "quote": "यशस्वी योद्धा म्हणजे लेझरसारखे लक्ष केंद्रित करणारा सामान्य माणूस.",
+      "writer": "Bruce Lee",
+      "category": "Success"
+    },
+    {
+      "sr_no": 27,
+      "quote": "यश म्हणजे तुम्ही स्वतःला आवडणे, तुम्ही जे करता ते आवडणे आणि ते ज्या पद्धतीने करता तेही आवडणे.",
+      "writer": "Maya Angelou",
+      "category": "Success"
+    },
+    {
+      "sr_no": 28,
+      "quote": "औपचारिक शिक्षण तुमचा उदरनिर्वाह चालवेल; स्वतः घेतलेले शिक्षण तुम्हाला संपत्ती मिळवून देईल.",
+      "writer": "Jim Rohn",
+      "category": "Success"
+    },
+    {
+      "sr_no": 29,
+      "quote": "यशस्वी लोक आणि खरोखर यशस्वी लोक यांच्यातला फरक हा, की खरोखर यशस्वी लोक जवळपास प्रत्येक गोष्टीला “नाही” म्हणतात.",
+      "writer": "Warren Buffett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 30,
+      "quote": "यशाचा संबंध कृतीशी असल्याचे दिसते. यशस्वी लोक पुढे जात राहतात. त्यांच्याकडून चुका होतात, पण ते हार मानत नाहीत.",
+      "writer": "Conrad Hilton",
+      "category": "Success"
+    },
+    {
+      "sr_no": 31,
+      "quote": "यश हा वाईट शिक्षक आहे. तो हुशार लोकांना भुरळ घालतो आणि आपण हरूच शकत नाही असे वाटायला लावतो.",
+      "writer": "Bill Gates",
+      "category": "Success"
+    },
+    {
+      "sr_no": 32,
+      "quote": "यश श्रमाच्या आधी येते अशी एकमेव जागा म्हणजे शब्दकोश.",
+      "writer": "Vidal Sassoon",
+      "category": "Success"
+    },
+    {
+      "sr_no": 33,
+      "quote": "सात वेळा पडा, आठव्यांदा उठा.",
+      "writer": "Japanese Proverb",
+      "category": "Success"
+    },
+    {
+      "sr_no": 34,
+      "quote": "तयारी आणि संधी जिथे भेटतात, तिथे यश असते.",
+      "writer": "Bobby Unser",
+      "category": "Success"
+    },
+    {
+      "sr_no": 35,
+      "quote": "पराभव अनुभवलेला असतो, तेव्हा विजय सर्वात गोड लागतो.",
+      "writer": "Malcolm Forbes",
+      "category": "Success"
+    },
+    {
+      "sr_no": 36,
+      "quote": "यश ही आनंदाची गुरुकिल्ली नाही. आनंद ही यशाची गुरुकिल्ली आहे. तुम्ही जे करता त्यावर तुमचे प्रेम असेल, तर तुम्ही यशस्वी व्हाल.",
+      "writer": "Albert Schweitzer",
+      "category": "Success"
+    },
+    {
+      "sr_no": 37,
+      "quote": "महान गोष्टीसाठी चांगली गोष्ट सोडायला घाबरू नका.",
+      "writer": "John D. Rockefeller",
+      "category": "Success"
+    },
+    {
+      "sr_no": 38,
+      "quote": "यशाच्या रस्त्यावर गाडी थांबवण्याचा मोह होईल अशा अनेक जागा असतात.",
+      "writer": "Will Rogers",
+      "category": "Success"
+    },
+    {
+      "sr_no": 39,
+      "quote": "तुम्ही किती उंच चढलात हे यश नाही, तर तुम्ही जगात कसा चांगला बदल घडवता हे यश आहे.",
+      "writer": "Roy T. Bennett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 40,
+      "quote": "यश हवे असेल, तर त्यामागे लागू नका; तुम्हाला जे आवडते आणि ज्यावर तुमचा विश्वास आहे ते करा, यश आपोआप येईल.",
+      "writer": "David Frost",
+      "category": "Success"
+    },
+    {
+      "sr_no": 41,
+      "quote": "तुमच्याशिवाय दुसरे काहीही तुम्हाला शांती देऊ शकत नाही.",
+      "writer": "Ralph Waldo Emerson",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 42,
+      "quote": "तुमच्या आयुष्यातला आनंद तुमच्या विचारांच्या दर्जावर अवलंबून असतो.",
+      "writer": "Marcus Aurelius",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 43,
+      "quote": "आपण वास्तवापेक्षा कल्पनेतच जास्त वेळा दुःख भोगतो.",
+      "writer": "Seneca",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 44,
+      "quote": "माणसे गोष्टींमुळे नव्हे, तर त्या गोष्टींकडे पाहण्याच्या त्यांच्या दृष्टिकोनामुळे अस्वस्थ होतात.",
+      "writer": "Epictetus",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 45,
+      "quote": "हजार पोकळ शब्दांपेक्षा शांती देणारा एक शब्द श्रेष्ठ आहे.",
+      "writer": "Gautama Buddha (Dhammapada)",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 46,
+      "quote": "इतरांच्या वागण्यामुळे तुमची मनःशांती भंग होऊ देऊ नका.",
+      "writer": "Dalai Lama",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 47,
+      "quote": "शांतीची सुरुवात एका स्मितहास्याने होते.",
+      "writer": "Mother Teresa",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 48,
+      "quote": "तुमच्या आतच एक शांतता आणि एक आश्रयस्थान आहे, जिथे तुम्ही कधीही जाऊ शकता आणि स्वतःसारखे राहू शकता.",
+      "writer": "Hermann Hesse",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 49,
+      "quote": "काही मिनिटे अनप्लग केले, की जवळपास सगळे पुन्हा चालू लागते, तुम्हीसुद्धा.",
+      "writer": "Anne Lamott",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 50,
+      "quote": "तणावाविरुद्धचे सर्वात मोठे शस्त्र म्हणजे एका विचाराऐवजी दुसरा विचार निवडण्याची आपली क्षमता.",
+      "writer": "William James",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 51,
+      "quote": "शांतपणा हा सामर्थ्याचा पाळणा आहे.",
+      "writer": "Josiah Gilbert Holland",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 52,
+      "quote": "तुम्ही वादळाला शांत करू शकत नाही, म्हणून तो प्रयत्न सोडून द्या. तुम्ही स्वतःला शांत करू शकता. वादळ निघून जाईल.",
+      "writer": "Timber Hawkeye",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 53,
+      "quote": "चिंता उद्याचे दुःख संपवत नाही, ती आजची ताकद संपवते.",
+      "writer": "Corrie ten Boom",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 54,
+      "quote": "मन भासवते तितके आयुष्य गंभीर नसते.",
+      "writer": "Eckhart Tolle",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 55,
+      "quote": "वारा सुटलेल्या आकाशातल्या ढगांसारख्या भावना येतात आणि जातात. सजग श्वास हा मला स्थिर ठेवणारा नांगर आहे.",
+      "writer": "Thich Nhat Hanh",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 56,
+      "quote": "मनःशांती हे तुमचे सर्वोच्च ध्येय ठरवा आणि त्याभोवती तुमचे आयुष्य आखा.",
+      "writer": "Brian Tracy",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 57,
+      "quote": "निसर्ग घाई करत नाही, तरीही सगळे काही पूर्ण होते.",
+      "writer": "Lao Tzu",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 58,
+      "quote": "तुमचे विचार, तुमचे बोलणे आणि तुमची कृती यांत सुसंवाद असतो, तेव्हा आनंद असतो.",
+      "writer": "Mahatma Gandhi",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 59,
+      "quote": "तुमच्या मनावर राज्य करा, नाहीतर ते तुमच्यावर राज्य करेल.",
+      "writer": "Horace",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 60,
+      "quote": "आयुष्य कसे असायला हवे असे तुम्हाला वाटते तसे नव्हे, तर ते जसे आहे तसे समजून घ्यायला मनाला नव्याने शिकवल्यावर शांती मिळते.",
+      "writer": "Wayne Dyer",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 61,
+      "quote": "वेळ आपल्याला सर्वात जास्त हवा असतो, पण आपण तोच सर्वात वाईट प्रकारे वापरतो.",
+      "writer": "William Penn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 62,
+      "quote": "गमावलेला वेळ पुन्हा कधीच सापडत नाही.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 63,
+      "quote": "तुमचे आयुष्यावर प्रेम आहे का? मग वेळ वाया घालवू नका, कारण आयुष्य त्याचेच बनलेले असते.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 64,
+      "quote": "आपल्याला जगायला कमी वेळ मिळतो असे नाही, तर आपण त्यातला बराच वेळ वाया घालवतो.",
+      "writer": "Seneca",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 65,
+      "quote": "तुमच्या वेळापत्रकात जे आहे त्याला प्राधान्य देणे नव्हे, तर तुमच्या प्राधान्यांना वेळापत्रकात जागा देणे महत्त्वाचे आहे.",
+      "writer": "Stephen R. Covey",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 66,
+      "quote": "कार्यक्षमता म्हणजे गोष्टी योग्य रीतीने करणे; परिणामकारकता म्हणजे योग्य गोष्टी करणे.",
+      "writer": "Peter Drucker",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 67,
+      "quote": "तुमचा वेळ मर्यादित आहे, म्हणून दुसऱ्याचे आयुष्य जगण्यात तो वाया घालवू नका.",
+      "writer": "Steve Jobs",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 68,
+      "quote": "वाईट बातमी ही, की वेळ उडून जातो. चांगली बातमी ही, की वैमानिक तुम्ही आहात.",
+      "writer": "Michael Altshuler",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 69,
+      "quote": "तुमच्याकडे पुरेसा वेळ नाही असे म्हणू नका. तुमच्याकडे दिवसाचे तेवढेच तास आहेत, जेवढे हेलन केलर, पाश्चर, मायकेलअँजेलो, मदर तेरेसा, लिओनार्दो दा विंची, थॉमस जेफरसन आणि अल्बर्ट आइन्स्टाइन यांना मिळाले होते.",
+      "writer": "H. Jackson Brown Jr.",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 70,
+      "quote": "चालढकल हा वेळेचा चोर आहे.",
+      "writer": "Edward Young",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 71,
+      "quote": "संयम आणि वेळ हे दोन सर्वात बलवान योद्धे आहेत.",
+      "writer": "Leo Tolstoy",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 72,
+      "quote": "वेळेचे व्यवस्थापन म्हणजेच आयुष्याचे व्यवस्थापन.",
+      "writer": "Robin Sharma",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 73,
+      "quote": "एकतर तुम्ही दिवसाला चालवता, नाहीतर दिवस तुम्हाला चालवतो.",
+      "writer": "Jim Rohn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 74,
+      "quote": "सर्वात महत्त्वाच्या गोष्टी कधीही सर्वात कमी महत्त्वाच्या गोष्टींच्या दयेवर असू नयेत.",
+      "writer": "Johann Wolfgang von Goethe",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 75,
+      "quote": "नुसते व्यस्त राहण्याऐवजी उपयोगी काम करण्यावर लक्ष द्या.",
+      "writer": "Tim Ferriss",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 76,
+      "quote": "जे महत्त्वाचे असते ते क्वचितच तातडीचे असते आणि जे तातडीचे असते ते क्वचितच महत्त्वाचे असते.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 77,
+      "quote": "माणूस खर्च करू शकतो अशी सर्वात मौल्यवान गोष्ट म्हणजे वेळ.",
+      "writer": "Theophrastus",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 78,
+      "quote": "सामान्य माणसे वेळ कसा घालवायचा याचाच फक्त विचार करतात; प्रतिभावान माणूस तो वापरण्याचा प्रयत्न करतो.",
+      "writer": "Arthur Schopenhauer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 79,
+      "quote": "एखाद्या गोष्टीचा विचार करण्यातच खूप वेळ घालवला, तर ती कधीच पूर्ण होणार नाही.",
+      "writer": "Bruce Lee",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 80,
+      "quote": "उत्पादकता कधीही योगायोगाने येत नाही. ती नेहमी उत्कृष्टतेशी असलेली बांधिलकी, हुशारीने केलेले नियोजन आणि एकाग्र प्रयत्न यांचे फळ असते.",
+      "writer": "Paul J. Meyer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 81,
+      "quote": "जोपर्यंत तुम्ही थांबत नाही, तोपर्यंत तुम्ही किती हळू चालता याने फरक पडत नाही.",
+      "writer": "Confucius",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 82,
+      "quote": "भविष्य त्यांचे असते, जे आपल्या स्वप्नांच्या सौंदर्यावर विश्वास ठेवतात.",
+      "writer": "Eleanor Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 83,
+      "quote": "ध्येये गाठून तुम्हाला काय मिळते यापेक्षा ती गाठताना तुम्ही काय बनता हे जास्त महत्त्वाचे आहे.",
+      "writer": "Zig Ziglar",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 84,
+      "quote": "ध्येय ठरवणे ही अदृश्य गोष्ट दृश्य करण्याची पहिली पायरी आहे.",
+      "writer": "Tony Robbins",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 85,
+      "quote": "जे शॉट तुम्ही मारतच नाही, ते 100% हुकतात.",
+      "writer": "Wayne Gretzky",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 86,
+      "quote": "संघर्ष जितका कठीण, तितका विजय अधिक गौरवशाली.",
+      "writer": "Thomas Paine",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 87,
+      "quote": "छोट्या छोट्या गोष्टी एकत्र आल्या की महान गोष्टी घडतात.",
+      "writer": "Vincent van Gogh",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 88,
+      "quote": "जिथे आहात तिथून सुरुवात करा. जे आहे ते वापरा. जे जमेल ते करा.",
+      "writer": "Arthur Ashe",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 89,
+      "quote": "उत्कृष्टता म्हणजे नेहमी आणखी चांगले करण्याच्या धडपडीचे हळूहळू मिळणारे फळ.",
+      "writer": "Pat Riley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 90,
+      "quote": "यशप्राप्ती हा मुक्काम नसून प्रवास असल्याचे दिसून येईल.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 91,
+      "quote": "एखादे स्वप्न पूर्ण व्हायला वेळ लागेल म्हणून ते कधीही सोडू नका. वेळ तर तसाही जाणारच आहे.",
+      "writer": "Earl Nightingale",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 92,
+      "quote": "महत्त्वाकांक्षा हा यशाचा मार्ग आहे. चिकाटी हे तिथे पोहोचवणारे वाहन आहे.",
+      "writer": "Bill Bradley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 93,
+      "quote": "या जगात चिकाटीची जागा दुसरे काहीही घेऊ शकत नाही.",
+      "writer": "Calvin Coolidge",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 94,
+      "quote": "ध्येयावरून नजर हटली की ज्या भीतिदायक गोष्टी दिसतात, तेच अडथळे असतात.",
+      "writer": "Henry Ford",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 95,
+      "quote": "आपला उद्या साकार होण्याला एकच मर्यादा असेल, ती म्हणजे आजच्या आपल्या शंका.",
+      "writer": "Franklin D. Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 96,
+      "quote": "तुम्ही काम केल्याशिवाय स्वप्ने साकार होत नाहीत.",
+      "writer": "John C. Maxwell",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 97,
+      "quote": "शिस्त हा ध्येये आणि यश यांच्यातला पूल आहे.",
+      "writer": "Jim Rohn",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 98,
+      "quote": "सामान्य आणि असामान्य यांच्यातला फरक म्हणजे ते थोडेसे “जास्तीचे”.",
+      "writer": "Jimmy Johnson",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 99,
+      "quote": "विजय सर्वात जास्त चिकाटी असणाऱ्यांचा असतो.",
+      "writer": "Napoleon Bonaparte",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 100,
+      "quote": "हे पैशांबद्दल किंवा ओळखींबद्दल नाही. सर्वांपेक्षा जास्त काम करण्याची आणि जास्त शिकण्याची तयारी महत्त्वाची आहे.",
+      "writer": "Mark Cuban",
+      "category": "Achievement"
+    }
+  ]
+}

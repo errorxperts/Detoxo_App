@@ -55,6 +55,7 @@ path is native; Dart owns config, settings and UI, bridged by **one** MethodChan
 | 29 | [Notification Suppression](29-notification-suppression.md) | Cancels notifications from apps blocked right now (`NotificationListenerService` + the Android-free `SuppressionDecision`), so a locked app can't advertise itself back; the set is derived per notification, never pushed or stored |
 | 30 | [Soft Nudge](30-soft-nudge.md) | The advisory middle setting between blocked and not: the Android-free `NudgeTracker` dwell machine and its own bottom-anchored, touch-passthrough card (`pushNudgeConfig` / `nudgeShown`). Never blocks, never presses BACK |
 | 31 | [Locked Rules & Per-Target Unblock](31-locked-rules-and-unblock.md) | "Unblock Instagram for 15 minutes, leave everything else protected": the Android-free `UnblockRegistry` (`pushTemporaryUnblocks`, monotonic expiry), the wall's Unblock button, the web per-site pause folded into it — and the other half, rules that have no off switch and a rationed override that lifts one by splitting its own windows |
+| 32 | [Localization](32-localization.md) | Nine languages from one set of ARB files: `gen-l10n` for Flutter, a generator for Android's string resources, the language picker, the native locale, the term list, and the gate that stops new English text in code |
 
 ## Glossary
 | Term | Meaning |

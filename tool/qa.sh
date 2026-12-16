@@ -297,7 +297,9 @@ t_e2e() {
 
   # A feature walk (integration_test/<feature>_e2e_test.dart) runs through the
   # same install/prep/screenshot plumbing: E2E_TEST=<file> [SHOTS=<dir>].
-  if flutter test -d "$SERIAL" --reporter expanded \
+  # E2E_ARGS adds flags to the test run, e.g. --dart-define=LANGS=hi,ta.
+  # shellcheck disable=SC2086
+  if flutter test -d "$SERIAL" --reporter expanded ${E2E_ARGS:-} \
        "${E2E_TEST:-integration_test/app_e2e_test.dart}" 2>&1 \
        | tee "$OUT/e2e.log" | shots_pump; then
     printf 'pass\n' > "$OUT/e2e.status"; ok 'e2e passed'

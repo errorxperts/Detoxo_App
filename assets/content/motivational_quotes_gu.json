@@ -1,0 +1,613 @@
+{
+  "title": "Top 100 Motivational Quotes",
+  "total": 100,
+  "categories": [
+    "Work",
+    "Success",
+    "Peace of Mind",
+    "Time Efficiency",
+    "Achievement"
+  ],
+  "quotes": [
+    {
+      "sr_no": 1,
+      "quote": "મહાન કામ કરવાનો એક જ રસ્તો છે: તમે જે કરો છો તેને પ્રેમ કરો.",
+      "writer": "Steve Jobs",
+      "category": "Work"
+    },
+    {
+      "sr_no": 2,
+      "quote": "કામમાં આનંદ આવે તો કામમાં પૂર્ણતા આવે છે.",
+      "writer": "Aristotle",
+      "category": "Work"
+    },
+    {
+      "sr_no": 3,
+      "quote": "તમે કામ ન કરો, તો કંઈ કામ નહીં કરે.",
+      "writer": "Maya Angelou",
+      "category": "Work"
+    },
+    {
+      "sr_no": 4,
+      "quote": "જીવન જે આપે છે તેમાં સૌથી મોટું ઇનામ એ છે કે કરવા જેવા કામમાં દિલથી મહેનત કરવાની તક મળે.",
+      "writer": "Theodore Roosevelt",
+      "category": "Work"
+    },
+    {
+      "sr_no": 5,
+      "quote": "પ્રતિભા એટલે એક ટકો પ્રેરણા અને નવ્વાણું ટકા પરસેવો.",
+      "writer": "Thomas A. Edison",
+      "category": "Work"
+    },
+    {
+      "sr_no": 6,
+      "quote": "પ્રતિભા મહેનત ન કરે, ત્યારે મહેનત પ્રતિભાને હરાવી દે છે.",
+      "writer": "Tim Notke",
+      "category": "Work"
+    },
+    {
+      "sr_no": 7,
+      "quote": "આપણે વારંવાર જે કરીએ છીએ, તે જ આપણે છીએ. એટલે ઉત્કૃષ્ટતા એ કોઈ એક કામ નથી, પણ આદત છે.",
+      "writer": "Will Durant",
+      "category": "Work"
+    },
+    {
+      "sr_no": 8,
+      "quote": "જો કોઈના ભાગે રસ્તા વાળવાનું કામ આવે, તો તેણે રસ્તા એવી રીતે વાળવા જોઈએ જેવી રીતે માઇકલએન્જેલો ચિત્રો દોરતા, બીથોવન સંગીત રચતા કે શેક્સપિયર કવિતા લખતા.",
+      "writer": "Martin Luther King Jr.",
+      "category": "Work"
+    },
+    {
+      "sr_no": 9,
+      "quote": "તમારા બધા વિચારો હાથમાં લીધેલા કામ પર એકાગ્ર કરો. સૂર્યનાં કિરણો એક બિંદુ પર ભેગાં ન થાય ત્યાં સુધી બાળતાં નથી.",
+      "writer": "Alexander Graham Bell",
+      "category": "Work"
+    },
+    {
+      "sr_no": 10,
+      "quote": "મહેનત વગર નીંદણ સિવાય કંઈ ઊગતું નથી.",
+      "writer": "Gordon B. Hinckley",
+      "category": "Work"
+    },
+    {
+      "sr_no": 11,
+      "quote": "સારું બોલવા કરતાં સારું કરી બતાવવું વધુ સારું.",
+      "writer": "Benjamin Franklin",
+      "category": "Work"
+    },
+    {
+      "sr_no": 12,
+      "quote": "શિખાઉ લોકો બેસીને પ્રેરણાની રાહ જુએ છે, આપણે બાકીના લોકો તો બસ ઊભા થઈને કામે લાગી જઈએ છીએ.",
+      "writer": "Stephen King",
+      "category": "Work"
+    },
+    {
+      "sr_no": 13,
+      "quote": "સંપૂર્ણતા મેળવી શકાતી નથી, પણ સંપૂર્ણતાની પાછળ દોડીએ તો ઉત્કૃષ્ટતા સુધી પહોંચી શકીએ.",
+      "writer": "Vince Lombardi",
+      "category": "Work"
+    },
+    {
+      "sr_no": 14,
+      "quote": "શરૂઆત કરવાની રીત એ છે કે વાતો બંધ કરો અને કામ શરૂ કરો.",
+      "writer": "Walt Disney",
+      "category": "Work"
+    },
+    {
+      "sr_no": 15,
+      "quote": "ખરાબ નસીબને હરાવી શકે એવી એક જ વસ્તુ છે: સખત મહેનત.",
+      "writer": "Harry Golden",
+      "category": "Work"
+    },
+    {
+      "sr_no": 16,
+      "quote": "ઘડિયાળ સામે જોયા ન કરો; તે જે કરે છે તે કરો. ચાલતા રહો.",
+      "writer": "Sam Levenson",
+      "category": "Work"
+    },
+    {
+      "sr_no": 17,
+      "quote": "યોજનાઓ તરત જ સખત મહેનતમાં ન ફેરવાય, તો તે ફક્ત સારા ઇરાદા જ છે.",
+      "writer": "Peter Drucker",
+      "category": "Work"
+    },
+    {
+      "sr_no": 18,
+      "quote": "મેં ક્યારેય સફળતાનું સપનું જોયું નથી. મેં તેના માટે મહેનત કરી છે.",
+      "writer": "Estée Lauder",
+      "category": "Work"
+    },
+    {
+      "sr_no": 19,
+      "quote": "પ્રેરણા હોય છે, પણ તે આવે ત્યારે તમે કામ કરતા હોવા જોઈએ.",
+      "writer": "Pablo Picasso",
+      "category": "Work"
+    },
+    {
+      "sr_no": 20,
+      "quote": "કોઈ પણ ક્ષેત્રના નિષ્ણાત ક્યારેક શિખાઉ જ હતા.",
+      "writer": "Helen Hayes",
+      "category": "Work"
+    },
+    {
+      "sr_no": 21,
+      "quote": "હું નિષ્ફળ ગયો નથી. મેં તો બસ એવી 10,000 રીતો શોધી કાઢી છે જે કામ નહીં કરે.",
+      "writer": "Thomas A. Edison",
+      "category": "Success"
+    },
+    {
+      "sr_no": 22,
+      "quote": "સફળ માણસ બનવાનો નહીં, પણ મૂલ્યવાન માણસ બનવાનો પ્રયત્ન કરો.",
+      "writer": "Albert Einstein",
+      "category": "Success"
+    },
+    {
+      "sr_no": 23,
+      "quote": "સફળતા એટલે રોજેરોજ કરેલા નાના-નાના પ્રયત્નોનો સરવાળો.",
+      "writer": "Robert Collier",
+      "category": "Success"
+    },
+    {
+      "sr_no": 24,
+      "quote": "સફળતાનું રહસ્ય એ છે કે સામાન્ય કામને અસામાન્ય રીતે સારું કરવું.",
+      "writer": "John D. Rockefeller Jr.",
+      "category": "Success"
+    },
+    {
+      "sr_no": 25,
+      "quote": "ખરેખર ધ્યાનથી જુઓ, તો રાતોરાત મળેલી મોટા ભાગની સફળતાઓને બહુ લાંબો સમય લાગ્યો હોય છે.",
+      "writer": "Steve Jobs",
+      "category": "Success"
+    },
+    {
+      "sr_no": 26,
+      "quote": "સફળ યોદ્ધા એટલે લેસર જેવી એકાગ્રતા ધરાવતો સામાન્ય માણસ.",
+      "writer": "Bruce Lee",
+      "category": "Success"
+    },
+    {
+      "sr_no": 27,
+      "quote": "સફળતા એટલે પોતે પોતાને ગમવું, પોતાનું કામ ગમવું અને તે કરવાની પોતાની રીત ગમવી.",
+      "writer": "Maya Angelou",
+      "category": "Success"
+    },
+    {
+      "sr_no": 28,
+      "quote": "ઔપચારિક શિક્ષણ તમને રોજીરોટી આપશે; જાતે મેળવેલું શિક્ષણ તમને સમૃદ્ધ બનાવશે.",
+      "writer": "Jim Rohn",
+      "category": "Success"
+    },
+    {
+      "sr_no": 29,
+      "quote": "સફળ લોકો અને ખરેખર સફળ લોકો વચ્ચે ફરક એ છે કે ખરેખર સફળ લોકો લગભગ દરેક વાતને ના પાડે છે.",
+      "writer": "Warren Buffett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 30,
+      "quote": "સફળતાનો સંબંધ કામ કરવા સાથે હોય એવું લાગે છે. સફળ લોકો આગળ વધતા રહે છે. તેઓ ભૂલો કરે છે, પણ હાર માનતા નથી.",
+      "writer": "Conrad Hilton",
+      "category": "Success"
+    },
+    {
+      "sr_no": 31,
+      "quote": "સફળતા બહુ ખરાબ શિક્ષક છે. તે હોશિયાર લોકોને એવું માનવા લલચાવે છે કે તેઓ હારી જ ન શકે.",
+      "writer": "Bill Gates",
+      "category": "Success"
+    },
+    {
+      "sr_no": 32,
+      "quote": "સફળતા મહેનત પહેલાં આવે એવી એક જ જગ્યા છે: શબ્દકોશ.",
+      "writer": "Vidal Sassoon",
+      "category": "Success"
+    },
+    {
+      "sr_no": 33,
+      "quote": "સાત વાર પડો, આઠ વાર ઊભા થાઓ.",
+      "writer": "Japanese Proverb",
+      "category": "Success"
+    },
+    {
+      "sr_no": 34,
+      "quote": "જ્યાં તૈયારી અને તક ભેગાં થાય, ત્યાં સફળતા મળે છે.",
+      "writer": "Bobby Unser",
+      "category": "Success"
+    },
+    {
+      "sr_no": 35,
+      "quote": "હાર જોઈ હોય, ત્યારે જીત સૌથી મીઠી લાગે છે.",
+      "writer": "Malcolm Forbes",
+      "category": "Success"
+    },
+    {
+      "sr_no": 36,
+      "quote": "સફળતા ખુશીની ચાવી નથી. ખુશી સફળતાની ચાવી છે. તમે જે કરો છો તે તમને ગમતું હોય, તો તમે સફળ થશો.",
+      "writer": "Albert Schweitzer",
+      "category": "Success"
+    },
+    {
+      "sr_no": 37,
+      "quote": "ઉત્તમ મેળવવા માટે સારું છોડતાં ડરો નહીં.",
+      "writer": "John D. Rockefeller",
+      "category": "Success"
+    },
+    {
+      "sr_no": 38,
+      "quote": "સફળતાના રસ્તા પર પાર્કિંગની લલચાવનારી જગ્યાઓ ઘણી આવે છે.",
+      "writer": "Will Rogers",
+      "category": "Success"
+    },
+    {
+      "sr_no": 39,
+      "quote": "તમે કેટલે ઊંચે ચઢ્યા તે સફળતા નથી, પણ તમે દુનિયામાં કેવો સારો ફરક લાવો છો તે સફળતા છે.",
+      "writer": "Roy T. Bennett",
+      "category": "Success"
+    },
+    {
+      "sr_no": 40,
+      "quote": "સફળતા જોઈતી હોય તો તેને નિશાન ન બનાવો; તમને જે ગમે છે અને જેમાં તમે માનો છો તે કરો, સફળતા આપોઆપ આવશે.",
+      "writer": "David Frost",
+      "category": "Success"
+    },
+    {
+      "sr_no": 41,
+      "quote": "તમારા સિવાય બીજું કોઈ તમને શાંતિ આપી શકતું નથી.",
+      "writer": "Ralph Waldo Emerson",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 42,
+      "quote": "તમારા જીવનની ખુશી તમારા વિચારોની ગુણવત્તા પર આધાર રાખે છે.",
+      "writer": "Marcus Aurelius",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 43,
+      "quote": "આપણે વાસ્તવિકતા કરતાં કલ્પનામાં વધુ વાર દુઃખી થઈએ છીએ.",
+      "writer": "Seneca",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 44,
+      "quote": "માણસો ઘટનાઓથી નહીં, પણ તે ઘટનાઓને જોવાની પોતાની દૃષ્ટિથી અશાંત થાય છે.",
+      "writer": "Epictetus",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 45,
+      "quote": "હજાર પોકળ શબ્દો કરતાં શાંતિ આપે એવો એક શબ્દ વધુ સારો.",
+      "writer": "Gautama Buddha (Dhammapada)",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 46,
+      "quote": "બીજાના વર્તનને તમારી અંદરની શાંતિ છીનવી લેવા ન દો.",
+      "writer": "Dalai Lama",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 47,
+      "quote": "શાંતિની શરૂઆત સ્મિતથી થાય છે.",
+      "writer": "Mother Teresa",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 48,
+      "quote": "તમારી અંદર એક એવી શાંતિ અને એવો આશરો છે, જ્યાં તમે ગમે ત્યારે પાછા જઈ શકો અને પોતે જેવા છો તેવા રહી શકો.",
+      "writer": "Hermann Hesse",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 49,
+      "quote": "થોડી મિનિટ માટે પ્લગ કાઢી નાખો તો લગભગ બધું ફરી કામ કરવા લાગે છે, તમે પણ.",
+      "writer": "Anne Lamott",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 50,
+      "quote": "તણાવ સામે સૌથી મોટું શસ્ત્ર એ છે કે આપણે એક વિચારને બદલે બીજો વિચાર પસંદ કરી શકીએ છીએ.",
+      "writer": "William James",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 51,
+      "quote": "શાંત સ્વભાવ શક્તિનું પારણું છે.",
+      "writer": "Josiah Gilbert Holland",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 52,
+      "quote": "તમે તોફાનને શાંત કરી શકતા નથી, એટલે એવો પ્રયત્ન છોડી દો. તમે પોતાને શાંત કરી શકો છો. તોફાન પસાર થઈ જશે.",
+      "writer": "Timber Hawkeye",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 53,
+      "quote": "ચિંતા આવતી કાલનું દુઃખ ઓછું કરતી નથી, તે આજની તાકાત છીનવી લે છે.",
+      "writer": "Corrie ten Boom",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 54,
+      "quote": "મન જેટલું ગંભીર બતાવે છે, જીવન એટલું ગંભીર નથી.",
+      "writer": "Eckhart Tolle",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 55,
+      "quote": "પવનવાળા આકાશમાં વાદળોની જેમ લાગણીઓ આવે છે અને જાય છે. સભાનપણે લીધેલો શ્વાસ મારું લંગર છે.",
+      "writer": "Thich Nhat Hanh",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 56,
+      "quote": "મનની શાંતિને તમારું સૌથી મોટું ધ્યેય બનાવો અને તમારું જીવન તેની આસપાસ ગોઠવો.",
+      "writer": "Brian Tracy",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 57,
+      "quote": "કુદરત ઉતાવળ કરતી નથી, છતાં બધું પૂરું થાય છે.",
+      "writer": "Lao Tzu",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 58,
+      "quote": "તમે જે વિચારો, જે બોલો અને જે કરો, તે ત્રણેય વચ્ચે સુમેળ હોય ત્યારે સુખ છે.",
+      "writer": "Mahatma Gandhi",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 59,
+      "quote": "તમારા મન પર રાજ કરો, નહીં તો તે તમારા પર રાજ કરશે.",
+      "writer": "Horace",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 60,
+      "quote": "જીવન આપણા મતે જેવું હોવું જોઈએ તેવું નહીં, પણ જેવું છે તેવું સ્વીકારવા મનને ફરી કેળવીએ, તેનું પરિણામ શાંતિ છે.",
+      "writer": "Wayne Dyer",
+      "category": "Peace of Mind"
+    },
+    {
+      "sr_no": 61,
+      "quote": "સમય આપણને સૌથી વધુ જોઈએ છે, પણ તેને જ આપણે સૌથી ખરાબ રીતે વાપરીએ છીએ.",
+      "writer": "William Penn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 62,
+      "quote": "ગુમાવેલો સમય ફરી ક્યારેય મળતો નથી.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 63,
+      "quote": "શું તમને જીવન વહાલું છે? તો સમય વેડફશો નહીં, કારણ કે જીવન સમયનું જ બનેલું છે.",
+      "writer": "Benjamin Franklin",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 64,
+      "quote": "આપણી પાસે જીવવા માટે ઓછો સમય છે એવું નથી, પણ આપણે તેમાંથી ઘણો વેડફી નાખીએ છીએ.",
+      "writer": "Seneca",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 65,
+      "quote": "તમારા શેડ્યૂલમાં જે છે તેને પ્રાથમિકતા આપવી એ ચાવી નથી, પણ તમારી પ્રાથમિકતાઓને શેડ્યૂલમાં મૂકવી એ ચાવી છે.",
+      "writer": "Stephen R. Covey",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 66,
+      "quote": "કાર્યક્ષમતા એટલે કામ સાચી રીતે કરવું; અસરકારકતા એટલે સાચું કામ કરવું.",
+      "writer": "Peter Drucker",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 67,
+      "quote": "તમારો સમય મર્યાદિત છે, એટલે બીજા કોઈનું જીવન જીવવામાં તેને વેડફશો નહીં.",
+      "writer": "Steve Jobs",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 68,
+      "quote": "ખરાબ સમાચાર એ છે કે સમય ઊડે છે. સારા સમાચાર એ છે કે પાઇલટ તમે છો.",
+      "writer": "Michael Altshuler",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 69,
+      "quote": "તમારી પાસે પૂરતો સમય નથી એવું ન કહો. તમારી પાસે રોજ એટલા જ કલાક છે જેટલા હેલન કેલર, પાશ્ચર, માઇકલએન્જેલો, મધર ટેરેસા, લિયોનાર્ડો દ વિન્ચી, થોમસ જેફરસન અને આલ્બર્ટ આઇન્સ્ટાઇનને મળ્યા હતા.",
+      "writer": "H. Jackson Brown Jr.",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 70,
+      "quote": "કામ ટાળવાની ટેવ સમયની ચોર છે.",
+      "writer": "Edward Young",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 71,
+      "quote": "સૌથી શક્તિશાળી બે યોદ્ધા છે ધીરજ અને સમય.",
+      "writer": "Leo Tolstoy",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 72,
+      "quote": "સમયનું સંચાલન એ જ જીવનનું સંચાલન છે.",
+      "writer": "Robin Sharma",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 73,
+      "quote": "કાં તો તમે દિવસને ચલાવો છો, કાં તો દિવસ તમને ચલાવે છે.",
+      "writer": "Jim Rohn",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 74,
+      "quote": "જે સૌથી વધુ મહત્ત્વનું છે, તે ક્યારેય સૌથી ઓછા મહત્ત્વની વસ્તુઓની દયા પર ન હોવું જોઈએ.",
+      "writer": "Johann Wolfgang von Goethe",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 75,
+      "quote": "વ્યસ્ત રહેવા પર નહીં, પણ ખરેખર કામ પાર પાડવા પર ધ્યાન આપો.",
+      "writer": "Tim Ferriss",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 76,
+      "quote": "જે મહત્ત્વનું હોય તે ભાગ્યે જ તાકીદનું હોય છે, અને જે તાકીદનું હોય તે ભાગ્યે જ મહત્ત્વનું હોય છે.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 77,
+      "quote": "માણસ ખર્ચી શકે એવી સૌથી કીમતી વસ્તુ સમય છે.",
+      "writer": "Theophrastus",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 78,
+      "quote": "સામાન્ય લોકો ફક્ત સમય કેવી રીતે પસાર કરવો તે વિચારે છે; પ્રતિભાશાળી માણસ તેનો ઉપયોગ કરવાનો પ્રયત્ન કરે છે.",
+      "writer": "Arthur Schopenhauer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 79,
+      "quote": "કોઈ કામ વિશે વિચારવામાં જ બહુ સમય કાઢશો, તો તે ક્યારેય પૂરું નહીં થાય.",
+      "writer": "Bruce Lee",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 80,
+      "quote": "ઉત્પાદકતા ક્યારેય અકસ્માતે આવતી નથી. તે હંમેશાં ઉત્કૃષ્ટતા માટેની પ્રતિબદ્ધતા, સમજદારીભર્યા આયોજન અને એકાગ્ર પ્રયત્નનું પરિણામ હોય છે.",
+      "writer": "Paul J. Meyer",
+      "category": "Time Efficiency"
+    },
+    {
+      "sr_no": 81,
+      "quote": "તમે કેટલું ધીમે ચાલો છો તેનો વાંધો નથી, બસ અટકશો નહીં.",
+      "writer": "Confucius",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 82,
+      "quote": "ભવિષ્ય તેમનું છે જેઓ પોતાનાં સપનાંની સુંદરતામાં વિશ્વાસ રાખે છે.",
+      "writer": "Eleanor Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 83,
+      "quote": "ધ્યેય પૂરાં કરીને તમને શું મળે છે તે એટલું મહત્ત્વનું નથી, જેટલું એ કે તેનાથી તમે કેવા બનો છો.",
+      "writer": "Zig Ziglar",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 84,
+      "quote": "ધ્યેય નક્કી કરવું એ અદૃશ્યને દૃશ્યમાં ફેરવવાનું પહેલું પગલું છે.",
+      "writer": "Tony Robbins",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 85,
+      "quote": "તમે જે શૉટ રમતા જ નથી, તેમાંથી 100% ચૂકી જાઓ છો.",
+      "writer": "Wayne Gretzky",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 86,
+      "quote": "સંઘર્ષ જેટલો કઠિન, વિજય એટલો જ ભવ્ય.",
+      "writer": "Thomas Paine",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 87,
+      "quote": "મહાન કાર્યો અનેક નાની-નાની વસ્તુઓ ભેગી થવાથી બને છે.",
+      "writer": "Vincent van Gogh",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 88,
+      "quote": "જ્યાં છો ત્યાંથી શરૂ કરો. જે છે તે વાપરો. જે થઈ શકે તે કરો.",
+      "writer": "Arthur Ashe",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 89,
+      "quote": "હંમેશાં વધુ સારું કરવાના પ્રયત્નનું ધીમે-ધીમે મળતું પરિણામ એટલે ઉત્કૃષ્ટતા.",
+      "writer": "Pat Riley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 90,
+      "quote": "સિદ્ધિ એક મંજિલ નહીં, પણ એક સફર સાબિત થશે.",
+      "writer": "Dwight D. Eisenhower",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 91,
+      "quote": "કોઈ સપનું પૂરું કરવામાં સમય લાગશે, ફક્ત એ કારણે તેને ક્યારેય છોડશો નહીં. સમય તો આમેય પસાર થવાનો જ છે.",
+      "writer": "Earl Nightingale",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 92,
+      "quote": "મહત્ત્વાકાંક્ષા સફળતાનો રસ્તો છે. ખંત એ વાહન છે જેમાં તમે ત્યાં પહોંચો છો.",
+      "writer": "Bill Bradley",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 93,
+      "quote": "આ દુનિયામાં કંઈ પણ ખંતનું સ્થાન લઈ શકતું નથી.",
+      "writer": "Calvin Coolidge",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 94,
+      "quote": "અવરોધો એ ડરામણી વસ્તુઓ છે, જે તમે ધ્યેય પરથી નજર હટાવો ત્યારે તમને દેખાય છે.",
+      "writer": "Henry Ford",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 95,
+      "quote": "આવતી કાલને સાકાર કરવામાં એક જ મર્યાદા હશે: આજની આપણી શંકાઓ.",
+      "writer": "Franklin D. Roosevelt",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 96,
+      "quote": "તમે કામ ન કરો, તો સપનાં કામ કરતાં નથી.",
+      "writer": "John C. Maxwell",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 97,
+      "quote": "શિસ્ત એ ધ્યેય અને સિદ્ધિ વચ્ચેનો પુલ છે.",
+      "writer": "Jim Rohn",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 98,
+      "quote": "સાધારણ અને અસાધારણ વચ્ચેનો ફરક એટલે થોડુંક વધારે.",
+      "writer": "Jimmy Johnson",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 99,
+      "quote": "જીત સૌથી વધુ ખંત રાખનારની થાય છે.",
+      "writer": "Napoleon Bonaparte",
+      "category": "Achievement"
+    },
+    {
+      "sr_no": 100,
+      "quote": "વાત પૈસા કે ઓળખાણની નથી. વાત છે બધા કરતાં વધુ મહેનત કરવાની અને વધુ શીખવાની તૈયારીની.",
+      "writer": "Mark Cuban",
+      "category": "Achievement"
+    }
+  ]
+}

@@ -223,7 +223,8 @@ the outage, and a fresh outage always re-notifies:
 | Tap action | deep link to `ACTION_ACCESSIBILITY_SETTINGS` (where the re-toggle happens) |
 | Auto-cancel | `true` |
 
-All four user-facing strings come from `res/values/strings.xml`
+All four user-facing strings come from `res/values*/strings_l10n.xml`, in the app's
+language ([32](32-localization.md)):
 (`watchdog_channel_name` / `watchdog_channel_description` / `watchdog_title` /
 `watchdog_text`); behavior is unchanged.
 
@@ -377,7 +378,7 @@ resolution.
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/accessibility/DetoxoAccessibilityService.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/receivers/BootReceiver.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/receivers/WatchdogJobService.kt`
-- `android/app/src/main/res/values/strings.xml` (`watchdog_*` notification strings)
+- `android/app/src/main/res/values*/strings_l10n.xml` (`watchdog_*` notification strings)
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/admin/DetoxoDeviceAdminReceiver.kt`
 - `android/app/src/main/kotlin/com/errorxperts/detoxo/channels/CommandHandler.kt`
 - `android/app/src/main/res/xml/device_admin_policies.xml`

@@ -177,7 +177,7 @@ Yes — when a schedule or a daily limit raises the wall, it says when it lifts:
 
 ## Where do the quotes on the block screen come from?
 
-Every block screen shows a short quote and its author — about work, success, peace of mind, time and achievement. Detoxo ships 100 of them inside the app and picks a different one each time the card appears (never the same one twice in a row); nothing is downloaded. The card follows Detoxo's theme, light or dark: the quote sits in a frosted panel, and after it fades in once nothing on the screen moves.
+Every block screen shows a short quote and its author — about work, success, peace of mind, time and achievement. Detoxo ships 100 of them inside the app, in your language, and picks a different one each time the card appears (never the same one twice in a row); nothing is downloaded. The card follows Detoxo's theme, light or dark: the quote sits in a frosted panel, and after it fades in once nothing on the screen moves.
 
 ## What is the "day streak" on the Today tab?
 
@@ -359,6 +359,10 @@ would switch off your blocklist and the 18+ filter inside it.
 That's the same kind of change as turning blocking off, so it costs the same
 thing: your settings PIN. Protecting a bank, a wallet or a password manager
 still takes one tap with no PIN.
+
+## How do I change the language?
+
+Open **Settings → General → Language** and tap one: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada or Malayalam. Each is written in its own script with the English name under it, so you can find yours even if the app is in a language you can't read. The whole app changes right away, and so do the block screen and its quotes, the widgets, the bubble and the notifications. **Same as phone** follows your phone's language; if Detoxo doesn't have that one, it uses English. App names like Instagram stay as they are, and so do the names of rules you already have.
 
 ## How do I get help, report a bug, or suggest a feature?
 

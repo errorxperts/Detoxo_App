@@ -44,10 +44,11 @@ The old five-page `PageView` intro captured exactly one value (the daily-limit d
 
 ### 2.2 Steps and storage
 
-Five walked steps, `OnboardingStepId` (stable wire tokens), plus a terminal `completed`. The old `PROJECTION` step was removed (2026-10-30); `fromWire('PROJECTION')` resumes on `selection`, the step it led to:
+Six walked steps, `OnboardingStepId` (stable wire tokens), plus a terminal `completed`. The old `PROJECTION` step was removed (2026-10-30); `fromWire('PROJECTION')` resumes on `selection`, the step it led to:
 
 | Step | Purpose |
 |---|---|
+| `language` | "Choose your language": the shared `LanguageList` ([32](32-localization.md)). Opens on the phone's language; a tap writes `AppSettings.language` and redraws the app, this step included. First since 2026-12; a run saved on an older build's step resumes there |
 | `welcome` | What Detoxo is, in one screen (`DetoxoLogo` + one line + "Blocks the reels, not the app" as a subhead) |
 | `survey` | A focus carousel of three questions — name (optional), daily reel time on a bar meter, what matters most — then a plan card; one card in focus at a time |
 | `selection` | Pick the feeds to protect — **requires ≥ 1**; a live "N on" count in subhead. Below, a `Websites` section with the **Block adult content (18+)** `AppToggleTile`, written straight to `AppSettings.blockAdultWebsites` via `SettingsCubit.setBlockAdultWebsites` (not the progress record; the same field the Web Blocker's toggle shows) |
@@ -68,7 +69,7 @@ Persisted under `StoreKeys.onboardingProgress` (`'onboarding_progress'`) by `Onb
 }
 ```
 
-Reads are tolerant in the `Rule` / `AppSettings` idiom (hand-rolled JSON, not freezed): an unknown enum token degrades to `null`, an unknown step to `welcome`, and a corrupt or unparseable blob restarts the run rather than stranding the launch on a crash it cannot escape. `dailyLimitMinutes` is **clamped** to the dial's own 15 min – 5 h range on read: the widget is the only bound in the UI, so a restored or hand-edited record could otherwise hand `setLimit` a `0`, which `DailyLimit.isExceeded` treats as "no limit at all" — silently switching the ceiling off while the screen still showed one.
+Reads are tolerant in the `Rule` / `AppSettings` idiom (hand-rolled JSON, not freezed): an unknown enum token degrades to `null`, an unknown step to `language` (the first), and a corrupt or unparseable blob restarts the run rather than stranding the launch on a crash it cannot escape. `dailyLimitMinutes` is **clamped** to the dial's own 15 min – 5 h range on read: the widget is the only bound in the UI, so a restored or hand-edited record could otherwise hand `setLimit` a `0`, which `DailyLimit.isExceeded` treats as "no limit at all" — silently switching the ceiling off while the screen still showed one.
 
 **The record holds PII.** A first name, a self-reported screen-time band and the list of social feeds the user has. The Hive box is excluded from Google cloud backup and device-to-device transfer (`android:allowBackup="false"` plus `res/xml/data_extraction_rules.xml`, EVO-005); it is cleared the moment the starter rule lands.
 
@@ -104,7 +105,7 @@ The decision itself lives in `applyStarterRule`, a top-level function taking the
 |---|---|
 | `step: permissions` | Write the rule, then clear the record |
 | `step: completed` | Clear it — an orphan from a crash between marking completed and clearing |
-| anything else | Nothing: an existing install (no record ⇒ `welcome`) or a run still in progress |
+| anything else | Nothing: an existing install (no record ⇒ `language`) or a run still in progress |
 
 So **no upgrading user ever gets a rule they did not ask for**. Two paths deliberately leave the record ARMED rather than consuming it: a refused `save` (the rule cap, or a rules blob that never loaded) and an unmounted teardown mid-await — both mean "try again later", not "job done". The rejected-save path logs through `AppLogger.e`, not `.w`, because `.w` is debug-only and this is the one outcome the whole funnel exists to prevent: granted, onboarded, and no rule.
 
@@ -114,7 +115,7 @@ So **no upgrading user ever gets a rule they did not ask for**. Two paths delibe
 
 - **Next** is gated only where it must be: `survey` needs the card in focus answered (`SurveyStep.canContinue`: the name never gates, the band and `mattersMost` do), `selection` needs ≥ 1 feed — *unless there is nothing to pick*. A device with none of the supported apps installed would otherwise be a permanent dead end: Next disabled, Skip already gone, so onboarding could never be completed and `onboarded` never flipped, returning the user to the same screen on every future launch.
 - **`permissions` is terminal for the walker.** Reaching it — or resuming onto it after a crash between `advance` and `setOnboarded` — re-runs the hand-off. Without that the resumed state rendered an enabled button that did nothing, on a screen the user could not tell they had already passed.
-- **Skip** jumps to `selection` and disappears from there on — neither the picks nor the permissions are skippable, because without them onboarding has protected nothing.
+- **Skip** jumps to `selection`. It is not shown on `language`, where Next is as quick, and disappears from `selection` on — neither the picks nor the permissions are skippable, because without them onboarding has protected nothing.
 - **Back** walks the survey's cards first, then the machine backwards, and never erases an answer. Back *into* the survey (from `selection`) lands on its first open card — `SurveyStep.nextPage(p, namePage)`, the plan once everything is answered. A `PopScope` routes the system back button through the same path, so it cannot drop the user out of the app mid-onboarding.
 - The **selection** step renders through the blocklist's own `BlockAppGroup` / `BlockAppTile` rows in one `PanelGroup`, so Instagram's Feed / Reels / Stories collapse under one row exactly as they do on the blocklist screen and the two cannot drift. The count beside the heading is a subhead ("Pick at least one" / "2 on"). Only installed apps are listed — offering feeds the user cannot open would make the "pick at least one" gate answerable with something that blocks nothing.
 - The **survey** is a focus carousel (`SurveyStep`, after the claude.ai design canvas "Onboarding · A few quick things", light + dark). Five cards in one measured column (`CustomMultiChildLayout`, so large text and the keyboard just work): the title, then **name → daily time → what matters most → plan**. The card in focus sits where the first question does under the title, lifted until it clears the bottom fade; answered cards stay above at 35 % opacity / 97 % scale, inert, and are each one button ("Change your name" …) that brings them back; future cards wait hidden 28 px below. The column glides on `Cubic(.32, .72, 0, 1)` over 700 ms, opacity over 500 ms, all gated by reduce motion; the window's top 56 px and bottom 16 px fade under the header and over the CTA (`ShaderMask`). The walker holds the page (`_surveyPage`, view state, never persisted — a resume starts at the name, whose Continue skips what is answered): its CTA reads **Continue** until the plan, then **Next**, and the `ProgressBar` fills the survey's segment card by card. A pick (a bar tap or the release of a drag, "Not sure", a goal) moves on by itself after 480 ms unless the user went elsewhere first.
@@ -270,7 +271,7 @@ Per-permission icons (`PermissionRow._icon`, presentation-only; the `why` copy i
 **`requestPermission(context, kind)`** (`presentation/permission_actions.dart`) is the single grant entry point for every surface — the funnel and the Settings sheet rows, Settings' own "Needs access" rows (block screen mode, soft nudge, notification silence), the Blocker rules usage-access hint and the Insights usage-access card — so the disclosure and recovery flows cannot drift between them. In order:
 
 1. If the status is `blockedByRestrictedSettings` → open `RestrictedSettingsSheet` instead. Another trip to the system toggle would just repeat the dead end.
-2. If `_disclosureFor(kind)` returns copy → show that **prominent disclosure** dialog first, *before* the grant. Two kinds have one, both because their scope is wider than their name suggests: `accessibility` (Play's Accessibility API policy requires an in-app disclosure of what the service does and why — the copy mirrors `accessibility_service_description` in `android/app/src/main/res/values/strings.xml`, keep the two in sync) and `notificationListener` (Android hands a listener *every* notification on the device; the copy says so plainly, and states that only the sending app's name is read and nothing is stored or transmitted — [29](29-notification-suppression.md) §5). Declining returns without requesting.
+2. If `_disclosureFor(kind)` returns copy → show that **prominent disclosure** dialog first, *before* the grant. Two kinds have one, both because their scope is wider than their name suggests: `accessibility` (Play's Accessibility API policy requires an in-app disclosure of what the service does and why — the copy mirrors `accessibilityServiceDescription`; both are in `lib/l10n/app_*.arb`, keep the two in sync in every language, [32](32-localization.md)) and `notificationListener` (Android hands a listener *every* notification on the device; the copy says so plainly, and states that only the sending app's name is read and nothing is stored or transmitted — [29](29-notification-suppression.md) §5). Declining returns without requesting.
 3. Otherwise → `cubit.request(kind)`.
 
 ### 3.4 Restricted settings / ECM recovery
@@ -345,7 +346,7 @@ The same `PermissionsCubit` is reused in **Settings** (`lib/features/settings/pr
 ## 5. End-to-end sequence (first run, Android)
 
 1. Cold launch → `/` splash → `runBootstrap()` loads settings/permissions/pin, seeds the enabled-platform set from installed defaults, then opens `AppGate` and fires the background legs (counter widget, `syncEngineBlocklists()`, rules/limit/streak reloads).
-2. `onboarded == false` → the redirect sends the user to `/onboarding`. They walk **welcome → survey → selection → commitment**, each answer written to `StoreKeys.onboardingProgress` as it is given. Killing the app at any point resumes on that step.
+2. `onboarded == false` → the redirect sends the user to `/onboarding`. They walk **language → welcome → survey → selection → commitment**, each answer written to `StoreKeys.onboardingProgress` as it is given. Killing the app at any point resumes on that step.
 3. Leaving `commitment` advances the record to `permissions`, seeds the daily limit (dialled value or the 90-minute default), turns the block screen's opens line off and flips `onboarded: true` through `SettingsCubit` — the redirect routes on to `/permissions`.
 4. `/permissions` funnel. User grants **Accessibility** and **Display over other apps** (required) via system screens; returning each time re-checks on resume. Optional permissions (notifications, usage, battery, device-admin) offered but not blocking. The redirect leaves them on the screen once the required two are in.
 5. The moment `allRequiredGranted` flips true, `StarterRuleSync` writes **exactly one** rule from the survey, marks the record `completed` and clears it — so the first thing that happens after granting is that Detoxo does something.

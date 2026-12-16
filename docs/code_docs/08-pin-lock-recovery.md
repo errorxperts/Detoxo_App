@@ -257,9 +257,10 @@ post-increment attempt count to a cooldown:
 
 - `canUseBiometrics()` — `isDeviceSupported() && canCheckBiometrics`; any
   `Exception` → `false`. Used to hide the biometric toggle where unsupported.
-- `authenticateBiometric()` — guards on `canCheckBiometrics || isDeviceSupported`,
-  then `authenticate(localizedReason: 'Unlock Detoxo', persistAcrossBackgrounding:
-  true)`; any `Exception` → `false`.
+- `authenticateBiometric(l10n)` — guards on `canCheckBiometrics || isDeviceSupported`,
+  then `authenticate(localizedReason:, authMessages: [AndroidAuthMessages(…)],
+  persistAcrossBackgrounding: true)`, with the prompt's title, hint and cancel button in
+  the app's language ([32](32-localization.md)); any `Exception` → `false`.
 
 > Behaviour to note: the biometric path does **not** consult `isLockedOut`. A
 > successful fingerprint/face unlock succeeds regardless of an active retry
@@ -331,7 +332,7 @@ Key behaviours:
   close affordance (a `GlassIconButton` ✕, label and tooltip "Cancel", where
   `GlassAppBar` puts its back button) appears **only** when `onCancel` is
   provided (i.e. an optional in-app gate, never the launch gate).
-- On mount, if `biometricEnabled`, it fires `authenticateBiometric()` via a
+- On mount, if `biometricEnabled`, it fires `authenticateBiometric(l10n)` via a
   post-frame callback (prompts immediately).
 - `_onKey` appends a digit, ignores input past `expectedLength`, and auto-submits
   (`_attempt`) once the buffer is full. A key pressed during a lockout does

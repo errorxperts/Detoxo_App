@@ -288,13 +288,16 @@ class _ModeOptionButton extends StatelessWidget {
             // `.dx-opt` colour: .3 s ease.
             duration: context.motion(AppDurations.normal),
             curve: AppCurves.glide,
-            builder: (_, v, _) => FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                option.label,
-                maxLines: 1,
-                style: AppTypography.caption.copyWith(
-                  color: Color.lerp(t.ink2, picked, v),
+            builder: (_, v, _) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  option.label,
+                  maxLines: 1,
+                  style: AppTypography.caption.copyWith(
+                    color: Color.lerp(t.ink2, picked, v),
+                  ),
                 ),
               ),
             ),
