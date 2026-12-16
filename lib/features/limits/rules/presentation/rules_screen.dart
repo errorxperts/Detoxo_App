@@ -40,22 +40,16 @@ class _RulesScreenState extends State<RulesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassScaffold(
-      appBar: const GlassAppBar(
-        title: Text('Blocker rules'),
-        actions: [
-          InfoButton(
-            'Schedules block their targets during the hours you pick. Daily '
-            "limits block once today's budget is spent, until midnight. A "
-            'Pause lifts rules the way it lifts reel blocking — unless a rule '
-            'is marked Strict or Locked. App Blocker locks always stay on.',
-          ),
-        ],
+      appBar: GlassAppBar(
+        title: Text(l10n.featureBlockerRules),
+        actions: [InfoButton(l10n.rulesInfo)],
       ),
       floatingActionButton: GlassFab(
         onPressed: () => _newRule(context),
         icon: const Icon(Icons.add_rounded),
-        label: 'New rule',
+        label: l10n.rulesNew,
       ),
       body: BlocConsumer<RulesCubit, RulesState>(
         listenWhen: (p, c) => p.error != c.error && c.error != null,
@@ -92,21 +86,19 @@ class _RulesScreenState extends State<RulesScreen> {
               if (state.hasLimitRule && state.hasUsageAccess == false)
                 const _UsageAccessHint(),
               const _DailyReelLimitRow(),
-              const SectionHeader('Your rules'),
+              SectionHeader(l10n.rulesYours),
               if (state.isLoading)
                 const LoadingState()
               else if (state.rules.isEmpty) ...[
-                const EmptyState(
+                EmptyState(
                   icon: Icons.rule_folder_outlined,
-                  title: 'No rules yet',
-                  subtitle:
-                      'Block apps on a schedule, or cap how long and how '
-                      'often you use them each day.',
+                  title: l10n.rulesEmptyTitle,
+                  subtitle: l10n.rulesEmptyBody,
                 ),
                 // No CTA on the empty state itself — the FAB is the blank-page
                 // entry point (the App Blocker screen makes the same call).
                 // These are the shortcut past it.
-                const SectionHeader('Start from a preset'),
+                SectionHeader(l10n.rulesPresets),
                 PanelGroup(
                   children: [
                     for (final preset in RulePreset.all)
@@ -143,7 +135,7 @@ class _RulesScreenState extends State<RulesScreen> {
     }
     final kind = await GlassBottomSheet.show<RuleKind>(
       context: context,
-      title: 'New rule',
+      title: context.l10n.rulesNew,
       // Flat rows on the sheet itself, split by hairlines.
       child: PanelGroup(
         children: [
@@ -151,7 +143,7 @@ class _RulesScreenState extends State<RulesScreen> {
             GlassListTile(
               leading: Icon(ruleKindIcon(k), color: context.tokens.ink2),
               title: k.label(context.l10n),
-              subtitle: _kindHint(k),
+              subtitle: _kindHint(context.l10n, k),
               onTap: () => Navigator.of(context).pop(k),
             ),
         ],
@@ -161,12 +153,10 @@ class _RulesScreenState extends State<RulesScreen> {
     await context.push(Routes.ruleEditor, extra: RuleEditorArgs(kind: kind));
   }
 
-  static String _kindHint(RuleKind k) => switch (k) {
-    RuleKind.schedule => 'Block apps, sites or reel feeds during set hours',
-    RuleKind.timeLimit =>
-      'A daily budget of minutes, then blocked until midnight',
-    RuleKind.openLimit =>
-      'A number of opens a day, then blocked until midnight',
+  static String _kindHint(AppLocalizations l10n, RuleKind k) => switch (k) {
+    RuleKind.schedule => l10n.ruleKindScheduleHint,
+    RuleKind.timeLimit => l10n.ruleKindTimeLimitHint,
+    RuleKind.openLimit => l10n.ruleKindOpenLimitHint,
   };
 }
 
@@ -258,7 +248,7 @@ class _RuleTile extends StatelessWidget {
           else
             AppToggle(
               value: rule.enabled,
-              semanticLabel: 'Enable ${rule.name}',
+              semanticLabel: context.l10n.ruleEnable(rule.name),
               onChanged: (on) => on
                   ? context.read<RulesCubit>().setEnabled(
                       rule.id,
@@ -286,9 +276,9 @@ class _RuleTile extends StatelessWidget {
     if (!context.mounted || enabled() != false) return;
     GlassToast.show(
       context,
-      '${rule.name} off',
+      context.l10n.ruleTurnedOff(rule.name),
       action: (
-        label: 'Undo',
+        label: context.l10n.commonUndo,
         onPressed: () {
           if (enabled() == false) cubit.setEnabled(rule.id, enabled: true);
         },
@@ -308,11 +298,14 @@ class _UsageAccessHint extends StatelessWidget {
       padding: const EdgeInsets.only(top: AppSpacing.sm),
       child: Row(
         children: [
-          const Expanded(
-            child: Pill(label: 'Usage access needed', tone: AppTone.warning),
+          Expanded(
+            child: Pill(
+              label: context.l10n.ruleUsageNeeded,
+              tone: AppTone.warning,
+            ),
           ),
           SecondaryButton(
-            label: 'Grant',
+            label: context.l10n.commonGrant,
             // The one entry point: disclosure, the restricted-settings
             // walkthrough and the cubit re-read live there, not here.
             onPressed: () =>
@@ -335,28 +328,28 @@ class _DailyReelLimitRow extends StatelessWidget {
       builder: (context, limit) {
         if (limit.limit == Duration.zero) return const SizedBox.shrink();
         final count = context.watch<ContentCounterCubit>().state;
+        final l10n = context.l10n;
         final t = context.tokens;
         final reached = count.enabled && count.timeToday >= limit.limit;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SectionHeader('Daily reel limit'),
+            SectionHeader(l10n.ruleReelLimit),
             GlassListTile(
               leading: Icon(Icons.timelapse, color: t.ink2),
-              title:
-                  'Reels · ${context.l10n.commonTimeADay(formatHm(context.l10n, limit.limit))}',
+              title: l10n.ruleReelLimitTitle(formatHm(l10n, limit.limit)),
               subtitle: count.enabled
-                  ? 'Blocks every reel feed at the limit, until midnight'
-                  : 'Reel counter is off, so the limit can’t be enforced',
+                  ? l10n.ruleReelLimitOn
+                  : l10n.ruleReelLimitOff,
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Pill(
                     label: reached
-                        ? 'Limit reached'
-                        : context.l10n.commonTimeOfTotal(
-                            formatHm(context.l10n, count.timeToday),
-                            formatHm(context.l10n, limit.limit),
+                        ? l10n.ruleLimitReached
+                        : l10n.commonTimeOfTotal(
+                            formatHm(l10n, count.timeToday),
+                            formatHm(l10n, limit.limit),
                           ),
                     tone: reached
                         ? AppTone.warning

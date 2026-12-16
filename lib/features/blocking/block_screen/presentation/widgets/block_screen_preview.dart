@@ -39,7 +39,8 @@ class BlockScreenPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = (payload ?? BlockScreenPayload.preview()).sanitised();
     final t = context.tokens;
-    final copy = BlockScreenCopy.from(context.l10n, p, style);
+    final l10n = context.l10n;
+    final copy = BlockScreenCopy.from(l10n, p, style);
     final board = compact ? _compactBoard : _board;
     final off = !style.enabled;
 
@@ -78,8 +79,9 @@ class BlockScreenPreview extends StatelessWidget {
         ? Duration.zero
         : AppDurations.normal;
     return Semantics(
-      label:
-          'Block screen preview${off ? ', off' : ''}. ${copy.semanticsLabel}',
+      label: off
+          ? l10n.wallPreviewOffA11y(copy.semanticsLabel)
+          : l10n.wallPreviewA11y(copy.semanticsLabel),
       excludeSemantics: true,
       child: SizedBox(
         height: height,
@@ -106,7 +108,7 @@ class BlockScreenPreview extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: ease,
                 child: off
-                    ? const AppBadge.label('Off')
+                    ? AppBadge.label(l10n.commonOff)
                     : const SizedBox.shrink(),
               ),
             ),
@@ -155,16 +157,11 @@ List<double> _offMatrix(double t) {
   };
 }
 
-/// The canvas's own sample — sr 46 of `assets/content/motivational_quotes.json`.
-/// The real wall draws one of the hundred at random, natively
-/// (`overlay/QuoteBook.kt`).
-const _quote = (
-  text: 'Do not let the behavior of others destroy your inner peace.',
-  writer: 'Dalai Lama',
-);
-
-/// sr 62: the Appearance card's two lines hold only a short quote.
-const _shortQuote = 'Lost time is never found again.';
+/// Who wrote the canvas's own sample (`wallPreviewQuote`) — sr 46 of
+/// `assets/content/motivational_quotes.json`. The real wall draws one of the
+/// hundred at random, natively (`overlay/QuoteBook.kt`). The Appearance card's
+/// two lines hold only a short quote, sr 62 (`wallPreviewQuoteShort`).
+const _quoteWriter = 'Dalai Lama';
 
 /// The full wall (MIRROR CONTRACT: `QuoteWallView`), top down at the 20 dp
 /// gutter: the header, the icon well under the ambient light, the quote
@@ -248,7 +245,7 @@ class _Wall extends StatelessWidget {
               children: [
                 _FadeUp(
                   child: Text(
-                    _quote.text,
+                    context.l10n.wallPreviewQuote,
                     maxLines: 6,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.title.copyWith(color: t.ink),
@@ -258,7 +255,7 @@ class _Wall extends StatelessWidget {
                 _FadeUp(
                   delayMs: 300,
                   child: Text(
-                    _quote.writer.toUpperCase(),
+                    _quoteWriter.toUpperCase(),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.eyebrow.copyWith(color: t.ink2),
@@ -324,7 +321,7 @@ class _CompactWall extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  _shortQuote,
+                  context.l10n.wallPreviewQuoteShort,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: AppTypography.headline.copyWith(color: t.ink),

@@ -76,9 +76,9 @@ class _InsightsViewState extends State<InsightsView>
             // top-aligned its icon sits level with the label.
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: SectionHeader('Distraction')),
+              Expanded(child: SectionHeader(context.l10n.insightsDistraction)),
               IconButton(
-                tooltip: 'About these numbers',
+                tooltip: context.l10n.insightsAbout,
                 icon: const Icon(Icons.info_outline, size: 20),
                 onPressed: () => _showAboutSheet(context),
               ),
@@ -103,9 +103,9 @@ class _Loading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GlassCard(
+    return GlassCard(
       flat: true,
-      child: LoadingState(message: 'Reading your screen time…'),
+      child: LoadingState(message: context.l10n.insightsLoading),
     );
   }
 }
@@ -123,15 +123,14 @@ class _UsageAccessCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return PermissionCard(
       icon: Icons.insights_outlined,
-      title: 'Usage access',
-      why: unknown
-          ? "Couldn't read your screen time."
-          : 'Needed to show your screen time.',
+      title: l10n.commonUsageAccess,
+      why: unknown ? l10n.insightsAccessUnknown : l10n.insightsAccessNeeded,
       granted: false,
       unknown: unknown,
-      actionLabel: unknown ? 'Retry' : 'Grant',
+      actionLabel: unknown ? l10n.commonRetry : l10n.commonGrant,
       // Through the one entry point, never the repository directly: it is
       // what routes an Android 13+ restricted-settings dead end to the
       // walkthrough instead of another trip to a toggle that won't flip.
@@ -158,9 +157,8 @@ class _DistractionCard extends StatelessWidget {
     // record can, and "153% of screen time" is worse than a rounded truth.
     final share = (stats.distractionShare.clamp(0.0, 1.0) * 100).round();
     final quiet = stats.screenTimeMs == 0;
-    final line = quiet
-        ? 'Nothing yet today'
-        : '${formatHm(context.l10n, stats.distraction)} · $share% of screen time';
+    final l10n = context.l10n;
+    final time = formatHm(l10n, stats.distraction);
     return GlassCard(
       flat: true,
       // The flat tiles keep their own `sm` padding; the bar block takes the
@@ -171,11 +169,13 @@ class _DistractionCard extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.all(AppSpacing.sm),
-            // One spoken sentence for the bar and its caption, derived from
-            // the visible line: the "·" is silence to TalkBack and "%" a
-            // guess, so a comma and the word (the `StatCard` rule).
+            // One spoken sentence for the bar and its caption: the visible
+            // line's "·" is silence to TalkBack and "%" a guess, so a comma
+            // and the word (the `StatCard` rule).
             child: Semantics(
-              label: line.replaceAll(' · ', ', ').replaceAll('%', ' percent'),
+              label: quiet
+                  ? l10n.insightsNothingYet
+                  : l10n.insightsDistractionShareA11y(time, share),
               excludeSemantics: true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +183,9 @@ class _DistractionCard extends StatelessWidget {
                   ProgressBar(progress: stats.distractionShare, animate: true),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    line,
+                    quiet
+                        ? l10n.insightsNothingYet
+                        : l10n.insightsDistractionShare(time, share),
                     style: text.bodySmall?.copyWith(color: context.tokens.ink2),
                   ),
                 ],
@@ -200,14 +202,14 @@ class _DistractionCard extends StatelessWidget {
             StatCard(
               compact: true,
               contained: false,
-              label: 'App switches',
+              label: l10n.insightsSwitches,
               value: stats.contextSwitches,
               icon: Icons.swap_horiz_rounded,
             ),
             StatCard(
               compact: true,
               contained: false,
-              label: 'Distracting opens',
+              label: l10n.insightsOpens,
               value: stats.distractionOpens,
               icon: Icons.open_in_new_rounded,
             ),
@@ -224,16 +226,10 @@ class _DistractionCard extends StatelessWidget {
 Future<void> _showAboutSheet(BuildContext context) {
   return GlassBottomSheet.show<void>(
     context: context,
-    title: 'About these numbers',
+    title: context.l10n.insightsAbout,
     child: SingleChildScrollView(
       child: Text(
-        'Screen time, distraction time and the app list come from Android’s '
-        'records — the same ones Digital Wellbeing reads — so an app left open '
-        'but idle still counts.\n\n'
-        'Opens and switches are counted from app changes.\n\n'
-        'Reels and blocks are Detoxo’s own counts; quiet playback can be '
-        'undercounted.\n\n'
-        'Screen-time history starts the day you first opened this screen.',
+        context.l10n.insightsAboutBody,
         style: Theme.of(
           context,
         ).textTheme.bodyMedium?.copyWith(color: context.tokens.ink2),

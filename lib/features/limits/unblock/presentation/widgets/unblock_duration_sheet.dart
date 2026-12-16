@@ -20,9 +20,9 @@ Future<Duration?> showUnblockDurationSheet(
   BuildContext context, {
   required String title,
   required AssetGenImage icon,
-  String message = 'It gets blocked again when the time is up.',
-  String action = 'Slide to unblock',
-  String cancel = 'Keep it blocked',
+  String? message,
+  String? action,
+  String? cancel,
 
   /// Caps the offered chips, so an override cannot buy more than
   /// `BypassConfig.overrideMaxWindowMs`.
@@ -51,18 +51,19 @@ Future<Duration?> showUnblockDurationSheet(
   // sheet the user cannot act on.
   final chips = options.isEmpty ? [unblockDurationMinutes.first] : options;
   var minutes = chips.first;
+  final l10n = context.l10n;
   final ok = await ConfirmSheet.show(
     context,
     icon: Icon3d(icon, size: ConfirmSheet.iconSize),
     title: title,
-    message: message,
+    message: message ?? l10n.unblockMessage,
     content: _DurationChips(
       chips: chips,
       remaining: remaining,
       onChanged: (m) => minutes = m,
     ),
-    action: action,
-    cancel: cancel,
+    action: action ?? l10n.wallSlideUnblock,
+    cancel: cancel ?? l10n.unblockCancel,
     tone: ConfirmTone.caution,
   );
   return ok ? Duration(minutes: minutes) : null;
@@ -99,7 +100,7 @@ class _DurationChipsState extends State<_DurationChips> {
           children: [
             for (final m in widget.chips)
               AppChip(
-                label: '$m min',
+                label: context.l10n.wallUnblockMinutes(m),
                 selected: m == _picked,
                 onSelected: () {
                   setState(() => _picked = m);
@@ -111,9 +112,7 @@ class _DurationChipsState extends State<_DurationChips> {
         if (left != null) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
-            left == 1
-                ? '1 allowance left in this period.'
-                : '$left allowances left in this period.',
+            context.l10n.unblockAllowancesLeft(left),
             textAlign: TextAlign.center,
             style: AppTypography.subhead.copyWith(color: context.tokens.ink2),
           ),

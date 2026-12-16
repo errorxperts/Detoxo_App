@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/access_protection/domain/entities/pin_config.dart';
 import 'package:detoxo/features/access_protection/domain/pin_hasher.dart';
 import 'package:detoxo/features/access_protection/domain/repositories/pin_repository.dart';
@@ -5,6 +6,7 @@ import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_android/local_auth_android.dart';
 
 /// PIN setup + verification with the escalating lockout ladder, plus biometric
 /// unlock. There is no recovery path — see [PinRepository].
@@ -235,14 +237,23 @@ class PinCubit extends Cubit<PinConfig> {
 
   static String _two(int v) => v.toString().padLeft(2, '0');
 
-  Future<bool> authenticateBiometric() async {
+  /// Asks for the fingerprint or device credential. [l10n] words the prompt,
+  /// which Android draws.
+  Future<bool> authenticateBiometric(AppLocalizations l10n) async {
     try {
       final canCheck =
           await _localAuth.canCheckBiometrics ||
           await _localAuth.isDeviceSupported();
       if (!canCheck) return false;
       return await _localAuth.authenticate(
-        localizedReason: 'Unlock Detoxo',
+        localizedReason: l10n.pinPromptReason,
+        authMessages: [
+          AndroidAuthMessages(
+            signInTitle: l10n.pinPromptTitle,
+            signInHint: l10n.pinPromptHint,
+            cancelButton: l10n.commonCancel,
+          ),
+        ],
         persistAcrossBackgrounding: true,
       );
     } on Exception {

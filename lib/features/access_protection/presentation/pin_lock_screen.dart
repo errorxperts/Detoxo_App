@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/widgets/common_widgets.dart';
@@ -55,7 +56,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
   /// Entry buffer + error line as notifiers, so a keystroke repaints only the
   /// dots and the status row — never all twelve shadowed keys.
   final ValueNotifier<String> _entry = ValueNotifier('');
-  final ValueNotifier<String?> _error = ValueNotifier(null);
+  final ValueNotifier<L10nText?> _error = ValueNotifier(null);
   Timer? _lockTimer;
 
   bool get _isForcedAppGate =>
@@ -112,7 +113,9 @@ class _PinLockScreenState extends State<PinLockScreen> {
   }
 
   Future<void> _tryBiometric() async {
-    final ok = await context.read<PinCubit>().authenticateBiometric();
+    final ok = await context.read<PinCubit>().authenticateBiometric(
+      context.l10n,
+    );
     if (!ok || !mounted) return;
     // A success arriving while another route sits on top (e.g. the auto-relock
     // pushed over a settings gate during the credential prompt) must not fire
@@ -145,9 +148,11 @@ class _PinLockScreenState extends State<PinLockScreen> {
     // A distinct stronger buzz (gated on the haptics setting); a new
     // lockout window replaces this line with the live countdown.
     AppHaptics.error();
-    _error.value = 'Incorrect PIN';
+    _error.value = _incorrect;
     _entry.value = '';
   }
+
+  static String _incorrect(AppLocalizations l10n) => l10n.pinIncorrect;
 
   void _backspace() {
     if (_entry.value.isEmpty) return;
@@ -159,31 +164,30 @@ class _PinLockScreenState extends State<PinLockScreen> {
   }
 
   /// Title and supporting line for the active scope.
-  ({String title, String subtitle}) get _copy => switch (widget.scope) {
-    PinScope.app => (
-      title: 'Enter your PIN',
-      subtitle: 'Unlock Detoxo to continue',
-    ),
-    PinScope.settings => (
-      title: 'Enter PIN',
-      subtitle: 'Confirm to change protected settings',
-    ),
-    PinScope.appLocker => (
-      title: 'Enter PIN',
-      subtitle: 'Confirm to manage locked apps',
-    ),
-    PinScope.planSwitch || PinScope.detoxoSettings => (
-      title: 'Enter your PIN',
-      subtitle: 'Confirm to continue',
-    ),
-  };
+  ({String title, String subtitle}) _copy(AppLocalizations l10n) =>
+      switch (widget.scope) {
+        PinScope.app => (title: l10n.pinEnterYour, subtitle: l10n.pinEnterApp),
+        PinScope.settings => (
+          title: l10n.pinEnter,
+          subtitle: l10n.pinEnterSettings,
+        ),
+        PinScope.appLocker => (
+          title: l10n.pinEnter,
+          subtitle: l10n.pinEnterLockedApps,
+        ),
+        PinScope.planSwitch || PinScope.detoxoSettings => (
+          title: l10n.pinEnterYour,
+          subtitle: l10n.pinEnterOther,
+        ),
+      };
 
   @override
   Widget build(BuildContext context) {
     final config = context.watch<PinCubit>().state;
     final t = context.tokens;
     final expected = context.read<PinCubit>().expectedLength;
-    final copy = _copy;
+    final l10n = context.l10n;
+    final copy = _copy(l10n);
     // One clock read per build: isLockedOut re-reads DateTime.now() on every
     // call, and consulting it thrice could disagree within a single frame.
     final locked = config.isLockedOut;
@@ -235,12 +239,12 @@ class _PinLockScreenState extends State<PinLockScreen> {
                       child: Center(
                         child: locked
                             ? _LockoutText(until: config.lockedUntil!)
-                            : ValueListenableBuilder<String?>(
+                            : ValueListenableBuilder<L10nText?>(
                                 valueListenable: _error,
                                 builder: (_, error, _) => Semantics(
                                   liveRegion: true,
                                   child: Text(
-                                    error ?? '',
+                                    error?.call(l10n) ?? '',
                                     textAlign: TextAlign.center,
                                     style: _statusStyle(context),
                                   ),
@@ -258,7 +262,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     SecondaryButton(
-                      label: 'Forgot PIN?',
+                      label: l10n.pinForgot,
                       onPressed: _forgotPin,
                     ),
                   ],
@@ -277,7 +281,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
                     alignment: Alignment.topLeft,
                     child: GlassIconButton(
                       icon: const Icon(Icons.close_rounded),
-                      semanticLabel: 'Cancel',
+                      semanticLabel: l10n.commonCancel,
                       onPressed: widget.onCancel,
                     ),
                   ),
@@ -300,7 +304,7 @@ class _Dots extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Semantics(
-      label: '$filled of $length digits entered',
+      label: context.l10n.pinDigitsA11y(filled, length),
       child: ExcludeSemantics(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -362,15 +366,17 @@ class _LockoutTextState extends State<_LockoutText> {
     final remaining = diff.isNegative ? Duration.zero : diff;
     final until = widget.until;
     final at = formatLocalTime(context, until.hour * 60 + until.minute);
-    final day = DateUtils.isSameDay(until, now) ? '' : ' tomorrow';
+    final l10n = context.l10n;
     // A live region re-announces every change, so TalkBack hears the fixed
     // end time once instead of a countdown every second.
     return Semantics(
       liveRegion: true,
-      label: 'Too many attempts. Try again$day at $at',
+      label: DateUtils.isSameDay(until, now)
+          ? l10n.pinLockedOutA11y(at)
+          : l10n.pinLockedOutTomorrowA11y(at),
       child: ExcludeSemantics(
         child: Text(
-          'Too many attempts. Try again in ${formatCountdown(remaining)}',
+          l10n.pinLockedOut(formatCountdown(remaining)),
           textAlign: TextAlign.center,
           style: _statusStyle(context),
         ),
@@ -419,7 +425,7 @@ class _Keypad extends StatelessWidget {
               _Key(
                 enabled: enabled,
                 onTap: onBiometric,
-                label: 'Unlock with fingerprint or device credential',
+                label: context.l10n.pinBiometric,
                 icon: Icons.fingerprint,
               )
             else
@@ -428,7 +434,7 @@ class _Keypad extends StatelessWidget {
             _Key(
               enabled: enabled,
               onTap: onBackspace,
-              label: 'Delete',
+              label: context.l10n.commonDelete,
               icon: Icons.backspace_outlined,
             ),
           ]),

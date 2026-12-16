@@ -1,6 +1,7 @@
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_report.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/repositories/feedback_repository.dart';
 import 'package:feedback/feedback.dart';
@@ -23,7 +24,7 @@ abstract final class FeedbackLauncher {
         if (!context.mounted) return;
         GlassToast.show(
           context,
-          "Couldn't open an email app. Reach us at ${AppSupport.supportEmail}",
+          context.l10n.commonNoEmailApp(AppSupport.supportEmail),
           tone: AppTone.danger,
         );
       }

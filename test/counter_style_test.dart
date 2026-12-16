@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/entities/bubble_style.dart';
 import 'package:detoxo/features/content_counter/content_counter_core/domain/entities/counter_style_enums.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/entities/widget_style.dart';
@@ -23,7 +24,7 @@ void main() {
         'BEZEL',
         'DROP',
       ]);
-      expect(BubbleVariant.values.map((v) => v.label), [
+      expect(BubbleVariant.values.map((v) => v.label(englishL10n)), [
         'Mascot',
         'Ring',
         'Liquid',
@@ -142,7 +143,7 @@ void main() {
         'BENTO',
         'PLAN',
       ]);
-      expect(WidgetFamily.values.map((f) => f.label), [
+      expect(WidgetFamily.values.map((f) => f.label(englishL10n)), [
         'Count',
         'Next colour',
         'Time limit',

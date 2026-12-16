@@ -17,7 +17,7 @@ class WebsiteSheet extends StatefulWidget {
     required List<String> initial,
   }) => GlassBottomSheet.show<List<String>>(
     context: context,
-    title: 'Websites',
+    title: context.l10n.commonWebsites,
     child: WebsiteSheet(initial: initial),
   );
 
@@ -97,12 +97,12 @@ class _WebsiteSheetState extends State<WebsiteSheet> {
             if (_error != null) setState(() => _error = null);
           },
           decoration: InputDecoration(
-            hintText: 'e.g. news.example.com',
+            hintText: context.l10n.webDomainHint('news.example.com'),
             errorText: _error?.call(context.l10n),
             prefixIcon: const Icon(Icons.public),
             suffixIcon: IconButton(
               icon: const Icon(Icons.add),
-              tooltip: 'Add website',
+              tooltip: context.l10n.commonAddWebsite,
               onPressed: _add,
             ),
           ),
@@ -115,7 +115,11 @@ class _WebsiteSheetState extends State<WebsiteSheet> {
           ),
         ],
         const SizedBox(height: AppSpacing.md),
-        PrimaryButton(label: 'Done', expand: true, onPressed: _done),
+        PrimaryButton(
+          label: context.l10n.commonDone,
+          expand: true,
+          onPressed: _done,
+        ),
       ],
     );
   }

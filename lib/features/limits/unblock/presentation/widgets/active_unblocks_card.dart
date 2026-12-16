@@ -87,14 +87,17 @@ class _Row extends StatelessWidget {
         UnblockTargetType.website => Icons.public,
       }, color: ink2),
       title: name,
-      subtitle: 'Allowed until $until',
+      subtitle: context.l10n.unblockAllowedUntil(until),
       // "Block now" alone is ambiguous in a list of them; say which.
       trailing: Semantics(
-        label: 'Block $name now',
+        label: context.l10n.unblockBlockNameNow(name),
         button: true,
         excludeSemantics: true,
         onTap: end,
-        child: SecondaryButton(label: 'Block now', onPressed: end),
+        child: SecondaryButton(
+          label: context.l10n.unblockBlockNow,
+          onPressed: end,
+        ),
       ),
     );
   }

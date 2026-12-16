@@ -2,6 +2,7 @@ import 'package:detoxo/app/splash_screen.dart';
 import 'package:detoxo/app/unsupported_screen.dart';
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/services/firebase/firebase.dart';
@@ -163,15 +164,15 @@ GoRouter buildRouter() => GoRouter(
     ),
     GoRoute(
       path: Routes.privacyPolicy,
-      builder: (_, _) => const LegalWebViewScreen(
-        title: 'Privacy Policy',
+      builder: (context, _) => LegalWebViewScreen(
+        title: context.l10n.featurePrivacyPolicy,
         url: AppLegal.privacyPolicyUrl,
       ),
     ),
     GoRoute(
       path: Routes.termsConditions,
-      builder: (_, _) => const LegalWebViewScreen(
-        title: 'Terms & Conditions',
+      builder: (context, _) => LegalWebViewScreen(
+        title: context.l10n.featureTerms,
         url: AppLegal.termsUrl,
       ),
     ),

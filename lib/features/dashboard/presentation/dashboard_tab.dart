@@ -131,12 +131,12 @@ class _DashboardTabState extends State<DashboardTab> {
 }
 
 /// The modes in tour order: option `i` is feature-tour step `i`.
-final _modes = <ModeOption>[
-  (icon: Assets.images.icons.iconBlockAll, label: 'Block All'),
-  (icon: Assets.images.icons.iconConscious, label: 'Conscious'),
-  (icon: Assets.images.icons.iconOneReel, label: 'One Reel'),
-  (icon: Assets.images.icons.iconPause, label: 'Pause'),
-  (icon: Assets.images.icons.iconReelCount, label: 'Unblock'),
+List<ModeOption> _modes(AppLocalizations l10n) => [
+  (icon: Assets.images.icons.iconBlockAll, label: l10n.planBlockAll),
+  (icon: Assets.images.icons.iconConscious, label: l10n.planConscious),
+  (icon: Assets.images.icons.iconOneReel, label: l10n.planOneReel),
+  (icon: Assets.images.icons.iconPause, label: l10n.planPause),
+  (icon: Assets.images.icons.iconReelCount, label: l10n.planUnblock),
 ];
 
 /// Today's live half: the [TimeLeftRing] with the reels and streak line, then
@@ -216,9 +216,9 @@ class _TodayLiveState extends State<_TodayLive> {
     if (!mounted) return;
     GlassToast.show(
       context,
-      'One reel unblocked',
+      context.l10n.todayOneReelUnblocked,
       action: (
-        label: 'Undo',
+        label: context.l10n.commonUndo,
         onPressed: () {
           if (mounted) unawaited(_blockNow());
         },
@@ -311,7 +311,7 @@ class _TodayLiveState extends State<_TodayLive> {
         ),
         const SizedBox(height: AppSpacing.lg),
         ModeCard(
-          options: _modes,
+          options: _modes(context.l10n),
           selectedIndex: lit,
           onSelected: (i) => unawaited(_select(i, lit: lit)),
           title: copy?.title,

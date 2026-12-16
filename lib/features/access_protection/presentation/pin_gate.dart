@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/access_protection/presentation/pin_cubit.dart';
 import 'package:detoxo/features/access_protection/presentation/pin_lock_screen.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
@@ -37,18 +38,19 @@ Future<bool> requirePin(BuildContext context, PinScope scope) async {
 /// lock and toasts. Resolves to whether the lock is now off. It asks for no
 /// PIN itself: callers gate it with [requirePin], or sit behind a [PinGuard].
 Future<bool> confirmPinOff(BuildContext context) async {
+  final l10n = context.l10n;
   final ok = await ConfirmSheet.show(
     context,
     icon: const DetoxoLogo(height: ConfirmSheet.iconSize),
-    title: 'Turn off PIN lock?',
-    message: 'Detoxo and its protected settings stop asking for a PIN.',
-    action: 'Slide to turn off',
-    cancel: 'Keep it on',
+    title: l10n.pinOffTitle,
+    message: l10n.pinOffMessage,
+    action: l10n.commonSlideTurnOff,
+    cancel: l10n.commonKeepItOn,
     tone: ConfirmTone.critical,
   );
   if (!ok || !context.mounted) return false;
   await context.read<PinCubit>().disable();
-  if (context.mounted) GlassToast.show(context, 'PIN lock turned off');
+  if (context.mounted) GlassToast.show(context, context.l10n.pinOffDone);
   return true;
 }
 

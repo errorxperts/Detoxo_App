@@ -1,6 +1,7 @@
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/app_feedback.dart';
 import 'package:detoxo/features/help/share_ideas/presentation/share_ideas_cubit.dart';
 import 'package:flutter/material.dart';
@@ -8,11 +9,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// Short starter phrases offered as tappable chips to help the user begin.
-const _kIdeaPrompts = <({String label, String starter})>[
-  (label: 'A new feature', starter: 'I wish Detoxo could '),
-  (label: 'Better blocking', starter: 'Blocking would be better if '),
-  (label: 'Reel counter', starter: 'For the reel counter, '),
-  (label: 'Bubble or widget', starter: 'For the bubble / home widget, '),
+List<({String label, String starter})> _ideaPrompts(AppLocalizations l10n) => [
+  (label: l10n.ideaPromptFeature, starter: l10n.ideaStarterFeature),
+  (label: l10n.ideaPromptBlocking, starter: l10n.ideaStarterBlocking),
+  (label: l10n.featureReelCounter, starter: l10n.ideaStarterCounter),
+  (label: l10n.ideaPromptBubble, starter: l10n.ideaStarterBubble),
 ];
 
 /// An interactive, message-only suggestion form. Submitting opens the device
@@ -51,16 +52,12 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
   void _onState(BuildContext context, ShareIdeasState state) {
     switch (state.status) {
       case ShareStatus.success:
-        GlassToast.show(
-          context,
-          'Your idea is on its way. Thank you.',
-          tone: AppTone.success,
-        );
+        GlassToast.show(context, context.l10n.ideaSent, tone: AppTone.success);
         context.pop();
       case ShareStatus.error:
         GlassToast.show(
           context,
-          "Couldn't open an email app. Reach us at ${AppSupport.supportEmail}",
+          context.l10n.commonNoEmailApp(AppSupport.supportEmail),
           tone: AppTone.danger,
         );
       case ShareStatus.editing:
@@ -84,8 +81,9 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('Share an idea')),
+      appBar: GlassAppBar(title: Text(l10n.featureShareIdea)),
       body: BlocConsumer<ShareIdeasCubit, ShareIdeasState>(
         listenWhen: (prev, curr) => prev.status != curr.status,
         listener: _onState,
@@ -102,14 +100,10 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
               AppSpacing.xxl,
             ),
             children: [
-              Text(
-                'Tell us what would make Detoxo better. It goes straight to '
-                'the team.',
-                style: note,
-              ),
+              Text(l10n.ideaIntro, style: note),
 
               // ── The idea field + live counter, one panel ────────────────
-              const SectionHeader('Your idea'),
+              SectionHeader(l10n.ideaSectionYourIdea),
               ListenableBuilder(
                 listenable: _focus,
                 builder: (context, panel) => FocusRing(
@@ -131,7 +125,7 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
                         keyboardType: TextInputType.multiline,
                         style: body,
                         decoration: InputDecoration.collapsed(
-                          hintText: 'What would make Detoxo better?',
+                          hintText: l10n.ideaFieldHint,
                           hintStyle: body.copyWith(color: t.ink2),
                         ),
                       ),
@@ -140,8 +134,10 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
                         alignment: Alignment.centerRight,
                         child: Text(
                           state.message.trim().isEmpty
-                              ? 'Every idea helps'
-                              : '${state.message.trim().length} characters',
+                              ? l10n.ideaEveryIdeaHelps
+                              : l10n.ideaCharacters(
+                                  state.message.trim().length,
+                                ),
                           style: note,
                         ),
                       ),
@@ -151,18 +147,18 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
               ),
 
               // ── Starter phrases: one-shot chips ─────────────────────────
-              const SectionHeader('Need a nudge?'),
+              SectionHeader(l10n.ideaSectionNudge),
               Wrap(
                 spacing: AppSpacing.xs,
                 runSpacing: AppSpacing.xs,
                 children: [
-                  for (final prompt in _kIdeaPrompts)
+                  for (final prompt in _ideaPrompts(l10n))
                     AppChip(
                       label: prompt.label,
                       selected: false,
                       momentary: true,
                       icon: Icons.add,
-                      onSelected: () => _applyPrompt(prompt.starter),
+                      onSelected: () => _applyPrompt('${prompt.starter} '),
                     ),
                 ],
               ),
@@ -170,14 +166,14 @@ class _ShareIdeasViewState extends State<_ShareIdeasView> {
 
               // ── Send ─────────────────────────────────────────────────────
               PrimaryButton(
-                label: sending ? 'Sending…' : 'Send idea',
+                label: sending ? l10n.commonSending : l10n.ideaSend,
                 icon: Icons.send_rounded,
                 expand: true,
                 onPressed: state.canSubmit ? cubit.submit : null,
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Opens your email app, addressed to ${AppSupport.supportEmail}.',
+                l10n.ideaOpensEmail(AppSupport.supportEmail),
                 textAlign: TextAlign.center,
                 style: note,
               ),

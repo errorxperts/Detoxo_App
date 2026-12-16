@@ -25,15 +25,15 @@ import 'package:uuid/uuid.dart';
 
 /// Spoken weekday names for the day chips, whose visible labels are the
 /// three-letter abbreviations `RuleSummary.dayLabel` renders.
-const List<String> _weekdayNames = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
+String _weekdayName(AppLocalizations l10n, int day) => switch (day) {
+  DateTime.monday => l10n.ruleDayMonday,
+  DateTime.tuesday => l10n.ruleDayTuesday,
+  DateTime.wednesday => l10n.ruleDayWednesday,
+  DateTime.thursday => l10n.ruleDayThursday,
+  DateTime.friday => l10n.ruleDayFriday,
+  DateTime.saturday => l10n.ruleDaySaturday,
+  _ => l10n.ruleDaySunday,
+};
 
 /// The catalog's distracting categories — what the one-tap quick-pick toggles.
 /// The catalog owns the set: `LockScope.distracting` widens to the same one.
@@ -155,21 +155,26 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     super.dispose();
   }
 
-  String get _defaultName => switch (_kind) {
-    RuleKind.schedule => 'Schedule',
-    RuleKind.timeLimit => 'Time limit',
-    RuleKind.openLimit => 'Open limit',
+  String _defaultName(AppLocalizations l10n) => switch (_kind) {
+    RuleKind.schedule => l10n.ruleKindSchedule,
+    RuleKind.timeLimit => l10n.ruleDefaultTimeLimit,
+    RuleKind.openLimit => l10n.ruleKindOpenLimit,
   };
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final ink2 = context.tokens.ink2;
     return GlassScaffold(
       appBar: GlassAppBar(
         title: Text(
           _isEdit
-              ? 'Edit rule'
-              : 'New ${_kind.label(context.l10n).toLowerCase()}',
+              ? l10n.ruleEditTitle
+              : switch (_kind) {
+                  RuleKind.schedule => l10n.ruleNewSchedule,
+                  RuleKind.timeLimit => l10n.ruleNewTimeLimit,
+                  RuleKind.openLimit => l10n.ruleNewOpenLimit,
+                },
         ),
       ),
       body: ListView(
@@ -188,35 +193,37 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
             textCapitalization: TextCapitalization.sentences,
             textInputAction: TextInputAction.done,
             decoration: InputDecoration(
-              labelText: 'Name',
-              hintText: _defaultName,
+              labelText: l10n.ruleName,
+              hintText: _defaultName(l10n),
               prefixIcon: Icon(ruleKindIcon(_kind)),
             ),
           ),
           ...switch (_kind) {
             RuleKind.schedule => _scheduleSection(),
             RuleKind.timeLimit => _budgetSection(
-              headline:
-                  '${formatHm(context.l10n, Duration(minutes: _minutes))} a day',
-              hint: 'Once the budget is spent, the apps block until midnight.',
+              headline: l10n.commonTimeADay(
+                formatHm(l10n, Duration(minutes: _minutes)),
+              ),
+              hint: l10n.ruleTimeLimitHint,
               slider: Slider(
                 value: _minutes.toDouble(),
                 min: 5,
                 max: 240,
                 divisions: 47,
-                semanticFormatterCallback: (v) => '${v.round()} minutes',
+                semanticFormatterCallback: (v) => l10n.minutesSpoken(v.round()),
                 onChanged: (v) => setState(() => _minutes = v.round()),
               ),
             ),
             RuleKind.openLimit => _budgetSection(
-              headline: context.l10n.countOpensADay(_opens),
-              hint: 'After that many launches, the apps block until midnight.',
+              headline: l10n.countOpensADay(_opens),
+              hint: l10n.ruleOpenLimitHint,
               slider: Slider(
                 value: _opens.toDouble(),
                 min: 1,
                 max: 20,
                 divisions: 19,
-                semanticFormatterCallback: (v) => '${v.round()} opens',
+                semanticFormatterCallback: (v) =>
+                    l10n.ruleOpensSpoken(v.round()),
                 onChanged: (v) => setState(() => _opens = v.round()),
               ),
             ),
@@ -224,16 +231,16 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           // Concrete targets first (the apps, feeds and sites the user has in
           // mind), categories below them; Commitment comes after both, so the
           // rule says what it covers before it is asked how hard to hold.
-          const SectionHeader('Block'),
+          SectionHeader(l10n.ruleSectionBlock),
           PanelGroup(
             children: [
               _target(
                 GlassListTile(
                   leading: Icon(Icons.apps, color: ink2),
-                  title: 'Apps',
+                  title: l10n.ruleApps,
                   subtitle: _apps.isEmpty
-                      ? 'None selected'
-                      : context.l10n.ruleAppsSelected(_apps.length),
+                      ? l10n.ruleNoneSelected
+                      : l10n.ruleAppsSelected(_apps.length),
                   trailing: Icon(Icons.add_circle_outline, color: ink2),
                   onTap: _pickApps,
                 ),
@@ -248,20 +255,20 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
               if (_kind == RuleKind.schedule) ...[
                 GlassListTile(
                   leading: Icon(Icons.play_circle_outline, color: ink2),
-                  title: 'Reel feeds',
+                  title: l10n.ruleReelFeeds,
                   subtitle: _platforms.isEmpty
-                      ? 'None selected'
-                      : context.l10n.ruleFeedsSelected(_platforms.length),
+                      ? l10n.ruleNoneSelected
+                      : l10n.ruleFeedsSelected(_platforms.length),
                   trailing: Icon(Icons.add_circle_outline, color: ink2),
                   onTap: _pickPlatforms,
                 ),
                 _target(
                   GlassListTile(
                     leading: Icon(Icons.public, color: ink2),
-                    title: 'Websites',
+                    title: l10n.commonWebsites,
                     subtitle: _websites.isEmpty
-                        ? 'None selected'
-                        : context.l10n.ruleSitesSelected(_websites.length),
+                        ? l10n.ruleNoneSelected
+                        : l10n.ruleSitesSelected(_websites.length),
                     trailing: Icon(Icons.add_circle_outline, color: ink2),
                     onTap: _pickWebsites,
                   ),
@@ -276,21 +283,16 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
             ],
           ),
           if (_kind != RuleKind.schedule)
-            const InlineHint(
-              icon: Icons.info_outline,
-              text:
-                  'Limits count app time from Android usage access, so they '
-                  'apply to apps and categories.',
-            ),
-          const SectionHeader('Categories'),
+            InlineHint(icon: Icons.info_outline, text: l10n.ruleLimitsHint),
+          SectionHeader(l10n.ruleCategories),
           // Seed order is behaviour order (distracting first), so the top row
           // is the usual suspects and the quick-pick that opens it covers them.
           ChipRail(
             leading: AppChip(
-              label: 'All distracting',
+              label: l10n.ruleAllDistracting,
               // The lock section's "every distracting app" is a different set
               // (packages, re-resolved at push); name the noun this one toggles.
-              semanticLabel: 'All distracting categories',
+              semanticLabel: l10n.ruleAllDistractingSpoken,
               icon: Icons.bolt_outlined,
               selected: _distracting.every(_categories.contains),
               onSelected: () => setState(
@@ -303,7 +305,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
             chips: [
               for (final c in AppCategorySeed.categories)
                 AppChip(
-                  label: c.displayName,
+                  label: c.label(l10n),
                   icon: RuleEditorScreen.categoryIcons[c.id],
                   selected: _categories.contains(c.id),
                   onSelected: () => setState(() {
@@ -314,11 +316,11 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
                 ),
             ],
           ),
-          const SectionHeader('Commitment'),
+          SectionHeader(l10n.ruleSectionCommitment),
           ..._commitmentSection(context),
           const SizedBox(height: AppSpacing.xl),
           PrimaryButton(
-            label: _isEdit ? 'Save changes' : 'Save rule',
+            label: _isEdit ? l10n.ruleSaveChanges : l10n.ruleSave,
             expand: true,
             onPressed: _saving ? null : _save,
           ),
@@ -330,7 +332,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           if (_isEdit && !(_existing?.locked ?? false)) ...[
             const SizedBox(height: AppSpacing.sm),
             SecondaryButton(
-              label: 'Delete rule',
+              label: l10n.ruleDelete,
               destructive: true,
               onPressed: _delete,
             ),
@@ -360,11 +362,12 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
         );
 
   List<Widget> _scheduleSection() {
+    final l10n = context.l10n;
     final overnight = _endMin < _startMin;
     final time = localTimeFormat(context);
     final ink2 = context.tokens.ink2;
     return [
-      const SectionHeader('When'),
+      SectionHeader(l10n.ruleSectionWhen),
       PanelGroup(
         children: [
           Padding(
@@ -379,10 +382,10 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
               children: [
                 for (var d = 1; d <= 7; d++)
                   AppChip(
-                    label: RuleSummary.dayLabel(context.l10n, d),
+                    label: RuleSummary.dayLabel(l10n, d),
                     // Full weekday for screen readers: "Mon" is a glyph, not a
                     // word.
-                    semanticLabel: _weekdayNames[d - 1],
+                    semanticLabel: _weekdayName(l10n, d),
                     selected: _days.contains(d),
                     onSelected: () => setState(() {
                       _days.contains(d) ? _days.remove(d) : _days.add(d);
@@ -393,29 +396,22 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           ),
           GlassListTile(
             leading: Icon(Icons.schedule, color: ink2),
-            title: 'Starts',
+            title: l10n.ruleStarts,
             subtitle: time(_startMin),
             onTap: () => _pickTime(start: true),
           ),
           GlassListTile(
             leading: Icon(Icons.schedule, color: ink2),
-            title: 'Ends',
+            title: l10n.ruleEnds,
             subtitle: time(_endMin),
             onTap: () => _pickTime(start: false),
           ),
         ],
       ),
       if (_startMin == _endMin)
-        const InlineHint(
-          icon: Icons.error_outline,
-          text: 'Start and end cannot be the same time.',
-        )
+        InlineHint(icon: Icons.error_outline, text: l10n.ruleProblemSameTime)
       else if (overnight)
-        const InlineHint(
-          icon: Icons.nightlight_round,
-          text:
-              'Ends the next morning — the whole night counts as the start day.',
-        ),
+        InlineHint(icon: Icons.nightlight_round, text: l10n.ruleOvernightHint),
     ];
   }
 
@@ -424,7 +420,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     required String hint,
     required Widget slider,
   }) => [
-    const SectionHeader('Daily budget'),
+    SectionHeader(context.l10n.ruleSectionBudget),
     PanelGroup(
       children: [
         Padding(
@@ -457,7 +453,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     final picked = await showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: current ~/ 60, minute: current % 60),
-      helpText: start ? 'Blocking starts' : 'Blocking ends',
+      helpText: start ? context.l10n.rulePickStart : context.l10n.rulePickEnd,
     );
     if (picked == null || !mounted) return;
     setState(() {
@@ -475,17 +471,18 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     // natively anyway) — the picker says so instead of failing silently.
     final protected = await sl<ProtectedAppsRepository>().load();
     if (!mounted) return;
+    final l10n = context.l10n;
     final picked = await showAppPickerSheet(
       context,
-      title: 'Choose apps',
-      confirmLabel: 'Add',
+      title: l10n.ruleChooseApps,
+      confirmLabel: l10n.ruleAddApps,
       loadApps: sl<EngineRepository>().installedApps,
       refreshApps: () => sl<EngineRepository>().installedApps(refresh: true),
       unavailable: {
-        for (final p in _apps) p: 'Added',
+        for (final p in _apps) p: l10n.commonAdded,
         for (final a in ProtectedAppCatalog.apps)
-          a.packageName: 'Auto-protected',
-        for (final a in protected) a.packageName: 'Protected',
+          a.packageName: l10n.commonAutoProtected,
+        for (final a in protected) a.packageName: l10n.commonProtected,
       },
     );
     if (picked == null || picked.isEmpty || !mounted) return;
@@ -511,7 +508,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     ];
     final picked = await ReelFeedSheet.show(
       context,
-      title: 'Reel feeds',
+      title: context.l10n.ruleReelFeeds,
       options: options,
       selected: _platforms.toSet(),
     );
@@ -544,6 +541,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
   ///   that refuses is an invitation to keep tapping), a standing notice, and
   ///   the honest way out: spend one override.
   List<Widget> _commitmentSection(BuildContext context) {
+    final l10n = context.l10n;
     final committed = _existing?.locked ?? false;
     final ink2 = context.tokens.ink2;
     return [
@@ -555,18 +553,16 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           if (!_locked)
             AppToggleTile(
               leading: Icon(Icons.lock_outline, color: ink2),
-              title: 'Strict',
-              subtitle: "A Pause won't lift this rule",
+              title: l10n.ruleStrict,
+              subtitle: l10n.ruleStrictHint,
               value: _strict,
               onChanged: (v) => setState(() => _strict = v),
             ),
           if (!committed)
             AppToggleTile(
               leading: Icon(Icons.lock, color: ink2),
-              title: 'Lock this rule',
-              subtitle: _locked
-                  ? 'Takes effect when you save.'
-                  : 'No off switch. Lifting it costs an override.',
+              title: l10n.ruleLockTitle,
+              subtitle: _locked ? l10n.ruleLockPending : l10n.ruleLockHint,
               value: _locked,
               onChanged: (v) async {
                 if (!v) {
@@ -575,12 +571,9 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
                 }
                 final ok = await AppDialog.confirm(
                   context: context,
-                  title: 'Lock this rule?',
-                  message:
-                      'A locked rule has no off switch and can’t be deleted. '
-                      'An override lifts it for up to an hour, twice a week. '
-                      'Reset app data is the only way to remove it.',
-                  confirmLabel: 'Lock it',
+                  title: l10n.ruleLockConfirmTitle,
+                  message: l10n.ruleLockConfirmBody,
+                  confirmLabel: l10n.ruleLockConfirm,
                 );
                 if (ok && mounted) setState(() => _locked = true);
               },
@@ -591,8 +584,8 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           if (_locked && _kind == RuleKind.schedule)
             AppToggleTile(
               leading: Icon(Icons.auto_awesome_motion, color: ink2),
-              title: 'Cover every distracting app',
-              subtitle: 'Keeps holding as new ones are installed',
+              title: l10n.ruleCoverDistracting,
+              subtitle: l10n.ruleCoverDistractingHint,
               value: _lockScope == LockScope.distracting,
               // Widening only: a lock that covers less than it did is a lock
               // being picked apart, and `LockGuard` refuses that anyway.
@@ -609,20 +602,11 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
         ],
       ),
       if (_strict && !_locked)
-        const InlineHint(
-          icon: Icons.info_outline,
-          text:
-              'Strict rules keep blocking apps, reel feeds and websites even '
-              'during a Pause.',
-        ),
+        InlineHint(icon: Icons.info_outline, text: l10n.ruleStrictNote),
       if (_locked)
         InlineHint(
           icon: Icons.lock,
-          text: committed
-              ? 'Locked: no off switch, no delete, and a Pause doesn’t lift '
-                    'it. Widen it any time; an override gets you through.'
-              : 'Saving locks this rule. After that the only way in is an '
-                    'override.',
+          text: committed ? l10n.ruleLockedNote : l10n.ruleLockingNote,
         ),
     ];
   }
@@ -634,7 +618,9 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     final now = DateTime.now().millisecondsSinceEpoch;
     final rule = Rule(
       id: _existing?.id ?? const Uuid().v4(),
-      name: _name.text.trim().isEmpty ? _defaultName : _name.text.trim(),
+      name: _name.text.trim().isEmpty
+          ? _defaultName(context.l10n)
+          : _name.text.trim(),
       kind: _kind,
       createdAtMs: _existing?.createdAtMs ?? now,
       enabled: _existing?.enabled ?? true,
@@ -678,7 +664,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     }
     GlassToast.show(
       context,
-      _isEdit ? 'Rule saved.' : 'Rule created.',
+      _isEdit ? context.l10n.ruleSaved : context.l10n.ruleCreated,
       tone: AppTone.success,
     );
     context.pop();
@@ -686,16 +672,17 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
 
   Future<void> _delete() async {
     final rule = _existing!;
+    final l10n = context.l10n;
     final confirmed = await ConfirmSheet.show(
       context,
       icon: Icon3d(
         Assets.images.icons.iconBlockerRules,
         size: ConfirmSheet.iconSize,
       ),
-      title: 'Delete ${rule.name}?',
-      message: 'Its apps and sites unblock right away.',
-      action: 'Slide to delete',
-      cancel: 'Keep the rule',
+      title: l10n.ruleDeleteTitle(rule.name),
+      message: l10n.ruleDeleteBody,
+      action: l10n.ruleDeleteSlide,
+      cancel: l10n.ruleDeleteCancel,
       tone: ConfirmTone.critical,
     );
     if (!confirmed || !mounted) return;
@@ -703,7 +690,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     final ok = await cubit.remove(rule.id);
     if (!mounted) return;
     if (ok) {
-      GlassToast.show(context, '${rule.name} deleted');
+      GlassToast.show(context, l10n.ruleDeleted(rule.name));
       context.pop();
     } else {
       // Read the cubit's own message, like `_save` does: "this rule is locked"

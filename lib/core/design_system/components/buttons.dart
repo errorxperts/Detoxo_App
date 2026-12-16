@@ -3,6 +3,7 @@ import 'package:detoxo/core/design_system/foundations/glass_container.dart';
 import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// The call to action: the spec soft button (`.dx-cancel`), a 54 px pill on
@@ -297,7 +298,7 @@ class InfoButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GlassIconButton(
     icon: const Icon(Icons.info_outline_rounded),
-    semanticLabel: 'More info',
+    semanticLabel: context.l10n.coreMoreInfo,
     onPressed: () => GlassBottomSheet.show<void>(
       context: context,
       child: Builder(
@@ -312,7 +313,7 @@ class InfoButton extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sheetSide),
             PrimaryButton(
-              label: 'Got it',
+              label: sheet.l10n.commonGotIt,
               expand: true,
               onPressed: () => Navigator.of(sheet).pop(),
             ),

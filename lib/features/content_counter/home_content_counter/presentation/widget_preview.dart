@@ -210,9 +210,11 @@ class _WidgetPreviewState extends State<WidgetPreview>
     );
     if (widget.excludeFromSemantics) return preview;
     return Semantics(
-      label:
-          '${widget.family.label}, ${size.label} preview: '
-          '${target.model.describe(widget.family, size)}',
+      label: _l10n.homeWidgetPreviewA11y(
+        widget.family.label(_l10n),
+        size.label(_l10n),
+        target.model.describe(widget.family, size),
+      ),
       excludeSemantics: true,
       child: preview,
     );

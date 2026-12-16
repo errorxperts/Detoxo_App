@@ -1,5 +1,6 @@
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -24,12 +25,13 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final items = [
-      (Icons.hourglass_bottom, 'Daily limit', Routes.dailyLimit),
-      (Icons.palette_outlined, 'Appearance', Routes.appearance),
-      (Icons.lock, 'PIN lock', Routes.pinSetup),
-      (Icons.settings, 'Settings', Routes.settings),
-      (Icons.help_outline, 'Help & support', Routes.help),
+      (Icons.hourglass_bottom, l10n.featureDailyLimit, Routes.dailyLimit),
+      (Icons.palette_outlined, l10n.featureAppearance, Routes.appearance),
+      (Icons.lock, l10n.pinLock, Routes.pinSetup),
+      (Icons.settings, l10n.featureSettings, Routes.settings),
+      (Icons.help_outline, l10n.featureHelp, Routes.help),
     ];
     return Drawer(
       backgroundColor: Colors.transparent,
@@ -66,7 +68,7 @@ class AppDrawer extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Close',
+                        tooltip: l10n.commonClose,
                         icon: Icon(Icons.close, color: t.ink2),
                         onPressed: () => Navigator.pop(context),
                       ),

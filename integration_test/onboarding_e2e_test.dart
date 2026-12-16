@@ -53,6 +53,17 @@ void main() {
           '(bash tool/qa.sh -d <serial> --reset prep)',
     );
     await landed(tester);
+    await step(tester, 'onb-language');
+
+    // A tap switches the whole app at once, this screen included.
+    await tester.tap(find.text('हिन्दी'));
+    await landed(tester);
+    expect(find.text(kOnboardingMarker), findsNothing);
+    await step(tester, 'onb-language-hindi');
+    await tester.tap(find.text('English').first);
+    await landed(tester);
+
+    await next(tester, 'Take your time back');
     await step(tester, 'onb-welcome');
 
     await next(tester, 'A few quick things');

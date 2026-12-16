@@ -45,68 +45,53 @@ final List<ShowcaseStep> featureShowcaseSteps = [
     palette: (t) => t.blockAll,
     image: Assets.images.icons.iconBlockAll,
     accentTint: true,
-    title: 'Block All',
-    body:
-        'Total focus. Every distracting app and reel is blocked the moment you '
-        'open it — no exceptions.',
+    title: (l10n) => l10n.planBlockAll,
+    body: (l10n) => l10n.showcaseBlockAll,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.conscious,
     palette: (t) => t.conscious,
     image: Assets.images.icons.iconConscious,
     accentTint: true,
-    title: 'Conscious',
-    body:
-        'Earn your scroll. Stay off reels to bank time, then spend it mindfully '
-        'whenever you choose.',
+    title: (l10n) => l10n.planConscious,
+    body: (l10n) => l10n.showcaseConscious,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.oneReel,
     palette: (t) => t.oneReel,
     image: Assets.images.icons.iconOneReel,
     accentTint: true,
-    title: 'One Reel',
-    body:
-        'Watch a single reel, then Detoxo locks straight back to your base '
-        'mode. Quick scrolls don’t use it up: a reel counts after a couple of '
-        'seconds.',
+    title: (l10n) => l10n.planOneReel,
+    body: (l10n) => l10n.showcaseOneReel,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.pause,
     palette: (t) => t.pause,
     image: Assets.images.icons.iconPause,
     accentTint: true,
-    title: 'Pause',
-    body:
-        'Need a breather? Unblock reels for a few minutes, then blocking '
-        'returns to your base mode on its own.',
+    title: (l10n) => l10n.planPause,
+    body: (l10n) => l10n.showcasePause,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.unblock,
     palette: (t) => t.pause,
     image: Assets.images.icons.iconReelCount,
     accentTint: true,
-    title: 'Unblock',
-    body:
-        'Pick how many reels to watch, from 1 to 20. Blocking comes back '
-        'after the last one.',
+    title: (l10n) => l10n.planUnblock,
+    body: (l10n) => l10n.showcaseUnblock,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.appBlocker,
     palette: (t) => t.brand,
     image: Assets.images.icons.iconAppBlocker,
-    title: 'App Blocker',
-    body:
-        'Choose exactly which apps Detoxo guards. Tap any time to manage your '
-        'blocked apps.',
+    title: (l10n) => l10n.featureAppBlocker,
+    body: (l10n) => l10n.showcaseAppBlocker,
   ),
   ShowcaseStep(
     key: FeatureShowcaseKeys.webBlocker,
     palette: (t) => t.brand,
     image: Assets.images.icons.iconWebBlocker,
-    title: 'Web Blocker',
-    body:
-        'Block distracting and adult websites right in your browser — no VPN '
-        'required.',
+    title: (l10n) => l10n.featureWebBlocker,
+    body: (l10n) => l10n.showcaseWebBlocker,
   ),
 ];

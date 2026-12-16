@@ -44,6 +44,8 @@ void main() {
       home,
     ]);
     if (landed == 0) {
+      await tester.tap(find.text('Next'));
+      await settle(tester, frames: 10);
       await tester.tap(find.text('Skip'));
       await settle(tester, frames: 10);
     }

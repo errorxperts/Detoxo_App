@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/services/firebase/firebase.dart';
 import 'package:detoxo/features/additional_feature/app_upgrader/app_upgrader.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/showcase_view.dart';
@@ -47,14 +48,14 @@ class _HomeShellState extends State<HomeShell> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   void _openDrawer() => _scaffoldKey.currentState?.openEndDrawer();
 
-  static const _tabs = <TabItem>[
+  static List<TabItem> _tabs(AppLocalizations l10n) => [
     (
-      label: 'Today',
+      label: l10n.todayToday,
       icon: Icons.dashboard_outlined,
       selectedIcon: Icons.dashboard,
     ),
     (
-      label: 'Insights',
+      label: l10n.featureInsights,
       icon: Icons.leaderboard_outlined,
       selectedIcon: Icons.leaderboard,
     ),
@@ -95,7 +96,7 @@ class _HomeShellState extends State<HomeShell> {
         drawerScrimColor: Colors.black.withValues(alpha: dark ? 0.5 : 0.22),
         // The Scaffold's bottom bar, so floating toasts sit above it.
         bottomBar: _TabBarHost(
-          items: _tabs,
+          items: _tabs(context.l10n),
           current: _index,
           onSelect: _select,
         ),

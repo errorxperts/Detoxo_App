@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/app_feedback.dart';
 import 'package:detoxo/features/analytics/insights/presentation/insights_cubit.dart';
@@ -49,7 +50,7 @@ class AnalyticsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('Insights')),
+      appBar: GlassAppBar(title: Text(context.l10n.featureInsights)),
       body: SafeArea(child: _ActivityBody(segment: segment)),
     );
   }
@@ -122,7 +123,7 @@ class _ActivityBody extends StatelessWidget {
           // TODAY — the pushed route gets this from `AppBar`.
           if (asTab)
             TabHeader(
-              title: 'Insights',
+              title: context.l10n.featureInsights,
               onMenu: onMenu,
               actions: const [FeedbackActionButton()],
             ),

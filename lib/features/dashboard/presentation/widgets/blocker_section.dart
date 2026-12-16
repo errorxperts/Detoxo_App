@@ -74,6 +74,7 @@ class _BlockerSectionState extends State<BlockerSection> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final masterOn = context.select((SettingsCubit c) => c.state.masterEnabled);
     final feedIds = context.select(
       (SettingsCubit c) => c.state.enabledPlatformIds,
@@ -152,13 +153,13 @@ class _BlockerSectionState extends State<BlockerSection> {
               child: Semantics(
                 header: true,
                 child: Text(
-                  'Blockers',
+                  l10n.todayBlockers,
                   style: AppTypography.title.copyWith(color: t.ink),
                 ),
               ),
             ),
             Text(
-              '${on.length} of 2 on',
+              l10n.countOnOfTotal(on.length, 2),
               style: AppTypography.subhead.copyWith(color: t.ink2),
             ),
           ],
@@ -197,12 +198,12 @@ class _BlockerSectionState extends State<BlockerSection> {
                 5,
                 BlockerTile(
                   icon: Assets.images.icons.iconAppBlocker,
-                  title: 'App Blocker',
+                  title: l10n.featureAppBlocker,
                   status: appStatus,
                   glow: t.tileApp,
                   stack: apps.shown,
                   more: apps.more,
-                  countLabel: context.l10n.countApps(apps.total),
+                  countLabel: l10n.countApps(apps.total),
                   onTap: () => _open(Routes.appBlock),
                 ),
               ),
@@ -211,7 +212,7 @@ class _BlockerSectionState extends State<BlockerSection> {
                 6,
                 BlockerTile(
                   icon: Assets.images.icons.iconWebBlocker,
-                  title: 'Web Blocker',
+                  title: l10n.featureWebBlocker,
                   status: webStatus,
                   glow: t.tileWeb,
                   stack: sites.shown,
@@ -219,8 +220,8 @@ class _BlockerSectionState extends State<BlockerSection> {
                   roundStack: true,
                   countLabel: sites.total == 0
                       ? null
-                      : context.l10n.countSites(sites.total),
-                  note: _protections > 0 ? 'Protection on' : null,
+                      : l10n.countSites(sites.total),
+                  note: _protections > 0 ? l10n.todayProtectionOn : null,
                   onTap: () => _open(Routes.webBlock),
                 ),
               ),

@@ -3,6 +3,7 @@ import 'package:detoxo/core/design_system/components/cards.dart';
 import 'package:detoxo/core/design_system/components/overlays.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// A standard prompt, shown in the [GlassBottomSheet]: an optional neutral
@@ -63,8 +64,8 @@ class AppDialog extends StatelessWidget {
     required BuildContext context,
     required String title,
     String? message,
-    String confirmLabel = 'Confirm',
-    String cancelLabel = 'Cancel',
+    String? confirmLabel,
+    String? cancelLabel,
     IconData? icon,
   }) async {
     final confirmed = await show<bool>(
@@ -74,11 +75,11 @@ class AppDialog extends StatelessWidget {
       icon: icon,
       actions: [
         SecondaryButton(
-          label: cancelLabel,
+          label: cancelLabel ?? context.l10n.commonCancel,
           onPressed: () => Navigator.of(context).pop(false),
         ),
         PrimaryButton(
-          label: confirmLabel,
+          label: confirmLabel ?? context.l10n.coreConfirm,
           expand: true,
           onPressed: () => Navigator.of(context).pop(true),
         ),

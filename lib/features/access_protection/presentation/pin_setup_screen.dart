@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/widgets/common_widgets.dart';
 import 'package:detoxo/features/access_protection/domain/entities/pin_config.dart';
 import 'package:detoxo/features/access_protection/presentation/pin_cubit.dart';
@@ -100,7 +101,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
       secureScreen: _secureScreen,
     );
     if (!mounted) return;
-    GlassToast.show(context, 'PIN saved');
+    GlassToast.show(context, context.l10n.pinSaved);
     Navigator.of(context).pop();
   }
 
@@ -119,13 +120,13 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   String? get _pinError {
     if (!_tried || _type != PinType.custom) return null;
     final pin = _pinController.text.trim();
-    if (pin.length < 4) return 'Use at least 4 digits';
-    if (pin != _confirmController.text.trim()) return 'The two PINs differ';
+    if (pin.length < 4) return context.l10n.pinTooShort;
+    if (pin != _confirmController.text.trim()) return context.l10n.pinDiffer;
     return null;
   }
 
   String? get _scopeError =>
-      _tried && _scopes.isEmpty ? 'Pick at least one' : null;
+      _tried && _scopes.isEmpty ? context.l10n.commonPickOne : null;
 
   /// Live preview of a clock-derived PIN — same source of truth as the
   /// matcher, so what we show is always what unlocks.
@@ -136,7 +137,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   Future<void> _openPinTypeSheet() async {
     final picked = await GlassBottomSheet.show<PinType>(
       context: context,
-      title: 'PIN type',
+      title: context.l10n.pinType,
       child: _PinTypePicker(selected: _type),
     );
     if (picked != null && mounted) setState(() => _type = picked);
@@ -145,7 +146,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   Future<void> _openAutoLockSheet() async {
     final picked = await GlassBottomSheet.show<AutoLockTimeout>(
       context: context,
-      title: 'Auto-lock',
+      title: context.l10n.pinAutoLock,
       child: _AutoLockPicker(selected: _autoLock),
     );
     if (picked != null && mounted) setState(() => _autoLock = picked);
@@ -154,13 +155,14 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final configured = context.watch<PinCubit>().state.isConfigured;
+    final l10n = context.l10n;
     final ink2 = context.tokens.ink2;
     final derived = _type == PinType.date || _type == PinType.time;
     final pinError = _pinError;
     final scopeError = _scopeError;
 
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('PIN lock')),
+      appBar: GlassAppBar(title: Text(l10n.pinLock)),
       // Not a lazy list: Save scrolls an inline error into view, so every
       // section has to be built.
       body: SingleChildScrollView(
@@ -173,62 +175,65 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SectionHeader('PIN type'),
+            SectionHeader(l10n.pinType),
             FeatureTile(
               icon: Icons.pin_outlined,
-              title: 'PIN type',
-              subtitle: _pinTypeLabel(_type),
+              title: l10n.pinType,
+              subtitle: _pinTypeLabel(l10n, _type),
               onTap: _openPinTypeSheet,
             ),
             _Note(
               derived
-                  ? '${_pinTypeHint(_type)} Right now that is '
-                        '${_derivedPreview()}.'
-                  : _pinTypeHint(_type),
+                  ? '${_pinTypeHint(l10n, _type)} '
+                        '${l10n.pinTypeNow(_derivedPreview())}'
+                  : _pinTypeHint(l10n, _type),
             ),
             // None removes the lock, so the PIN, scope and biometric
             // sections are hidden — only the type picker and Save remain.
             if (_type != PinType.none) ...[
               if (_type == PinType.custom) ...[
-                const SectionHeader('Your PIN'),
-                _pinField(_pinController, 'PIN', hint: 'Enter 4–10 digits'),
+                SectionHeader(l10n.pinYour),
+                _pinField(
+                  _pinController,
+                  l10n.pinField,
+                  hint: l10n.pinFieldHint,
+                ),
                 const SizedBox(height: AppSpacing.xs),
-                _pinField(_confirmController, 'Confirm PIN'),
+                _pinField(_confirmController, l10n.pinConfirm),
                 if (pinError != null)
                   _Note(pinError, key: _pinErrorKey, error: true),
               ],
-              const SectionHeader('Protect'),
+              SectionHeader(l10n.pinProtect),
               PanelGroup(
                 children: [
                   _scopeTile(
                     PinScope.app,
-                    'Opening Detoxo',
-                    'Ask for the PIN at launch',
+                    l10n.pinScopeApp,
+                    l10n.pinScopeAppHint,
                   ),
                   _scopeTile(
                     PinScope.settings,
-                    'Changing protected settings',
-                    'Ask before disabling blocking, resetting data or '
-                        'changing the PIN',
+                    l10n.pinScopeSettings,
+                    l10n.pinScopeSettingsHint,
                   ),
                 ],
               ),
               if (scopeError != null)
                 _Note(scopeError, key: _scopeErrorKey, error: true),
               if (_scopes.contains(PinScope.app)) ...[
-                const SectionHeader('Auto-lock'),
+                SectionHeader(l10n.pinAutoLock),
                 PanelGroup(
                   children: [
                     FeatureTile(
                       icon: Icons.lock_clock_outlined,
-                      title: 'Re-lock after leaving Detoxo',
-                      subtitle: _autoLockLabel(_autoLock),
+                      title: l10n.pinRelock,
+                      subtitle: _autoLockLabel(l10n, _autoLock),
                       onTap: _openAutoLockSheet,
                     ),
                     AppToggleTile(
                       leading: Icon(Icons.visibility_off_outlined, color: ink2),
-                      title: 'Hide screen in Recents',
-                      subtitle: 'Blanks the app preview and blocks screenshots',
+                      title: l10n.pinHideScreen,
+                      subtitle: l10n.pinHideScreenHint,
                       value: _secureScreen,
                       onChanged: (v) => setState(() => _secureScreen = v),
                     ),
@@ -236,26 +241,21 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
                 ),
               ],
               if (_biometricAvailable) ...[
-                const SectionHeader('Convenience'),
+                SectionHeader(l10n.pinConvenience),
                 AppToggleTile(
                   leading: Icon(Icons.fingerprint, color: ink2),
-                  title: 'Unlock with fingerprint or device credential',
-                  subtitle:
-                      'Use fingerprint / face, or your device PIN, pattern or '
-                      'password',
+                  title: l10n.pinBiometric,
+                  subtitle: l10n.pinBiometricHint,
                   value: _biometric,
                   onChanged: (v) => setState(() => _biometric = v),
                 ),
               ],
               const SizedBox(height: AppSpacing.md),
-              const _Note(
-                'Detoxo can’t recover a forgotten PIN. Reinstalling clears it '
-                'with all settings.',
-              ),
+              _Note(l10n.pinNoRecovery),
             ],
             const SizedBox(height: AppSpacing.xl),
             PrimaryButton(
-              label: _saveLabel(configured),
+              label: _saveLabel(l10n, configured),
               icon: Icons.check_rounded,
               expand: true,
               onPressed: _save,
@@ -286,9 +286,9 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
     },
   );
 
-  String _saveLabel(bool configured) {
-    if (_type == PinType.none) return configured ? 'Turn off PIN lock' : 'Done';
-    return 'Save PIN';
+  String _saveLabel(AppLocalizations l10n, bool configured) {
+    if (_type != PinType.none) return l10n.pinSave;
+    return configured ? l10n.pinOff : l10n.commonDone;
   }
 
   Widget _scopeTile(PinScope scope, String label, String subtitle) =>
@@ -332,39 +332,40 @@ class _Note extends StatelessWidget {
 
 /// Human labels & hints for the PIN types, shared by the setup row and the
 /// bottom-sheet picker.
-String _pinTypeLabel(PinType t) => switch (t) {
-  PinType.none => 'None — no lock',
-  PinType.custom => 'Custom PIN',
-  PinType.date => "Today's date",
-  PinType.time => 'Current time',
-  _ => 'Unsupported', // wire-compat types; never leak an enum identifier
+String _pinTypeLabel(AppLocalizations l10n, PinType t) => switch (t) {
+  PinType.none => l10n.pinTypeNone,
+  PinType.custom => l10n.pinTypeCustom,
+  PinType.date => l10n.pinTypeDate,
+  PinType.time => l10n.pinTypeTime,
+  _ =>
+    l10n.pinTypeUnsupported, // wire-compat types; never leak an enum identifier
 };
 
-String _pinTypeHint(PinType t) => switch (t) {
-  PinType.none => "Detoxo won't ask for a PIN — this is the default.",
-  PinType.custom => 'A PIN you choose (4–10 digits).',
-  PinType.date => 'Derived from the date (ddMMyyyy) — changes daily.',
-  PinType.time => 'Derived from the clock (HHmm) — changes each minute.',
+String _pinTypeHint(AppLocalizations l10n, PinType t) => switch (t) {
+  PinType.none => l10n.pinTypeNoneHint,
+  PinType.custom => l10n.pinTypeCustomHint,
+  PinType.date => l10n.pinTypeDateHint,
+  PinType.time => l10n.pinTypeTimeHint,
   _ => '',
 };
 
 /// Human labels & hints for the auto-lock timeouts, shared by the setup row
 /// and the bottom-sheet picker.
-String _autoLockLabel(AutoLockTimeout t) => switch (t) {
-  AutoLockTimeout.never => 'Never — only on relaunch',
-  AutoLockTimeout.immediately => 'Immediately',
-  AutoLockTimeout.s15 => 'After 15 seconds',
-  AutoLockTimeout.s30 => 'After 30 seconds',
-  AutoLockTimeout.m1 => 'After 1 minute',
-  AutoLockTimeout.m5 => 'After 5 minutes',
-  AutoLockTimeout.screenOff => 'When screen turns off',
+String _autoLockLabel(AppLocalizations l10n, AutoLockTimeout t) => switch (t) {
+  AutoLockTimeout.never => l10n.pinAutoLockNever,
+  AutoLockTimeout.immediately => l10n.pinAutoLockNow,
+  AutoLockTimeout.s15 => l10n.pinAutoLockSeconds(15),
+  AutoLockTimeout.s30 => l10n.pinAutoLockSeconds(30),
+  AutoLockTimeout.m1 => l10n.pinAutoLockMinutes(1),
+  AutoLockTimeout.m5 => l10n.pinAutoLockMinutes(5),
+  AutoLockTimeout.screenOff => l10n.pinAutoLockScreenOff,
 };
 
-String _autoLockHint(AutoLockTimeout t) => switch (t) {
-  AutoLockTimeout.never => 'Ask again only when Detoxo restarts',
-  AutoLockTimeout.immediately => 'Ask every time you leave and come back',
-  AutoLockTimeout.screenOff => 'Stay unlocked while the screen stays on',
-  _ => 'Ask after this long away from Detoxo',
+String _autoLockHint(AppLocalizations l10n, AutoLockTimeout t) => switch (t) {
+  AutoLockTimeout.never => l10n.pinAutoLockNeverHint,
+  AutoLockTimeout.immediately => l10n.pinAutoLockNowHint,
+  AutoLockTimeout.screenOff => l10n.pinAutoLockScreenOffHint,
+  _ => l10n.pinAutoLockTimedHint,
 };
 
 /// Bottom-sheet body: the auto-lock timeouts as option rows (the picked one
@@ -381,8 +382,8 @@ class _AutoLockPicker extends StatelessWidget {
       children: [
         for (final timeout in AutoLockTimeout.values)
           GlassListTile(
-            title: _autoLockLabel(timeout),
-            subtitle: _autoLockHint(timeout),
+            title: _autoLockLabel(context.l10n, timeout),
+            subtitle: _autoLockHint(context.l10n, timeout),
             selected: timeout == selected,
             onTap: () => Navigator.of(context).pop(timeout),
           ),
@@ -409,8 +410,8 @@ class _PinTypePicker extends StatelessWidget {
           PinType.time,
         ])
           GlassListTile(
-            title: _pinTypeLabel(type),
-            subtitle: _pinTypeHint(type),
+            title: _pinTypeLabel(context.l10n, type),
+            subtitle: _pinTypeHint(context.l10n, type),
             selected: type == selected,
             onTap: () => Navigator.of(context).pop(type),
           ),

@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
 import 'package:equatable/equatable.dart';
 
@@ -35,42 +36,36 @@ class PermissionStatus extends Equatable {
 /// [why] lives here rather than in each screen because two surfaces render it
 /// (the funnel and the settings sheet) and the copies drifted.
 enum AppPermission {
-  accessibility(
-    'Accessibility',
-    'Lets Detoxo detect and block reels & shorts.',
-    required: true,
-  ),
-  overlay(
-    'Display over other apps',
-    'Shows the block / PIN screen over other apps.',
-    required: true,
-  ),
-  notifications(
-    'Notifications',
-    'Alerts you if protection stops.',
-    required: false,
-  ),
-  usageAccess('Usage access', 'Powers app usage limits.', required: false),
-  batteryOptimization(
-    'Unrestricted battery',
-    'Keeps the blocker alive in the background.',
-    required: false,
-  ),
-  deviceAdmin(
-    'Uninstall protection',
-    'Optional uninstall protection.',
-    required: false,
-  ),
-  notificationListener(
-    'Notification access',
-    'Silences notifications from apps you have locked.',
-    required: false,
-  );
+  accessibility(required: true),
+  overlay(required: true),
+  notifications(required: false),
+  usageAccess(required: false),
+  batteryOptimization(required: false),
+  deviceAdmin(required: false),
+  notificationListener(required: false);
 
-  const AppPermission(this.label, this.why, {required this.required});
-  final String label;
-  final String why;
+  const AppPermission({required this.required});
   final bool required;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    accessibility => l10n.permAccessibility,
+    overlay => l10n.permOverlay,
+    notifications => l10n.permNotifications,
+    usageAccess => l10n.commonUsageAccess,
+    batteryOptimization => l10n.permBattery,
+    deviceAdmin => l10n.permDeviceAdmin,
+    notificationListener => l10n.permNotificationAccess,
+  };
+
+  String why(AppLocalizations l10n) => switch (this) {
+    accessibility => l10n.permAccessibilityWhy,
+    overlay => l10n.permOverlayWhy,
+    notifications => l10n.permNotificationsWhy,
+    usageAccess => l10n.permUsageWhy,
+    batteryOptimization => l10n.permBatteryWhy,
+    deviceAdmin => l10n.permDeviceAdminWhy,
+    notificationListener => l10n.permNotificationAccessWhy,
+  };
 
   /// Toggles Android's restricted-settings (13/14) / Enhanced Confirmation Mode
   /// (15+) gate can silently refuse when the installer isn't trusted.

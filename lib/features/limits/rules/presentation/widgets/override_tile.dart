@@ -50,7 +50,7 @@ class OverrideTile extends StatelessWidget {
             time: time,
           ),
         ),
-        subtitle: live.reason?.label,
+        subtitle: live.reason?.label(context.l10n),
         trailing: StatusDot(color: t.statusPaused),
       );
     }
@@ -58,11 +58,13 @@ class OverrideTile extends StatelessWidget {
     final resets = state.overridesResetAtMs;
     return GlassListTile(
       leading: lockOpen,
-      title: 'Lift this rule for a while',
+      title: context.l10n.overrideTitle,
       subtitle: !enforcing
-          ? 'Not blocking right now'
+          ? context.l10n.overrideNotBlockingNow
           : left > 0
-          ? _leftLine(state)
+          ? (_daily(state)
+                ? context.l10n.overridesLeftToday(left)
+                : context.l10n.overridesLeftWeek(left))
           : resets > 0
           ? context.l10n.overrideNoneLeftBack(
               RuleSummary.clock(
@@ -72,7 +74,7 @@ class OverrideTile extends StatelessWidget {
                 time: time,
               ),
             )
-          : 'None left',
+          : context.l10n.overrideNoneLeft,
       // Never lead the user into a sheet that will refuse: no tap, no chevron.
       onTap: left > 0 && enforcing
           ? () => showOverrideSheet(context, rule)
@@ -81,15 +83,10 @@ class OverrideTile extends StatelessWidget {
   }
 }
 
-/// "1 override left this week" / "2 overrides left today" — the quota's
-/// period, not a hard-coded week, so a daily config reads true.
-String _leftLine(UnblockState state) {
-  final left = state.overridesLeft;
-  final period = state.config.overridePeriod == BypassPeriod.day
-      ? 'today'
-      : 'this week';
-  return '$left ${left == 1 ? 'override' : 'overrides'} left $period';
-}
+/// Picks "2 overrides left today" over "… this week": the quota's period, not
+/// a hard-coded week, so a daily config reads true.
+bool _daily(UnblockState state) =>
+    state.config.overridePeriod == BypassPeriod.day;
 
 /// Reason first, then the window on the [ConfirmSheet] — in that order on
 /// purpose: naming the reason is the friction, and picking a duration before
@@ -97,16 +94,17 @@ String _leftLine(UnblockState state) {
 Future<void> showOverrideSheet(BuildContext context, Rule rule) async {
   final unblock = context.read<UnblockCubit>();
   final rules = context.read<RulesCubit>();
+  final l10n = context.l10n;
   final reason = await GlassBottomSheet.show<OverrideReason>(
     context: context,
-    title: 'Why do you need ${rule.name} now?',
+    title: l10n.overrideWhyTitle(rule.name),
     child: Builder(
       builder: (sheetContext) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final r in OverrideReason.values)
             GlassListTile(
-              title: r.label,
+              title: r.label(l10n),
               onTap: () => Navigator.of(sheetContext).pop(r),
             ),
         ],
@@ -116,11 +114,13 @@ Future<void> showOverrideSheet(BuildContext context, Rule rule) async {
   if (reason == null || !context.mounted) return;
   final window = await showUnblockDurationSheet(
     context,
-    title: 'Lift ${rule.name} for a while?',
+    title: l10n.overrideLiftTitle(rule.name),
     icon: Assets.images.icons.iconBlockerRules,
-    message: 'You have ${_leftLine(unblock.state)}.',
-    action: 'Slide to lift',
-    cancel: 'Keep it locked',
+    message: _daily(unblock.state)
+        ? l10n.overridesYouHaveToday(unblock.state.overridesLeft)
+        : l10n.overridesYouHaveWeek(unblock.state.overridesLeft),
+    action: l10n.overrideLiftSlide,
+    cancel: l10n.overrideLiftCancel,
     maxWindow: Duration(milliseconds: unblock.state.config.overrideMaxWindowMs),
   );
   if (window == null) return;
@@ -140,8 +140,7 @@ Future<void> showOverrideSheet(BuildContext context, Rule rule) async {
   if (!context.mounted) return;
   GlassToast.show(
     context,
-    refused?.call(context.l10n) ??
-        '${rule.name} lifted for ${window.inMinutes} min',
+    refused?.call(l10n) ?? l10n.overrideLifted(rule.name, window.inMinutes),
     tone: refused == null ? AppTone.success : AppTone.warning,
   );
 }

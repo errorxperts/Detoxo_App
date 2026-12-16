@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_payload.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_style.dart';
 import 'package:detoxo/features/blocking/block_screen/presentation/block_screen_style_cubit.dart';
@@ -21,18 +22,12 @@ class BlockScreenStyleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const GlassScaffold(
+    return GlassScaffold(
       appBar: GlassAppBar(
-        title: Text('Block screen'),
-        actions: [
-          InfoButton(
-            'Shows a quote when something is blocked. It follows your app '
-            'theme. Off, app and website blocks show a short message '
-            'instead.',
-          ),
-        ],
+        title: Text(context.l10n.featureBlockScreen),
+        actions: [InfoButton(context.l10n.wallEditInfo)],
       ),
-      body: SafeArea(child: _Body()),
+      body: const SafeArea(child: _Body()),
     );
   }
 }
@@ -58,6 +53,7 @@ class _Body extends StatelessWidget {
       todayCount: today,
     );
     final cubit = context.read<BlockScreenStyleCubit>();
+    final l10n = context.l10n;
 
     return BlocBuilder<BlockScreenStyleCubit, BlockScreenStyle>(
       builder: (context, style) {
@@ -76,8 +72,8 @@ class _Body extends StatelessWidget {
               children: [
                 _SwitchRow(
                   icon: Icons.front_hand_rounded,
-                  title: 'Show block screen',
-                  caption: 'For app & website blocks',
+                  title: l10n.wallEditShow,
+                  caption: l10n.wallEditShowHint,
                   value: on,
                   onChanged: (v) => cubit.setEnabled(enabled: v),
                 ),
@@ -87,7 +83,7 @@ class _Body extends StatelessWidget {
             _PreviewStage(style: style, payload: payload),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Follows your app theme',
+              l10n.wallEditTheme,
               textAlign: TextAlign.center,
               style: AppTypography.subhead.copyWith(color: context.tokens.ink2),
             ),
@@ -95,7 +91,7 @@ class _Body extends StatelessWidget {
             // Waits for the switch, and for the overlay grant the line under
             // it asks for — a tap that can only fail is not offered.
             SecondaryButton(
-              label: 'Try it on your phone',
+              label: l10n.wallEditTry,
               icon: Icons.fullscreen_rounded,
               expand: true,
               onPressed: on && overlayGranted != false
@@ -105,34 +101,34 @@ class _Body extends StatelessWidget {
             AppReveal(
               child: on && overlayGranted == false
                   ? NoticeLine(
-                      'Needs “Display over other apps” — tap to allow',
+                      l10n.wallEditNeedsOverlay,
                       onTap: () => unawaited(
                         context.read<ContentCounterCubit>().requestOverlay(),
                       ),
                     )
                   : null,
             ),
-            const SectionHeader('Options'),
+            SectionHeader(l10n.wallEditOptions),
             PanelGroup(
               children: [
                 _SwitchRow(
                   icon: Icons.movie_filter_rounded,
-                  title: 'Reel count today',
+                  title: l10n.wallEditCount,
                   value: style.showCount,
                   enabled: on,
                   onChanged: (v) => cubit.setShowCount(show: v),
                 ),
                 _SwitchRow(
                   icon: Icons.repeat_rounded,
-                  title: 'Times opened today',
-                  caption: 'Needs Usage access',
+                  title: l10n.wallEditOpens,
+                  caption: l10n.wallEditOpensHint,
                   value: style.showOpens,
                   enabled: on,
                   onChanged: (v) => cubit.setShowOpens(show: v),
                 ),
                 _SwitchRow(
                   icon: Icons.hourglass_bottom_rounded,
-                  title: 'Wait 5 seconds to go back',
+                  title: l10n.wallEditWait,
                   value: style.backDelaySec > 0,
                   enabled: on,
                   onChanged: (v) => cubit.setBackDelay(on: v),
@@ -152,11 +148,7 @@ class _Body extends StatelessWidget {
 Future<void> _tryIt(BuildContext context, BlockScreenPayload payload) async {
   final shown = await context.read<BlockScreenStyleCubit>().preview(payload);
   if (!context.mounted || shown) return;
-  GlassToast.show(
-    context,
-    'Couldn’t show the preview — check “Display over other apps” under '
-    'Appearance.',
-  );
+  GlassToast.show(context, context.l10n.wallEditTryFailed);
 }
 
 /// The quiet stage under the big preview. Each picture is pinned to the theme

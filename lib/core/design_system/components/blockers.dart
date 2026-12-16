@@ -4,6 +4,7 @@ import 'package:detoxo/core/design_system/foundations/glass_container.dart';
 import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -60,11 +61,12 @@ class BlockerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final on = status == BlockerStatus.on;
     final (word, dot) = switch (status) {
-      BlockerStatus.on => ('On', t.statusOn),
-      BlockerStatus.paused => ('Paused', t.statusPaused),
-      BlockerStatus.notSetUp => ('Not set up', t.statusSetup),
+      BlockerStatus.on => (l10n.commonOn, t.statusOn),
+      BlockerStatus.paused => (l10n.blockerPaused, t.statusPaused),
+      BlockerStatus.notSetUp => (l10n.blockerNotSetUp, t.statusSetup),
     };
     final count = status == BlockerStatus.notSetUp ? null : countLabel ?? note;
     const radius = BorderRadius.all(Radius.circular(AppRadius.card));
@@ -100,7 +102,7 @@ class BlockerTile extends StatelessWidget {
               child: Align(
                 alignment: Alignment.centerLeft,
                 widthFactor: 1,
-                child: _stack(t),
+                child: _stack(context),
               ),
             ),
           ],
@@ -174,10 +176,11 @@ class BlockerTile extends StatelessWidget {
     );
   }
 
-  Widget _stack(AppTokens t) {
+  Widget _stack(BuildContext context) {
+    final t = context.tokens;
     final quiet = AppTypography.count.copyWith(color: t.ink2);
     if (status == BlockerStatus.notSetUp) {
-      return Text('Tap to set up', style: quiet);
+      return Text(context.l10n.commonTapToSetUp, style: quiet);
     }
     if (stack.isEmpty) {
       return note == null ? const SizedBox.shrink() : Text(note!, style: quiet);
@@ -303,12 +306,13 @@ class BlockerRulesRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final count = onCount == null ? null : '$onCount on';
+    final name = context.l10n.featureBlockerRules;
+    final count = onCount == null ? null : context.l10n.countOn(onCount!);
     return AppPressable(
       onTap: onTap,
       semanticLabel: count == null
-          ? 'Blocker rules. $summary'
-          : 'Blocker rules, $count. $summary',
+          ? '$name. $summary'
+          : '$name, $count. $summary',
       child: ExcludeSemantics(
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 64),
@@ -339,7 +343,7 @@ class BlockerRulesRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Blocker rules',
+                        name,
                         style: AppTypography.labelStrong.copyWith(color: t.ink),
                       ),
                       const SizedBox(height: 1),

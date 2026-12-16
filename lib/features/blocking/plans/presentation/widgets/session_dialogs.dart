@@ -22,11 +22,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// keeps the sheet open behind an error toast. Conscious keeps its own
 /// dual-state sheet. The live countdown lives in the dashboard hero.
 abstract final class SessionDialogs {
-  static const String startFailed = "Couldn't start the session — try again";
-
   /// Unblock reels for 1–10 minutes (a Pause).
   static Future<void> showPause(BuildContext context) {
     final settings = context.read<SettingsCubit>();
+    final l10n = context.l10n;
     return SessionSheet.show(
       context,
       kind: SessionKind.time,
@@ -36,10 +35,11 @@ abstract final class SessionDialogs {
       picks: SessionDefaults.pausePicks,
       note: (v) {
         final at = DateTime.now().add(Duration(minutes: v));
-        final time = formatLocalTime(context, at.hour * 60 + at.minute);
-        return 'Blocking resumes at $time';
+        return l10n.sessionResumesAt(
+          formatLocalTime(context, at.hour * 60 + at.minute),
+        );
       },
-      startLabel: (v) => 'Start $v-min session',
+      startLabel: l10n.sessionStartMinutes,
       onStart: (v) => _start(
         context,
         () => settings.startPause(pause: Duration(minutes: v)),
@@ -50,6 +50,7 @@ abstract final class SessionDialogs {
   /// Unblock 1–20 reels, then block again.
   static Future<void> showReels(BuildContext context) {
     final settings = context.read<SettingsCubit>();
+    final l10n = context.l10n;
     return SessionSheet.show(
       context,
       kind: SessionKind.reels,
@@ -57,8 +58,8 @@ abstract final class SessionDialogs {
       max: SessionDefaults.unblockMax,
       initial: SessionDefaults.unblockDefault,
       picks: SessionDefaults.unblockPicks,
-      note: (v) => 'Blocking resumes after $v ${v == 1 ? 'reel' : 'reels'}',
-      startLabel: (v) => 'Start $v-reel session',
+      note: l10n.sessionResumesAfter,
+      startLabel: l10n.sessionStartReels,
       onStart: (v) => _start(context, () => settings.setOneReel(count: v)),
     );
   }
@@ -75,7 +76,11 @@ abstract final class SessionDialogs {
     } on Object catch (e, s) {
       AppLogger.e('session start failed', e, s);
       if (context.mounted) {
-        GlassToast.show(context, startFailed, tone: AppTone.danger);
+        GlassToast.show(
+          context,
+          context.l10n.sessionStartFailed,
+          tone: AppTone.danger,
+        );
       }
       return false;
     }
@@ -112,7 +117,7 @@ class _ConsciousDialog extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            'Conscious mode',
+            context.l10n.todayConsciousMode,
             textAlign: TextAlign.center,
             style: AppTypography.titleSheet.copyWith(color: context.tokens.ink),
           ),
@@ -142,14 +147,13 @@ class _ConsciousIntro extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'Earn 1 minute of reels for every $every minutes away, up to $cap '
-          'minutes banked.',
+          context.l10n.consciousIntro(every, cap),
           textAlign: TextAlign.center,
           style: AppTypography.message.copyWith(color: context.tokens.ink2),
         ),
         const SizedBox(height: AppSpacing.xl),
         PrimaryButton(
-          label: 'Turn on Conscious',
+          label: context.l10n.consciousTurnOn,
           expand: true,
           onPressed: () {
             context.read<SettingsCubit>().enterConscious();
@@ -168,14 +172,15 @@ class _ConsciousLive extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     const every = SessionDefaults.consciousEarnDivisor;
-    final cap = formatHm(context.l10n, SessionDefaults.consciousMaxBank);
+    final l10n = context.l10n;
+    final cap = formatHm(l10n, SessionDefaults.consciousMaxBank);
     return BlocBuilder<ConsciousCubit, ConsciousState>(
       builder: (context, state) {
         final status = state.watching
-            ? 'Spending banked time now. Step away to earn more.'
+            ? l10n.consciousSpending
             : state.hasAllowance
-            ? 'Open reels to spend it.'
-            : 'Earning 1 minute for every $every minutes away.';
+            ? l10n.consciousReady
+            : l10n.consciousEarning(every);
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -187,7 +192,7 @@ class _ConsciousLive extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xxs),
             Text(
-              'banked · cap $cap',
+              l10n.consciousCap(cap),
               textAlign: TextAlign.center,
               style: AppTypography.subhead.copyWith(color: t.ink2),
             ),
@@ -199,7 +204,7 @@ class _ConsciousLive extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xl),
             SecondaryButton(
-              label: 'Turn off Conscious',
+              label: l10n.consciousTurnOff,
               expand: true,
               onPressed: () {
                 context.read<SettingsCubit>().stopConscious();

@@ -9,6 +9,7 @@ import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -119,11 +120,6 @@ class _ConfirmBodyState extends State<_ConfirmBody>
 
   /// The share of the travel a release must reach to confirm.
   static const double _threshold = 0.88;
-
-  static const String _waitLabel = 'Take a breath…';
-  static const String _releaseLabel = 'Release to confirm';
-  static const String _hintLabel = 'Slide all the way →';
-  static const String _confirmedLabel = 'Confirmed';
 
   /// The friction itself, so [AnimationBehavior.preserve]: a default
   /// controller runs at 5 % length when the platform removes animations,
@@ -336,14 +332,15 @@ class _ConfirmBodyState extends State<_ConfirmBody>
   /// The recessed track, the tone fill, the label and the knob.
   Widget _slider(AppTokens t) {
     final tone = widget.tone;
+    final l10n = context.l10n;
     final label = _confirmed
-        ? _confirmedLabel
+        ? l10n.wallConfirmed
         : !_ready
-        ? _waitLabel
+        ? l10n.wallBreath
         : _armed
-        ? _releaseLabel
+        ? l10n.wallRelease
         : _hint
-        ? _hintLabel
+        ? l10n.wallSlideAll
         : widget.action;
 
     // The label is painted twice: ink-2 on the bare track, the tone ink on
@@ -436,14 +433,13 @@ class _ConfirmBodyState extends State<_ConfirmBody>
   Widget _knobControl(AppTokens t) {
     final tone = widget.tone;
     final live = _ready && !_confirmed;
-    final seconds = _left == 1 ? 'second' : 'seconds';
     return Semantics(
       container: true,
       button: true,
       enabled: live,
       label: _ready
           ? widget.action
-          : '${widget.action}, available in $_left $seconds',
+          : context.l10n.wallSlideWait(widget.action, _left),
       onTap: live ? _confirm : null,
       child: FocusableActionDetector(
         enabled: live,

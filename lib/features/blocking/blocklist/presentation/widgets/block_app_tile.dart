@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/block_target.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -64,7 +65,7 @@ class _BlockAppTileState extends State<BlockAppTile> {
   Widget _switch(BlockTarget t) => AppToggle(
     value: _isOn(t),
     enabled: widget.group.isInstalled,
-    semanticLabel: 'Block ${t.displayName}',
+    semanticLabel: context.l10n.blocklistSwitchA11y(t.displayName),
     onChanged: (v) => widget.onToggle(t.platformId, enabled: v),
   );
 
@@ -72,6 +73,7 @@ class _BlockAppTileState extends State<BlockAppTile> {
   Widget build(BuildContext context) {
     final group = widget.group;
     final installed = group.isInstalled;
+    final l10n = context.l10n;
     final avatar = AppIconAvatar(
       packageName: group.packageName,
       appName: group.appName,
@@ -84,7 +86,7 @@ class _BlockAppTileState extends State<BlockAppTile> {
       return GlassListTile(
         leading: avatar,
         title: t.displayName,
-        subtitle: installed ? t.appName : 'Not installed',
+        subtitle: installed ? t.appName : l10n.blocklistNotInstalled,
         trailing: _switch(t),
       );
     }
@@ -94,10 +96,10 @@ class _BlockAppTileState extends State<BlockAppTile> {
       leading: avatar,
       title: group.appName,
       subtitle: !installed
-          ? 'Not installed'
+          ? l10n.blocklistNotInstalled
           : on == 0
-          ? 'Tap to choose what to block'
-          : '$on of ${group.surfaces.length} blocked',
+          ? l10n.blocklistChoose
+          : l10n.blocklistCount(on, group.surfaces.length),
       // Only installed apps expand (uninstalled switches would be inert). The
       // spec chevron turns to point down while open.
       trailing: installed

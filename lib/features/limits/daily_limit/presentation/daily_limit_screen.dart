@@ -40,6 +40,7 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final t = context.tokens;
     final count = context.watch<ContentCounterCubit>().state;
     final used = count.timeToday;
@@ -48,14 +49,12 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
     // drawn without this permission. The tap is the fix.
     final notice = count.loaded && !count.enabled
         ? NoticeLine(
-            'Reel counter is off. Turn it on in Appearance to enforce the '
-            'limit.',
+            l10n.dailyLimitCounterOff,
             onTap: () => context.push(Routes.appearance),
           )
         : count.overlayGranted == false
         ? NoticeLine(
-            'Needs “Display over other apps”. Feeds still close at the '
-            'limit; the block screen needs this permission.',
+            l10n.dailyLimitNeedsOverlay,
             onTap: () =>
                 unawaited(context.read<ContentCounterCubit>().requestOverlay()),
           )
@@ -64,7 +63,7 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
     // GlassScaffold applies the SafeArea itself; the global feedback action
     // rides on GlassAppBar.
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('Daily limit')),
+      appBar: GlassAppBar(title: Text(l10n.featureDailyLimit)),
       body: BlocBuilder<DailyLimitCubit, DailyLimit>(
         builder: (context, saved) {
           final limit = saved.limit;
@@ -81,20 +80,23 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
               AppSpacing.xxl,
             ),
             children: [
-              const SectionHeader('Today'),
+              SectionHeader(l10n.todayToday),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      formatHm(context.l10n, used),
+                      formatHm(l10n, used),
                       style: AppTypography.number.copyWith(color: t.ink),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       limit == Duration.zero
-                          ? 'No daily limit'
-                          : '${formatHm(context.l10n, used)} of ${formatHm(context.l10n, limit)} used',
+                          ? l10n.todayNoLimit
+                          : l10n.todayUsed(
+                              formatHm(l10n, used),
+                              formatHm(l10n, limit),
+                            ),
                       style: AppTypography.subhead.copyWith(color: t.ink2),
                     ),
                     if (limit > Duration.zero) ...[
@@ -104,30 +106,30 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
                   ],
                 ),
               ),
-              const SectionHeader('Daily limit'),
+              SectionHeader(l10n.featureDailyLimit),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       draft == Duration.zero
-                          ? 'No daily limit'
-                          : '${formatHm(context.l10n, draft)} a day',
+                          ? l10n.todayNoLimit
+                          : l10n.commonTimeADay(formatHm(l10n, draft)),
                       style: AppTypography.headline.copyWith(color: t.ink),
                     ),
                     Slider(
                       value: draft.inMinutes.clamp(0, _maxMinutes).toDouble(),
                       max: _maxMinutes,
                       divisions: _maxMinutes ~/ _stepMinutes,
-                      label: formatHm(context.l10n, draft),
+                      label: formatHm(l10n, draft),
                       // TalkBack reads "3h", not the default percentage.
                       semanticFormatterCallback: (v) =>
-                          formatHm(context.l10n, Duration(minutes: v.round())),
+                          formatHm(l10n, Duration(minutes: v.round())),
                       onChanged: (v) => setState(() => _draftMinutes = v),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     PrimaryButton(
-                      label: 'Save limit',
+                      label: l10n.dailyLimitSave,
                       icon: Icons.check_rounded,
                       expand: true,
                       onPressed: () {
@@ -135,7 +137,7 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
                         setState(() => _draftMinutes = null);
                         GlassToast.show(
                           context,
-                          'Daily limit saved',
+                          l10n.dailyLimitSaved,
                           tone: AppTone.success,
                         );
                       },
@@ -147,8 +149,7 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
                 child: Text(
-                  'Reel feeds stay blocked until midnight once today’s reel '
-                  'time reaches the limit. A Pause lifts it.',
+                  l10n.dailyLimitNote,
                   style: AppTypography.subhead.copyWith(color: t.ink2),
                 ),
               ),
@@ -174,7 +175,7 @@ class _UsageBar extends StatelessWidget {
     final share = (used.inMinutes / limit.inMinutes).clamp(0.0, 1.0);
     return ProgressBar(
       progress: share,
-      semanticLabel: '${(share * 100).round()}% of the daily limit used',
+      semanticLabel: context.l10n.dailyLimitShare((share * 100).round()),
     );
   }
 }

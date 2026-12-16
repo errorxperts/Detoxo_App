@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/platform_channels/installed_app.dart';
 import 'package:detoxo/features/limits/limits.dart';
@@ -68,7 +69,7 @@ class AppLimitRow extends StatelessWidget {
         kind: RuleKind.timeLimit,
         rule: Rule(
           id: const Uuid().v4(),
-          name: 'Limit $_label',
+          name: context.l10n.insightsLimitName(_label),
           kind: RuleKind.timeLimit,
           createdAtMs: DateTime.now().millisecondsSinceEpoch,
           // thresholdMs stays at its 0 default on purpose: the editor makes
@@ -89,7 +90,10 @@ class AppLimitRow extends StatelessWidget {
     // at the top would swallow the tap action and leave a screen reader
     // announcing a button it cannot activate.
     return AppPressable(
-      semanticLabel: '$label, ${spokenTrailing ?? trailing}. Set a daily limit',
+      semanticLabel: context.l10n.insightsRowA11y(
+        label,
+        spokenTrailing ?? trailing,
+      ),
       onTap: () => _limitThisApp(context),
       child: Padding(
         // `xs`, not `xxs`: the 34 dp avatar plus 8 dp each side clears the

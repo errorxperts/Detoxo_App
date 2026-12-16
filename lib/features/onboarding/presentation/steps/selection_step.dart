@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/onboarding/domain/entities/onboarding_progress.dart';
 import 'package:detoxo/features/onboarding/presentation/onboarding_cubit.dart';
@@ -66,6 +67,7 @@ class _SelectionStepState extends State<SelectionStep> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final l10n = context.l10n;
     return BlocBuilder<TargetsCubit, TargetsState>(
       builder: (context, state) {
         final installed = SelectionStep.installedOf(state.targets);
@@ -77,18 +79,15 @@ class _SelectionStepState extends State<SelectionStep> {
           // never be completed, on this or any later launch.
           return Center(
             child: state.isLoading
-                ? const LoadingState(message: 'Finding your apps…')
+                ? LoadingState(message: l10n.onbFindingApps)
                 : EmptyState(
                     icon: Icons.apps_rounded,
                     title: state.error == null
-                        ? 'Nothing to protect yet'
-                        : 'Could not read your apps',
+                        ? l10n.onbNothingTitle
+                        : l10n.onbAppsFailedTitle,
                     subtitle: state.error == null
-                        ? 'None of the apps Detoxo guards are installed. '
-                              'Install one and it shows up here — or add feeds '
-                              'later from the blocklist.'
-                        : 'Detoxo could not read your installed apps. You can '
-                              'pick feeds later from the blocklist.',
+                        ? l10n.onbNothingBody
+                        : l10n.onbAppsFailedBody,
                   ),
           );
         }
@@ -102,7 +101,7 @@ class _SelectionStepState extends State<SelectionStep> {
               children: [
                 Expanded(
                   child: Text(
-                    'What should Detoxo guard?',
+                    l10n.onbPickTitle,
                     style: text.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w800,
                     ),
@@ -112,7 +111,7 @@ class _SelectionStepState extends State<SelectionStep> {
                 // Flips on the same rebuild the toggle triggers — and says why
                 // Next is dark while nothing is picked.
                 Text(
-                  n == 0 ? 'Pick at least one' : '$n on',
+                  n == 0 ? l10n.commonPickOne : l10n.countOn(n),
                   style: AppTypography.subhead.copyWith(
                     color: context.tokens.ink2,
                   ),
@@ -121,8 +120,7 @@ class _SelectionStepState extends State<SelectionStep> {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Only the endless feeds — the rest of each app keeps working. '
-              'Change this any time.',
+              l10n.onbPickBody,
               style: text.bodyMedium?.copyWith(color: context.tokens.ink2),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -138,11 +136,11 @@ class _SelectionStepState extends State<SelectionStep> {
             ),
             // Written straight to settings, not the progress record: it is one
             // switch with no gate, the same field the Web Blocker shows.
-            const SectionHeader('Websites'),
+            SectionHeader(l10n.commonWebsites),
             PanelGroup(
               children: [
                 AppToggleTile(
-                  title: 'Block adult content (18+)',
+                  title: l10n.webAdultTitle,
                   leading: Icon(
                     Icons.shield_outlined,
                     color: context.tokens.ink2,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/widgets/common_widgets.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/app_feedback.dart';
@@ -35,9 +36,8 @@ class _FeatureTutorialScreenState extends State<FeatureTutorialScreen> {
   late final ShowcaseStep _feedbackStep = ShowcaseStep(
     key: _feedbackHelpKey,
     icon: Icons.feedback_outlined,
-    title: 'Feedback button',
-    body:
-        'Tap it any time to capture the screen, mark it up and send it to us.',
+    title: (l10n) => l10n.featureFeedbackButton,
+    body: (l10n) => l10n.tutorialFeedbackBody,
   );
 
   @override
@@ -76,9 +76,10 @@ class _FeatureTutorialScreenState extends State<FeatureTutorialScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassScaffold(
       appBar: GlassAppBar(
-        title: const Text('Feature tutorials'),
+        title: Text(l10n.featureTutorials),
         // Provide our own *keyed* feedback button so the coach-mark can
         // spotlight it; suppress the auto-appended global one to avoid a
         // duplicate. It's hidden until `showFeedbackButton` is on — the tour
@@ -102,19 +103,19 @@ class _FeatureTutorialScreenState extends State<FeatureTutorialScreen> {
           AppSpacing.xxl,
         ),
         children: [
-          const SectionHeader('Guided tours'),
+          SectionHeader(l10n.tutorialSectionTours),
           PanelGroup(
             children: [
               FeatureTile(
                 icon: Icons.tips_and_updates_outlined,
-                title: 'Today tour',
-                subtitle: "Replay the walkthrough of Detoxo's features",
+                title: l10n.tutorialTodayTour,
+                subtitle: l10n.tutorialTodayTourHint,
                 onTap: _replayTodayTour,
               ),
               FeatureTile(
                 icon: Icons.feedback_outlined,
-                title: 'Feedback button',
-                subtitle: 'Shows where it sits in the top bar and turns it on',
+                title: l10n.featureFeedbackButton,
+                subtitle: l10n.tutorialFeedbackHint,
                 onTap: () => unawaited(_startFeedbackTour()),
               ),
             ],

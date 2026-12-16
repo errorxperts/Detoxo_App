@@ -12,13 +12,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Which per-app tally the section shows.
 enum ByAppSegment {
-  reels('Reels'),
-  blocks('Blocks'),
-  time('Time');
+  reels,
+  blocks,
+  time;
 
-  const ByAppSegment(this.label);
-
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    reels => l10n.commonReels,
+    blocks => l10n.insightsSegmentBlocks,
+    time => l10n.insightsSegmentTime,
+  };
 
   /// `?segment=` on the Insights route (a home-widget tap, EVO-072): the
   /// enum's name. Anything else (absent, unknown, another case) is Reels,
@@ -123,14 +125,16 @@ class ByAppSection extends StatefulWidget {
   /// What an empty [segment] says, and why — truthful about counting being
   /// off rather than promising that opening Reels will fill the list.
   @visibleForTesting
-  static String emptyCopy(ByAppSegment segment, {required bool counting}) =>
-      switch (segment) {
-        ByAppSegment.reels when !counting =>
-          'Counting is off. Turn it on under Appearance.',
-        ByAppSegment.reels => 'No reels counted yet.',
-        ByAppSegment.blocks => 'No blocks yet today.',
-        ByAppSegment.time => 'Nothing yet today.',
-      };
+  static String emptyCopy(
+    AppLocalizations l10n,
+    ByAppSegment segment, {
+    required bool counting,
+  }) => switch (segment) {
+    ByAppSegment.reels when !counting => l10n.insightsEmptyOff,
+    ByAppSegment.reels => l10n.insightsEmptyReels,
+    ByAppSegment.blocks => l10n.insightsEmptyBlocks,
+    ByAppSegment.time => l10n.insightsEmptyTime,
+  };
 
   @override
   State<ByAppSection> createState() => _ByAppSectionState();
@@ -166,8 +170,9 @@ class _ByAppSectionState extends State<ByAppSection>
     // hold it while InsightsCubit is loading if that reads as a glitch.
     // The pill and the rows always agree because both derive from [segment].
     final segment = segments.contains(_chosen) ? _chosen : ByAppSegment.reels;
+    final l10n = context.l10n;
     final rows = ByAppSection.rowsFor(
-      context.l10n,
+      l10n,
       segment,
       count: count,
       blocks: blocks,
@@ -177,9 +182,11 @@ class _ByAppSectionState extends State<ByAppSection>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('By app'),
+        SectionHeader(l10n.insightsByApp),
         GlassSegmented(
-          segments: [for (final s in segments) (label: s.label, icon: null)],
+          segments: [
+            for (final s in segments) (label: s.label(l10n), icon: null),
+          ],
           selectedIndex: segments.indexOf(segment),
           onChanged: (i) => setState(() => _chosen = segments[i]),
           height: AppSizes.controlHeight,
@@ -194,7 +201,11 @@ class _ByAppSectionState extends State<ByAppSection>
             children: [
               if (rows.isEmpty)
                 Text(
-                  ByAppSection.emptyCopy(segment, counting: count.enabled),
+                  ByAppSection.emptyCopy(
+                    l10n,
+                    segment,
+                    counting: count.enabled,
+                  ),
                   style: Theme.of(
                     context,
                   ).textTheme.bodySmall?.copyWith(color: context.tokens.ink2),

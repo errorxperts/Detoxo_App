@@ -4,6 +4,7 @@ import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
 import 'package:detoxo/core/l10n/l10n.dart';
+import 'package:detoxo/core/l10n/language_list.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/storage/local_store.dart';
@@ -63,7 +64,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   Future<void> _openPermissions() async {
     await GlassBottomSheet.show<void>(
       context: context,
-      title: 'Permissions',
+      title: context.l10n.settingsPermissions,
       child: const _PermissionSheet(),
     );
   }
@@ -73,7 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   Future<void> _openBlockMode() async {
     await GlassBottomSheet.show<void>(
       context: context,
-      title: 'When a reel is detected',
+      title: context.l10n.blockMode,
       child: const _BlockModeSheet(),
     );
   }
@@ -81,7 +82,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   Future<void> _openNudgeThreshold() async {
     await GlassBottomSheet.show<void>(
       context: context,
-      title: 'Nudge me every',
+      title: context.l10n.settingsNudgeEvery,
       child: const _NudgeThresholdSheet(),
     );
   }
@@ -102,6 +103,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     if (!await requirePin(context, PinScope.settings) || !context.mounted) {
       return;
     }
+    final l10n = context.l10n;
     final ok = await ConfirmSheet.show(
       context,
       icon: Icon3d(
@@ -109,17 +111,16 @@ class _SettingsScreenState extends State<SettingsScreen>
         size: ConfirmSheet.iconSize,
         accentTint: true,
       ),
-      title: 'Turn off blocking?',
-      message:
-          'Reels, apps and sites stay unblocked until you turn it back on.',
-      action: 'Slide to turn off',
-      cancel: 'Keep blocking',
+      title: l10n.settingsOffTitle,
+      message: l10n.settingsOffMessage,
+      action: l10n.commonSlideTurnOff,
+      cancel: l10n.settingsOffCancel,
       tone: ConfirmTone.critical,
     );
     if (!ok) return;
     await cubit.setMasterEnabled(enabled: false);
     if (context.mounted && !cubit.state.masterEnabled) {
-      GlassToast.show(context, 'Blocking is off');
+      GlassToast.show(context, context.l10n.todayBlockingOff);
     }
   }
 
@@ -161,15 +162,14 @@ class _SettingsScreenState extends State<SettingsScreen>
     // first (no-op when none is configured), then the critical confirm. No
     // toast: the splash is the feedback.
     if (!await requirePin(context, PinScope.settings) || !mounted) return;
+    final l10n = context.l10n;
     final ok = await ConfirmSheet.show(
       context,
       icon: const DetoxoLogo(height: ConfirmSheet.iconSize),
-      title: 'Reset app data?',
-      message:
-          'Settings, blocklists, limits and your PIN are erased, and setup '
-          'starts again.',
-      action: 'Slide to reset',
-      cancel: 'Keep my data',
+      title: l10n.settingsResetTitle,
+      message: l10n.settingsResetMessage,
+      action: l10n.settingsResetSlide,
+      cancel: l10n.settingsResetCancel,
       tone: ConfirmTone.critical,
     );
     if (!ok || !mounted) return;
@@ -185,6 +185,7 @@ class _SettingsScreenState extends State<SettingsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     // The Settings screen is a separate route (not under HomeShell's
     // UpgradeGate), so it hosts its own UpgradeCubit. It auto-checks on open so
     // the version row can reveal an "Update" button when a newer build is
@@ -192,7 +193,7 @@ class _SettingsScreenState extends State<SettingsScreen>
     return BlocProvider(
       create: (_) => UpgradeCubit(sl<AppUpgradeService>())..check(),
       child: GlassScaffold(
-        appBar: const GlassAppBar(title: Text('Settings')),
+        appBar: GlassAppBar(title: Text(l10n.featureSettings)),
         body: BlocBuilder<SettingsCubit, AppSettings>(
           builder: (context, settings) {
             final pinOn = context.select<PinCubit, bool>(
@@ -209,13 +210,13 @@ class _SettingsScreenState extends State<SettingsScreen>
               // One SectionHeader and one panel of flat rows per section.
               children: [
                 // ── Protection: how Detoxo blocks & limits reels ────────────
-                const SectionHeader('Protection'),
+                SectionHeader(l10n.featureProtection),
                 PanelGroup(
                   children: [
                     FeatureTile(
                       icon: Icons.hourglass_bottom,
-                      title: 'Daily limit',
-                      subtitle: 'Cap your reel time per day',
+                      title: l10n.featureDailyLimit,
+                      subtitle: l10n.settingsDailyLimitHint,
                       onTap: () => context.push(Routes.dailyLimit),
                     ),
                     _BlockModeTile(
@@ -224,16 +225,16 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     AppToggleTile(
                       leading: _glyph(context, Icons.shield_outlined),
-                      title: 'Blocking active',
-                      subtitle: 'Master switch for all detection',
+                      title: l10n.settingsBlockingActive,
+                      subtitle: l10n.settingsBlockingActiveHint,
                       value: settings.masterEnabled,
                       onChanged: (v) =>
                           unawaited(_setMasterEnabled(context, enabled: v)),
                     ),
                     AppToggleTile(
                       leading: _glyph(context, Icons.vibration),
-                      title: 'Vibrate on block',
-                      subtitle: 'Haptic buzz each time a reel is blocked',
+                      title: l10n.settingsVibrate,
+                      subtitle: l10n.settingsVibrateHint,
                       value: settings.vibrationEnabled,
                       onChanged: (v) => cubit.setVibration(enabled: v),
                     ),
@@ -243,52 +244,49 @@ class _SettingsScreenState extends State<SettingsScreen>
                     // false and not one card could appear.
                     _GrantedSwitch(
                       icon: Icons.timer_outlined,
-                      title: 'Soft nudge',
-                      subtitle:
-                          'A card that says how long you’ve been in a '
-                          'distracting app. Nothing is blocked.',
+                      title: l10n.settingsNudge,
+                      subtitle: l10n.settingsNudgeHint,
                       value: settings.nudgeEnabled,
                       onChanged: (v) => cubit.setNudgeEnabled(enabled: v),
                       permission: AppPermission.overlay,
-                      missing: 'No cards can appear until you allow it',
+                      missing: l10n.settingsNudgeMissing,
                     ),
                     if (settings.nudgeEnabled)
                       FeatureTile(
                         icon: Icons.tune,
-                        title: 'Nudge me every',
-                        subtitle: _nudgeTitle(context.l10n, settings),
+                        title: l10n.settingsNudgeEvery,
+                        subtitle: _nudgeTitle(l10n, settings),
                         onTap: _openNudgeThreshold,
                       ),
                   ],
                 ),
 
                 // ── Privacy: apps Detoxo must never touch ───────────────────
-                const SectionHeader('Privacy'),
+                SectionHeader(l10n.settingsPrivacy),
                 PanelGroup(
                   children: [
                     FeatureTile(
                       icon: Icons.privacy_tip_outlined,
-                      title: 'Protected apps',
-                      subtitle:
-                          'Banking & sensitive apps Detoxo completely ignores',
+                      title: l10n.featureProtectedApps,
+                      subtitle: l10n.settingsProtectedAppsHint,
                       onTap: () => context.push(Routes.protectedApps),
                     ),
                     _GrantedSwitch(
                       icon: Icons.notifications_off,
-                      title: 'Notification silence',
-                      subtitle: 'Mute apps while they’re blocked',
+                      title: l10n.settingsSilence,
+                      subtitle: l10n.settingsSilenceHint,
                       value: settings.suppressNotifications,
                       onChanged: (v) => unawaited(
                         _setSuppressNotifications(context, enabled: v),
                       ),
                       permission: AppPermission.notificationListener,
-                      missing: 'Nothing is muted until you allow it',
+                      missing: l10n.settingsSilenceMissing,
                     ),
                   ],
                 ),
 
                 // ── Security: who can change things & system access ─────────
-                const SectionHeader('Security'),
+                SectionHeader(l10n.settingsSecurity),
                 PanelGroup(
                   children: [
                     const _PinTile(),
@@ -298,8 +296,8 @@ class _SettingsScreenState extends State<SettingsScreen>
                     if (pinOn)
                       FeatureTile(
                         icon: Icons.tune,
-                        title: 'PIN settings',
-                        subtitle: 'Type, auto-lock & biometrics',
+                        title: l10n.settingsPin,
+                        subtitle: l10n.settingsPinHint,
                         onTap: () => context.push(Routes.pinSetup),
                       ),
                     _PermissionsTile(onTap: _openPermissions),
@@ -307,19 +305,20 @@ class _SettingsScreenState extends State<SettingsScreen>
                 ),
 
                 // ── General: appearance & app info ──────────────────────────
-                const SectionHeader('General'),
+                SectionHeader(l10n.settingsGeneral),
                 PanelGroup(
                   children: [
+                    _LanguageTile(language: settings.language),
                     FeatureTile(
                       icon: _themeIcon(settings.themeMode),
-                      title: 'Appearance',
-                      subtitle: 'Theme and reel counter',
+                      title: l10n.featureAppearance,
+                      subtitle: l10n.settingsAppearanceHint,
                       onTap: () => context.push(Routes.appearance),
                     ),
                     AppToggleTile(
                       leading: _glyph(context, Icons.feedback_outlined),
-                      title: 'Feedback button',
-                      subtitle: 'Show a feedback button in every top bar',
+                      title: l10n.featureFeedbackButton,
+                      subtitle: l10n.featureFeedbackButtonHint,
                       value: settings.showFeedbackButton,
                       onChanged: (v) => cubit.setShowFeedbackButton(enabled: v),
                     ),
@@ -331,7 +330,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                 const SizedBox(height: AppSpacing.lg),
                 Center(
                   child: SecondaryButton(
-                    label: 'Reset app data',
+                    label: l10n.settingsReset,
                     destructive: true,
                     onPressed: _resetData,
                   ),
@@ -339,6 +338,53 @@ class _SettingsScreenState extends State<SettingsScreen>
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// The app's language. The sheet stays open after a pick, so it can be seen
+/// working (the sheet is redrawn in the new language) and undone in place.
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({required this.language});
+
+  final AppLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    return FeatureTile(
+      icon: Icons.translate_rounded,
+      title: context.l10n.languageLabel,
+      subtitle: language == AppLanguage.system
+          ? context.l10n.languageFollowPhone
+          : language.nativeName,
+      onTap: () => GlassBottomSheet.show<void>(
+        context: context,
+        child: Builder(
+          builder: (context) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Not the sheet's own `title`: that text is fixed when it opens.
+              Semantics(
+                header: true,
+                child: Text(
+                  context.l10n.languageTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.titleSheet.copyWith(
+                    color: context.tokens.ink,
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.gap),
+              LanguageList(
+                offerSystem: true,
+                selected: context.select((SettingsCubit c) => c.state.language),
+                onSelected: context.read<SettingsCubit>().setLanguage,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -361,7 +407,9 @@ class _AllowanceTile extends StatelessWidget {
 
   static const List<int> _options = [0, 1, 2, 3, 5];
 
-  static String _label(int limit) => limit == 0 ? 'Unlimited' : '$limit a day';
+  static String _label(AppLocalizations l10n, int limit) => limit == 0
+      ? l10n.settingsAllowancesUnlimited
+      : l10n.settingsAllowancesADay(limit);
 
   @override
   Widget build(BuildContext context) {
@@ -370,8 +418,8 @@ class _AllowanceTile extends StatelessWidget {
     );
     return FeatureTile(
       icon: Icons.timer_outlined,
-      title: 'Allowances',
-      subtitle: _label(limit),
+      title: context.l10n.settingsAllowances,
+      subtitle: _label(context.l10n, limit),
       onTap: () => _pick(context, limit),
     );
   }
@@ -380,7 +428,7 @@ class _AllowanceTile extends StatelessWidget {
     final cubit = context.read<UnblockCubit>();
     final picked = await GlassBottomSheet.show<int>(
       context: context,
-      title: 'Allowances a day',
+      title: context.l10n.settingsAllowancesTitle,
       child: Builder(
         builder: (sheetContext) => Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -390,16 +438,13 @@ class _AllowanceTile extends StatelessWidget {
               children: [
                 for (final o in _options)
                   GlassListTile(
-                    title: _label(o),
+                    title: _label(sheetContext.l10n, o),
                     selected: o == current,
                     onTap: () => Navigator.of(sheetContext).pop(o),
                   ),
               ],
             ),
-            const _SheetNote(
-              'How often you can free one app, feed or site for a few '
-              'minutes before tomorrow.',
-            ),
+            _SheetNote(sheetContext.l10n.settingsAllowancesNote),
           ],
         ),
       ),
@@ -489,7 +534,7 @@ class _GrantedSwitch extends StatelessWidget {
             ),
             if (blocked)
               PermissionNeededRow(
-                title: permission.label,
+                title: permission.label(context.l10n),
                 subtitle: missing,
                 onTap: () => unawaited(requestPermission(context, permission)),
               ),
@@ -532,7 +577,7 @@ class _VersionRow extends StatelessWidget {
       listener: (context, state) {
         // Confirm "up to date" only for a user-initiated tap, not the auto-check.
         if (state.view == UpgradeView.upToDate && state.manual) {
-          GlassToast.show(context, "You're on the latest version");
+          GlassToast.show(context, context.l10n.settingsUpToDate);
         }
       },
       builder: (context, state) {
@@ -541,19 +586,23 @@ class _VersionRow extends StatelessWidget {
             : null;
         final version = update?.storeVersion;
         final upgrade = context.read<UpgradeCubit>();
+        final l10n = context.l10n;
         return GlassListTile(
           leading: _glyph(context, Icons.info_outline),
           title: '${AppConstants.appName} v${AppConstants.appVersion}',
           subtitle: update == null
-              ? 'Tap to check for updates'
+              ? l10n.settingsUpdateCheck
               : version != null
-              ? 'Version $version is available'
-              : 'A new version is available',
+              ? l10n.settingsUpdateVersion(version)
+              : l10n.settingsUpdateNew,
           // With an update known, the button is the one action.
           onTap: update == null ? () => upgrade.check(manual: true) : null,
           trailing: update == null
               ? null
-              : SecondaryButton(label: 'Update', onPressed: upgrade.openStore),
+              : SecondaryButton(
+                  label: l10n.settingsUpdate,
+                  onPressed: upgrade.openStore,
+                ),
         );
       },
     );
@@ -569,8 +618,10 @@ const _nudgeMinutes = <int>[5, 10, 15, 30];
 const _nudgeCaps = <int>[2, 4, 6, 10];
 
 String _nudgeTitle(AppLocalizations l10n, AppSettings s) =>
-    '${formatHm(l10n, Duration(minutes: s.nudgeThresholdMinutes))} · up to '
-    '${s.nudgeDailyCap} per app a day';
+    l10n.settingsNudgeSummary(
+      formatHm(l10n, Duration(minutes: s.nudgeThresholdMinutes)),
+      s.nudgeDailyCap,
+    );
 
 IconData _themeIcon(AppThemeMode m) => switch (m) {
   AppThemeMode.system => Icons.brightness_auto,
@@ -601,18 +652,18 @@ class _PinTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<PinCubit, PinConfig>(
       builder: (context, config) {
-        final on = config.isConfigured;
-        final typeLabel = switch (config.type) {
-          PinType.custom => 'Custom',
-          PinType.date => 'Date',
-          PinType.time => 'Time',
-          _ => 'Unknown', // wire-compat types; never render a dangling bullet
-        };
+        final l10n = context.l10n;
         return AppToggleTile(
           leading: _glyph(context, Icons.lock_outline),
-          title: 'PIN lock',
-          subtitle: on ? 'On · $typeLabel PIN' : 'Off',
-          value: on,
+          title: l10n.pinLock,
+          subtitle: switch (config.type) {
+            PinType.none => l10n.commonOff,
+            PinType.custom => l10n.settingsPinOnCustom,
+            PinType.date => l10n.settingsPinOnDate,
+            PinType.time => l10n.settingsPinOnTime,
+            _ => l10n.settingsPinOnUnknown, // wire-compat types
+          },
+          value: config.isConfigured,
           onChanged: (v) => unawaited(_toggle(context, enable: v)),
         );
       },
@@ -642,14 +693,17 @@ class _PermissionsTile extends StatelessWidget {
         final granted = required.where(cubit.effectivelyGranted).length;
         final total = required.length;
         final allOk = total > 0 && granted == total;
+        final l10n = context.l10n;
         return FeatureTile(
           icon: Icons.verified_user_outlined,
-          title: 'Permissions',
-          subtitle: 'Accessibility, overlay, notifications & more',
+          title: l10n.settingsPermissions,
+          subtitle: l10n.settingsPermissionsHint,
           trailing: total == 0
               ? null
               : Pill(
-                  label: allOk ? 'All set' : '$granted of $total on',
+                  label: allOk
+                      ? l10n.settingsPermissionsAll
+                      : l10n.settingsPermissionsOn(granted, total),
                   tone: allOk ? AppTone.success : AppTone.warning,
                 ),
           onTap: onTap,
@@ -670,7 +724,7 @@ class _PermissionSheet extends StatelessWidget {
       builder: (context, statuses) {
         if (statuses.isEmpty) {
           return Text(
-            'No permissions to manage.',
+            context.l10n.settingsPermissionsNone,
             style: AppTypography.body.copyWith(color: context.tokens.ink2),
           );
         }
@@ -720,13 +774,12 @@ class _BlockModeSheet extends StatelessWidget {
     if (needsPin) {
       final router = GoRouter.of(context);
       final navigator = Navigator.of(context);
+      final l10n = context.l10n;
       final setUp = await AppDialog.confirm(
         context: context,
-        title: 'Set a PIN first',
-        message:
-            'Lock app hides the reel behind your PIN, like an app locker. '
-            'Set up a PIN to use this mode.',
-        confirmLabel: 'Set up PIN',
+        title: l10n.blockModePinTitle,
+        message: l10n.blockModePinMessage,
+        confirmLabel: l10n.blockModePinAction,
       );
       if (!setUp) return;
       navigator.pop(); // close the sheet before leaving the screen
@@ -778,6 +831,7 @@ class _NudgeThresholdSheetState extends State<_NudgeThresholdSheet> {
     return BlocBuilder<SettingsCubit, AppSettings>(
       builder: (context, settings) {
         final cubit = context.read<SettingsCubit>();
+        final l10n = context.l10n;
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -786,7 +840,7 @@ class _NudgeThresholdSheetState extends State<_NudgeThresholdSheet> {
               children: [
                 for (final m in _nudgeMinutes)
                   GlassListTile(
-                    title: formatHm(context.l10n, Duration(minutes: m)),
+                    title: formatHm(l10n, Duration(minutes: m)),
                     selected: settings.nudgeThresholdMinutes == m,
                     onTap: () {
                       unawaited(cubit.setNudgeThresholdMinutes(m));
@@ -795,10 +849,8 @@ class _NudgeThresholdSheetState extends State<_NudgeThresholdSheet> {
                   ),
               ],
             ),
-            const _SheetNote(
-              'Counted from opening the app, not across the day',
-            ),
-            const SectionHeader('Most nudges per app, per day'),
+            _SheetNote(l10n.settingsNudgePerVisit),
+            SectionHeader(l10n.settingsNudgeCap),
             Wrap(
               spacing: AppSpacing.xs,
               children: [
@@ -807,7 +859,7 @@ class _NudgeThresholdSheetState extends State<_NudgeThresholdSheet> {
                     label: '$cap',
                     // The visible text is a bare number; without this a screen
                     // reader announces "4, selected" with no idea of what.
-                    semanticLabel: '$cap nudges per app per day',
+                    semanticLabel: l10n.settingsNudgeCapA11y(cap),
                     selected: settings.nudgeDailyCap == cap,
                     onSelected: () {
                       unawaited(cubit.setNudgeDailyCap(cap));

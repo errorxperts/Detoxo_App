@@ -68,6 +68,7 @@ void main() {
         StarterRuleAction.clearOrphan,
       );
       for (final step in [
+        OnboardingStepId.language,
         OnboardingStepId.welcome,
         OnboardingStepId.survey,
         OnboardingStepId.selection,

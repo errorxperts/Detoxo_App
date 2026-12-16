@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// The kind of feedback a user is sending. Drives the email subject line and
@@ -8,10 +9,10 @@ enum FeedbackCategory {
   other;
 
   /// Human-readable label shown on the form chips.
-  String get label => switch (this) {
-    FeedbackCategory.bug => 'Bug',
-    FeedbackCategory.suggestion => 'Suggestion',
-    FeedbackCategory.other => 'Other',
+  String label(AppLocalizations l10n) => switch (this) {
+    FeedbackCategory.bug => l10n.feedbackCategoryBug,
+    FeedbackCategory.suggestion => l10n.feedbackCategorySuggestion,
+    FeedbackCategory.other => l10n.commonOther,
   };
 
   /// Leading icon for the chip.

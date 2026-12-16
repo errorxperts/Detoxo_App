@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_category.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +23,7 @@ class FeedbackCategoryChips extends StatelessWidget {
       children: [
         for (final category in FeedbackCategory.values)
           AppChip(
-            label: category.label,
+            label: category.label(context.l10n),
             icon: category.icon,
             selected: category == selected,
             onSelected: () => onSelected(category),

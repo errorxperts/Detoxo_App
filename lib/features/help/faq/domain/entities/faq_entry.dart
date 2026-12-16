@@ -1,4 +1,5 @@
-import 'package:flutter/foundation.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
+import 'package:equatable/equatable.dart';
 
 /// The topic a [FaqEntry] belongs to. The order here is the order categories
 /// render on the FAQ screen, so keep it reader-friendly (setup first, edge
@@ -14,22 +15,21 @@ enum FaqCategory {
   troubleshooting;
 
   /// Section header shown above the group.
-  String get label => switch (this) {
-    FaqCategory.setup => 'Setup & permissions',
-    FaqCategory.blocking => 'Blocking & plans',
-    FaqCategory.counter => 'Reel counter',
-    FaqCategory.blockersLimits => 'App Blocker & Web Blocker',
-    FaqCategory.pin => 'PIN & recovery',
-    FaqCategory.privacy => 'Privacy & data',
-    FaqCategory.platform => 'Platform & iOS',
-    FaqCategory.troubleshooting => 'Troubleshooting',
+  String label(AppLocalizations l10n) => switch (this) {
+    FaqCategory.setup => l10n.faqCategorySetup,
+    FaqCategory.blocking => l10n.faqCategoryBlocking,
+    FaqCategory.counter => l10n.featureReelCounter,
+    FaqCategory.blockersLimits => l10n.faqCategoryBlockers,
+    FaqCategory.pin => l10n.faqCategoryPin,
+    FaqCategory.privacy => l10n.faqCategoryPrivacy,
+    FaqCategory.platform => l10n.faqCategoryPlatform,
+    FaqCategory.troubleshooting => l10n.faqCategoryTroubleshooting,
   };
 }
 
-/// One question/answer pair. Immutable static content — there is no persistence
+/// One question/answer pair, already in the user's language. Static content — there is no persistence
 /// or repository behind the FAQ; entries live in `data/faq_data.dart`.
-@immutable
-class FaqEntry {
+class FaqEntry extends Equatable {
   const FaqEntry({
     required this.question,
     required this.answer,
@@ -45,4 +45,7 @@ class FaqEntry {
   bool matches(String lowerQuery) =>
       question.toLowerCase().contains(lowerQuery) ||
       answer.toLowerCase().contains(lowerQuery);
+
+  @override
+  List<Object?> get props => [question, answer, category];
 }

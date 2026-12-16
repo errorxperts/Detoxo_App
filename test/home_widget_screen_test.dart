@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/home_widget_cubit.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/home_widget_screen.dart';
@@ -142,7 +143,11 @@ void main() {
   ) async {
     await pumpScreen(tester);
     for (final family in WidgetFamily.values) {
-      expect(rail(family.label), findsOneWidget, reason: family.label);
+      expect(
+        rail(family.label(englishL10n)),
+        findsOneWidget,
+        reason: family.name,
+      );
     }
     expect(selectedRailLabel('Count'), findsOneWidget);
   });
@@ -157,7 +162,10 @@ void main() {
     expect(cubit(tester).state.family, WidgetFamily.nextColour);
     expect(selectedRailLabel('Next colour'), findsOneWidget);
     // The caption under the stage switched too.
-    expect(find.text(WidgetFamily.nextColour.blurb), findsOneWidget);
+    expect(
+      find.text(WidgetFamily.nextColour.blurb(englishL10n)),
+      findsOneWidget,
+    );
   });
 
   testWidgets('on a phone, the rail scrolls to a family swiped off screen', (
@@ -313,7 +321,7 @@ void main() {
 
     expect(pages(tester).page, closeTo(6, 1e-6));
     expect(cubit(tester).state.family, WidgetFamily.plan);
-    expect(find.text(WidgetFamily.plan.blurb), findsOneWidget);
+    expect(find.text(WidgetFamily.plan.blurb(englishL10n)), findsOneWidget);
     expect(find.text('Set a daily limit'), findsNothing);
   });
 }

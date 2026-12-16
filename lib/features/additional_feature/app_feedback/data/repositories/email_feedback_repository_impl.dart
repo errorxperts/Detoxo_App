@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:detoxo/core/constants/app_constants.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_report.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/repositories/feedback_repository.dart';
 import 'package:device_info_plus/device_info_plus.dart';
@@ -33,7 +34,7 @@ class EmailFeedbackRepositoryImpl implements FeedbackRepository {
 
   String _subject(FeedbackReport report) {
     final rating = report.rating > 0 ? ' (${report.rating}★)' : '';
-    return '${AppSupport.feedbackSubjectPrefix} — ${report.category.label}$rating';
+    return '${AppSupport.feedbackSubjectPrefix} — ${report.category.label(englishL10n)}$rating';
   }
 
   Future<String> _body(FeedbackReport report) async {
@@ -42,7 +43,7 @@ class EmailFeedbackRepositoryImpl implements FeedbackRepository {
       ..writeln(message.isEmpty ? '(no message)' : message)
       ..writeln()
       ..writeln('———')
-      ..writeln('Category: ${report.category.label}')
+      ..writeln('Category: ${report.category.label(englishL10n)}')
       ..writeln(
         'Rating: ${report.rating > 0 ? '${report.rating}/5' : 'not rated'}',
       );

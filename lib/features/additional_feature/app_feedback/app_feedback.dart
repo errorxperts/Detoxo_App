@@ -13,6 +13,7 @@ export 'domain/entities/feedback_category.dart';
 export 'domain/entities/feedback_report.dart';
 export 'domain/repositories/feedback_repository.dart';
 export 'presentation/feedback_launcher.dart';
+export 'presentation/feedback_overlay_localizations.dart';
 export 'presentation/theme/feedback_theme.dart';
 export 'presentation/widgets/feedback_action_button.dart';
 export 'presentation/widgets/feedback_category_chips.dart';

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/platform_channels/engine_channel.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:local_auth_android/local_auth_android.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// In-memory PIN repository for tests (no secure storage / network).
@@ -82,6 +84,15 @@ class _FakeStore implements LocalStore {
 }
 
 class _MockLocalAuth extends Mock implements LocalAuthentication {}
+
+/// What Android's prompt says: the plugin's own English, from the app's keys.
+const _promptMessages = [
+  AndroidAuthMessages(
+    signInTitle: 'Authentication required',
+    signInHint: 'Verify identity',
+    cancelButton: 'Cancel',
+  ),
+];
 
 void main() {
   group('PinCubit.expectedLength', () {
@@ -835,11 +846,12 @@ void main() {
       when(() => auth.canCheckBiometrics).thenAnswer((_) async => true);
       when(
         () => auth.authenticate(
-          localizedReason: any(named: 'localizedReason'),
+          localizedReason: 'Unlock Detoxo',
+          authMessages: _promptMessages,
           persistAcrossBackgrounding: any(named: 'persistAcrossBackgrounding'),
         ),
       ).thenAnswer((_) async => true);
-      expect(await cubit.authenticateBiometric(), isTrue);
+      expect(await cubit.authenticateBiometric(englishL10n), isTrue);
     });
 
     test(
@@ -847,18 +859,19 @@ void main() {
       () async {
         when(() => auth.canCheckBiometrics).thenAnswer((_) async => false);
         when(() => auth.isDeviceSupported()).thenAnswer((_) async => false);
-        expect(await cubit.authenticateBiometric(), isFalse);
+        expect(await cubit.authenticateBiometric(englishL10n), isFalse);
 
         when(() => auth.canCheckBiometrics).thenAnswer((_) async => true);
         when(
           () => auth.authenticate(
-            localizedReason: any(named: 'localizedReason'),
+            localizedReason: 'Unlock Detoxo',
+            authMessages: _promptMessages,
             persistAcrossBackgrounding: any(
               named: 'persistAcrossBackgrounding',
             ),
           ),
         ).thenThrow(PlatformException(code: 'locked_out'));
-        expect(await cubit.authenticateBiometric(), isFalse);
+        expect(await cubit.authenticateBiometric(englishL10n), isFalse);
       },
     );
   });

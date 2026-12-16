@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/appearance/presentation/appearance_screen.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
@@ -131,9 +132,13 @@ void main() {
       );
       for (final family in WidgetFamily.values.skip(1)) {
         expect(
-          tester.getSemantics(railCard(family.label)),
-          isSemantics(label: family.label, isButton: true, isSelected: false),
-          reason: family.label,
+          tester.getSemantics(railCard(family.label(englishL10n))),
+          isSemantics(
+            label: family.label(englishL10n),
+            isButton: true,
+            isSelected: false,
+          ),
+          reason: family.name,
         );
       }
       semantics.dispose();

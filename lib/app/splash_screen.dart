@@ -1,5 +1,6 @@
 import 'package:detoxo/app/bootstrap.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// The brand moment shown while [runBootstrap] hydrates the app.
@@ -44,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ).entrance(delay: AppDurations.stagger),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Reclaim your attention',
+              context.l10n.splashTagline,
               style: AppTypography.body.copyWith(color: t.ink2),
             ).entrance(delay: AppDurations.stagger * 2),
             const SizedBox(height: AppSpacing.xxl),

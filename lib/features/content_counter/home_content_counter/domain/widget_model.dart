@@ -172,6 +172,7 @@ class WidgetModel {
       : over
       ? _l10n.widgetOver(_hm(_limit))
       : _l10n.widgetLeftOf(_hm(_limit));
+  late final String timeSpent = _l10n.widgetTimeSpent;
   late final String bonsaiStage = _stages[tier];
   late final int bonsaiHealth = _health[tier];
   late final String stageHealth = _l10n.widgetStageHealth(

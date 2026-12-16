@@ -12,7 +12,6 @@ final class BentoFace implements WidgetFace {
   static const _r16 = Radius.circular(16);
   static const _r28 = Radius.circular(28);
   static const _r66 = Radius.circular(66);
-  static const _timeSpent = 'Time spent';
 
   @override
   void paint(FaceCanvas c, WidgetSize size, FaceFrame f) {
@@ -87,7 +86,7 @@ final class BentoFace implements WidgetFace {
       )
       ..surface(RRect.fromRectAndRadius(module, _r28), look.module)
       ..text(
-        m.note ?? _timeSpent,
+        m.note ?? m.timeSpent,
         FaceFonts.lblS,
         look.muted,
         x: box.left,
@@ -168,7 +167,7 @@ final class BentoFace implements WidgetFace {
         look.module,
       )
       ..text(
-        m.note ?? _timeSpent,
+        m.note ?? m.timeSpent,
         FaceFonts.lblS,
         look.muted,
         x: timeBox.left,

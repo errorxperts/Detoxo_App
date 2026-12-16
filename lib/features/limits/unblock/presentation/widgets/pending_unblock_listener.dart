@@ -69,9 +69,10 @@ class _PendingUnblockListenerState extends State<PendingUnblockListener> {
       ..clearPending();
     final nav = appNavigatorKey.currentContext;
     if (nav == null) return;
+    final l10n = nav.l10n;
     final window = await showUnblockDurationSheet(
       nav,
-      title: 'Unblock ${_label(pending)}?',
+      title: _title(l10n, pending),
       icon: pending.targetType == UnblockTargetType.website
           ? Assets.images.icons.iconWebBlocker
           : Assets.images.icons.iconAppBlocker,
@@ -87,7 +88,7 @@ class _PendingUnblockListenerState extends State<PendingUnblockListener> {
     // this the bare `return` left the user with nothing at all after they had
     // picked a duration.
     if (!ok) return;
-    _toast('Unblocked for ${window.inMinutes} min', AppTone.success);
+    _toast(l10n.unblockedFor(window.inMinutes), AppTone.success);
   }
 
   /// Toasts through the routed Navigator's context, re-read rather than
@@ -103,11 +104,12 @@ class _PendingUnblockListenerState extends State<PendingUnblockListener> {
   /// The wall names a `platformId`, a package or a host. None of them is a
   /// friendly label, and resolving one would need the installed-apps scan on a
   /// path the user is waiting on — so the copy reads correctly with the raw id.
-  static String _label(PendingUnblock p) => switch (p.targetType) {
-    UnblockTargetType.reel => 'this feed',
-    UnblockTargetType.app => 'this app',
-    UnblockTargetType.website => p.targetId,
-  };
+  static String _title(AppLocalizations l10n, PendingUnblock p) =>
+      switch (p.targetType) {
+        UnblockTargetType.reel => l10n.unblockTitleFeed,
+        UnblockTargetType.app => l10n.unblockTitleApp,
+        UnblockTargetType.website => l10n.unblockTitle(p.targetId),
+      };
 
   @override
   Widget build(BuildContext context) {

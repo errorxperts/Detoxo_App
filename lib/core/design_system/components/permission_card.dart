@@ -6,6 +6,7 @@ import 'package:detoxo/core/design_system/foundations/glass_container.dart';
 import 'package:detoxo/core/design_system/tokens/app_motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// Generic shell for a permission row, laid out like a list tile: an icon
@@ -73,7 +74,10 @@ class PermissionCard extends StatelessWidget {
             onPressed: onGrant,
             // Names the permission: a list of bare "Fix this" buttons is
             // ambiguous to TalkBack.
-            semanticLabel: '$actionLabel $title',
+            semanticLabel: context.l10n.corePermissionAction(
+              actionLabel!,
+              title,
+            ),
             child: Text(
               actionLabel!,
               maxLines: 1,
@@ -91,7 +95,7 @@ class PermissionCard extends StatelessWidget {
             toggled: granted,
             label: title,
             hint: !granted && permanentlyDenied
-                ? 'Opens Android settings'
+                ? context.l10n.coreOpensAndroidSettings
                 : null,
             onTap: granted ? null : onGrant,
             child: IgnorePointer(
@@ -126,7 +130,7 @@ class PermissionCard extends StatelessWidget {
         ],
         if (unknown && !granted) ...[
           const SizedBox(height: AppSpacing.xs),
-          const Pill(label: 'Checking…'),
+          Pill(label: context.l10n.coreChecking),
         ],
         if (stacked && control != null) ...[
           const SizedBox(height: AppSpacing.xs),

@@ -111,7 +111,7 @@ class _ScreenTimeDialState extends State<ScreenTimeDial> {
     final disc = 224 * k;
     return Semantics(
       slider: true,
-      label: 'Daily limit',
+      label: context.l10n.featureDailyLimit,
       value: formatHm(context.l10n, widget.value),
       // Both or neither: a slider announcing its value must announce the
       // step either way too (the framework asserts on it).
@@ -212,7 +212,10 @@ class _ScreenTimeDialState extends State<ScreenTimeDial> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('PER DAY', style: AppTypography.eyebrow.copyWith(color: t.ink2)),
+        Text(
+          context.l10n.onbPerDay.toUpperCase(),
+          style: AppTypography.eyebrow.copyWith(color: t.ink2),
+        ),
         const SizedBox(height: 6),
         Text(
           formatHm(context.l10n, widget.value),
@@ -228,7 +231,7 @@ class _ScreenTimeDialState extends State<ScreenTimeDial> {
               Icon(Icons.touch_app_outlined, size: 14, color: t.ink2),
               const SizedBox(width: 4),
               Text(
-                'Drag to set',
+                context.l10n.onbDragToSet,
                 style: AppTypography.caption.copyWith(color: t.ink2),
               ),
             ],

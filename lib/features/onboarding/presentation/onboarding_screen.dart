@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
 import 'package:detoxo/core/l10n/l10n.dart';
+import 'package:detoxo/core/l10n/language_list.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/services/firebase/firebase.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
@@ -99,7 +100,9 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
   /// Skip jumps to the selection — the first step that produces something.
   /// It disappears from there on: neither the picks nor the permissions are
   /// skippable, because without them onboarding has protected nothing.
+  /// Nor is it offered on the language list, where Next is just as quick.
   static bool _canSkip(OnboardingStepId step) =>
+      step.index > OnboardingStepId.language.index &&
       step.index < OnboardingStepId.selection.index;
 
   /// Where the header bar stands. The permissions step is walked on its own
@@ -194,6 +197,7 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
   Widget build(BuildContext context) {
     return BlocBuilder<OnboardingCubit, OnboardingProgress>(
       builder: (context, p) {
+        final l10n = context.l10n;
         final cubit = context.read<OnboardingCubit>();
         final back = cubit.previousStep;
         // Watched, not read: the selection step's Next unlocks when the target
@@ -236,7 +240,7 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
                         duration: fade,
                         opacity: back == null ? 0 : 1,
                         child: SecondaryButton(
-                          label: 'Back',
+                          label: l10n.onbBack,
                           onPressed: back == null ? null : () => _back(p),
                         ),
                       ),
@@ -249,7 +253,7 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
                             progress: (index + within) / count,
                             height: 6,
                             animate: true,
-                            semanticLabel: 'Step ${index + 1} of $count',
+                            semanticLabel: l10n.onbStepOf(index + 1, count),
                           ),
                         ),
                       ),
@@ -257,7 +261,7 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
                         duration: fade,
                         opacity: canSkip ? 1 : 0,
                         child: SecondaryButton(
-                          label: 'Skip',
+                          label: l10n.commonSkip,
                           onPressed: canSkip
                               ? () => cubit.advance(OnboardingStepId.selection)
                               : null,
@@ -295,8 +299,10 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
                   ),
                   child: PrimaryButton(
                     label: isLast
-                        ? 'Get started'
-                        : (survey && _midSurvey ? 'Continue' : 'Next'),
+                        ? l10n.onbGetStarted
+                        : (survey && _midSurvey
+                              ? l10n.commonContinue
+                              : l10n.commonNext),
                     expand: true,
                     onPressed: _canAdvance(p, targets)
                         ? () => _next(context, p)
@@ -312,6 +318,7 @@ class _OnboardingWalkerState extends State<_OnboardingWalker> {
   }
 
   Widget _step(OnboardingProgress p) => switch (p.step) {
+    OnboardingStepId.language => const _LanguageStep(),
     OnboardingStepId.welcome => const _WelcomeStep(),
     OnboardingStepId.survey => SurveyStep(
       progress: p,
@@ -360,7 +367,37 @@ class _StepBody extends StatelessWidget {
   }
 }
 
-/// The first step: the logo, the headline and one line of promise. Still:
+/// The first step. Opens on the phone's language when Detoxo ships it, so most
+/// people only confirm; a tap switches the whole app, this screen included.
+class _LanguageStep extends StatelessWidget {
+  const _LanguageStep();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final l10n = context.l10n;
+    return EntranceList(
+      children: [
+        Text(
+          l10n.languageTitle,
+          style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l10n.languageBody,
+          style: text.bodyMedium?.copyWith(color: context.tokens.ink2),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        LanguageList(
+          selected: context.select((SettingsCubit c) => c.state.language),
+          onSelected: context.read<SettingsCubit>().setLanguage,
+        ),
+      ],
+    );
+  }
+}
+
+/// The promise: the logo, the headline and one line of promise. Still:
 /// it rises in once with the step and never moves again.
 class _WelcomeStep extends StatelessWidget {
   const _WelcomeStep();
@@ -374,20 +411,19 @@ class _WelcomeStep extends StatelessWidget {
         const DetoxoLogo(height: 96),
         const SizedBox(height: AppSpacing.xl),
         Text(
-          'Take your time back',
+          context.l10n.onbWelcomeTitle,
           textAlign: TextAlign.center,
           style: AppTypography.titleXl.copyWith(color: t.ink),
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Detoxo spots reels the moment they play and pulls you back out, '
-          'right inside the apps you already use.',
+          context.l10n.onbWelcomeBody,
           textAlign: TextAlign.center,
           style: AppTypography.body.copyWith(color: t.ink2),
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          'Blocks the reels, not the app',
+          context.l10n.onbWelcomeNote,
           textAlign: TextAlign.center,
           style: AppTypography.subhead.copyWith(color: t.ink2),
         ),
@@ -409,48 +445,51 @@ class _CommitmentStep extends StatelessWidget {
   /// "10 PM" here again would be a third, in the one place no test asserts it.
   /// The icon is keyed off the same shape, so the row reads at a glance.
   ({IconData icon, String title, String detail}) _rule(BuildContext context) {
+    final l10n = context.l10n;
     final template = starterPreset(progress.mattersMost).template;
     final schedule = template.schedule;
     if (schedule == null) {
       return (
         icon: Icons.hourglass_bottom_rounded,
-        title:
-            '${formatHm(context.l10n, Duration(milliseconds: template.thresholdMs))} of feed '
-            'a day',
-        detail: 'After that the feeds you picked stop opening until tomorrow.',
+        title: l10n.onbRuleBudget(
+          formatHm(l10n, Duration(milliseconds: template.thresholdMs)),
+        ),
+        detail: l10n.onbRuleBudgetDetail,
       );
     }
     final daily = schedule.days.length == 7;
+    final start = formatLocalTime(context, schedule.startMin);
+    final end = formatLocalTime(context, schedule.endMin);
     return (
       icon: daily ? Icons.bedtime_rounded : Icons.work_rounded,
-      title:
-          '${daily ? 'Every day' : 'Weekdays'} from '
-          '${formatLocalTime(context, schedule.startMin)} to '
-          '${formatLocalTime(context, schedule.endMin)}',
-      detail: 'The feeds you picked stop opening in these hours.',
+      title: daily
+          ? l10n.onbRuleDaily(start, end)
+          : l10n.onbRuleWeekdays(start, end),
+      detail: l10n.onbRuleHoursDetail,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final name = progress.name;
     final rule = _rule(context);
     return EntranceList(
       children: [
         Text(
-          name == null ? 'Here’s the deal' : 'Here’s the deal, $name',
+          name == null ? l10n.onbDeal : l10n.onbDealName(name),
           style: Theme.of(
             context,
           ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
         ),
-        const SectionHeader('Your first rule'),
+        SectionHeader(l10n.onbFirstRule),
         GlassListTile(
           leading: Icon(rule.icon, color: t.ink2),
           title: rule.title,
           subtitle: rule.detail,
         ),
-        const SectionHeader('Daily ceiling'),
+        SectionHeader(l10n.onbDailyCeiling),
         Center(
           child: ScreenTimeDial(
             value: Duration(minutes: progress.dailyLimitMinutes),

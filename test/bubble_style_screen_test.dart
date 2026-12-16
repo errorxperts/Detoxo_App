@@ -101,9 +101,9 @@ void main() {
     final rail = find.byType(VariantCarousel);
     for (final v in BubbleVariant.values) {
       expect(
-        find.descendant(of: rail, matching: find.text(v.label)),
+        find.descendant(of: rail, matching: find.text(v.label(englishL10n))),
         findsOneWidget,
-        reason: v.label,
+        reason: v.name,
       );
     }
     for (final t in ['Neon', 'Steps', 'Weather', 'Outline']) {
@@ -151,7 +151,7 @@ void main() {
     final v = BubbleVariant.values[1];
     expect(
       find.text(
-        '${v.label} · ${BubbleModel.nextLine(englishL10n, 137)}',
+        '${v.label(englishL10n)} · ${BubbleModel.nextLine(englishL10n, 137)}',
         findRichText: true,
       ),
       findsOneWidget,

@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// A compact 1–5 star rating row. Tapping the current rating again clears it
@@ -25,7 +26,9 @@ class FeedbackRatingSelector extends StatelessWidget {
             // 48dp targets + a label per star: icon-only controls are
             // otherwise invisible to TalkBack and hard to hit.
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            tooltip: star == rating ? 'Clear rating' : 'Rate $star of 5 stars',
+            tooltip: star == rating
+                ? context.l10n.feedbackClearRating
+                : context.l10n.feedbackRateStars(star),
             isSelected: star <= rating,
             onPressed: () => onChanged(star == rating ? 0 : star),
             icon: Icon(

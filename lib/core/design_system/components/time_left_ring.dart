@@ -6,6 +6,7 @@ import 'package:detoxo/core/design_system/foundations/accent.dart';
 import 'package:detoxo/core/design_system/tokens/app_motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:sleek_circular_slider/sleek_circular_slider.dart';
@@ -57,7 +58,8 @@ class TimeLeftRing extends StatelessWidget {
   /// 30 % under the spec's 300, so the mode card sits higher on Today.
   static const double _size = 210;
 
-  static String _count(int? n, [double k = 1]) => n == null ? '—' : '${(n * k).round()}';
+  static String _count(int? n, [double k = 1]) =>
+      n == null ? '—' : '${(n * k).round()}';
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +95,11 @@ class TimeLeftRing extends StatelessWidget {
                 child: Semantics(
                   container: true,
                   excludeSemantics: true,
-                  label: [eyebrow, if (value != null) format(value!), sub].join(', '),
+                  label: [
+                    eyebrow,
+                    if (value != null) format(value!),
+                    sub,
+                  ].join(', '),
                   child: Column(
                     spacing: 6,
                     mainAxisSize: MainAxisSize.min,
@@ -140,26 +146,32 @@ class TimeLeftRing extends StatelessWidget {
                 Semantics(
                   container: true,
                   excludeSemantics: true,
-                  label:
-                      '${_count(reels)} reels today, '
-                      '${_count(streak)} day streak',
+                  label: context.l10n.ringA11y(_count(reels), _count(streak)),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         stat(
-                          Glyph(Assets.svg.playCircle, size: 18, color: t.accentText(accent)),
+                          Glyph(
+                            Assets.svg.playCircle,
+                            size: 18,
+                            color: t.accentText(accent),
+                          ),
                           _count(reels, k),
-                          'reels today',
+                          context.l10n.ringReelsToday,
                         ),
                         const SizedBox(width: AppSpacing.md),
-                        SizedBox(width: 1, height: 18, child: ColoredBox(color: t.hairline)),
+                        SizedBox(
+                          width: 1,
+                          height: 18,
+                          child: ColoredBox(color: t.hairline),
+                        ),
                         const SizedBox(width: AppSpacing.md),
                         stat(
                           Glyph(Assets.svg.flame, size: 18, color: t.streak),
                           _count(streak, k),
-                          'day streak',
+                          context.l10n.ringDayStreak,
                         ),
                       ],
                     ),
@@ -239,8 +251,13 @@ class _Countdown extends StatelessWidget {
         initialValue: progress.clamp(0.0, 1.0),
         appearance: CircularSliderAppearance(
           size: size,
-          animationEnabled: !(MediaQuery.maybeDisableAnimationsOf(context) ?? false),
-          customWidths: CustomSliderWidths(trackWidth: 8, progressBarWidth: 12, handlerSize: 0),
+          animationEnabled:
+              !(MediaQuery.maybeDisableAnimationsOf(context) ?? false),
+          customWidths: CustomSliderWidths(
+            trackWidth: 8,
+            progressBarWidth: 12,
+            handlerSize: 0,
+          ),
           customColors: CustomSliderColors(
             trackColor: t.control,
             progressBarColors: [palette.main, palette.deep, palette.main],

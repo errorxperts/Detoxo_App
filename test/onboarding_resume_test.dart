@@ -99,10 +99,10 @@ void main() {
     );
 
     test(
-      'a first run with no record starts at welcome, not at a crash',
+      'a first run with no record starts at the language list, not at a crash',
       () async {
         final cubit = await relaunch();
-        expect(cubit.state.step, OnboardingStepId.welcome);
+        expect(cubit.state.step, OnboardingStepId.language);
         expect(cubit.state.startedAtMs, greaterThan(0));
         await cubit.close();
       },
@@ -111,18 +111,31 @@ void main() {
     test('a corrupt record restarts the run instead of stranding it', () async {
       store.plain[StoreKeys.onboardingProgress] = '{not json at all';
       final cubit = await relaunch();
-      expect(cubit.state.step, OnboardingStepId.welcome);
+      expect(cubit.state.step, OnboardingStepId.language);
       await cubit.close();
     });
 
     test(
-      'an unknown step token from a newer build degrades to welcome',
+      'an unknown step token from a newer build degrades to the first step',
       () async {
         store.plain[StoreKeys.onboardingProgress] = jsonEncode({
           'step': 'SOMETHING_WE_HAVE_NOT_SHIPPED',
         });
         final cubit = await relaunch();
+        expect(cubit.state.step, OnboardingStepId.language);
+        await cubit.close();
+      },
+    );
+
+    test(
+      'a run saved before the language step existed resumes in place',
+      () async {
+        store.plain[StoreKeys.onboardingProgress] = jsonEncode({
+          'step': 'WELCOME',
+        });
+        final cubit = await relaunch();
         expect(cubit.state.step, OnboardingStepId.welcome);
+        expect(cubit.previousStep, OnboardingStepId.language);
         await cubit.close();
       },
     );
@@ -178,7 +191,7 @@ void main() {
       // Written, not yet emitted. The reverse order would lose the step to a
       // crash here; this order replays it, which is harmless.
       expect(stored()['step'], OnboardingStepId.survey.wire);
-      expect(cubit.state.step, OnboardingStepId.welcome);
+      expect(cubit.state.step, OnboardingStepId.language);
 
       gate.complete();
       await pending;
@@ -214,7 +227,7 @@ void main() {
       () async {
         // The completion flag is `AppSettings.onboarded`, NOT this record — so an
         // upgrading user's absent record must never be a signal to re-onboard.
-        // Reading it is a fresh `welcome`, and the router never asks.
+        // Reading it is a fresh first step, and the router never asks.
         expect(store.plain.containsKey(StoreKeys.onboardingProgress), isFalse);
         final progress = await repo.load();
         expect(progress, const OnboardingProgress());
@@ -235,8 +248,8 @@ void main() {
   group('step order', () {
     test('previous/next walk the visible steps and stop at the ends', () async {
       final cubit = await relaunch();
-      expect(cubit.previousStep, isNull, reason: 'welcome is the first step');
-      expect(cubit.nextStep, OnboardingStepId.survey);
+      expect(cubit.previousStep, isNull, reason: 'language is the first step');
+      expect(cubit.nextStep, OnboardingStepId.welcome);
 
       await cubit.advance(OnboardingStepId.permissions);
       expect(cubit.nextStep, isNull, reason: 'permissions is the last step');

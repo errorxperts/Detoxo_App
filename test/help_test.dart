@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_category.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_report.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/repositories/feedback_repository.dart';
@@ -27,23 +28,26 @@ class _FakeFeedbackRepository implements FeedbackRepository {
 void main() {
   group('filterFaqs', () {
     test('empty or blank query returns all entries', () {
-      expect(filterFaqs(''), kFaqEntries);
-      expect(filterFaqs('   '), kFaqEntries);
+      expect(filterFaqs(englishL10n, ''), faqEntries(englishL10n));
+      expect(filterFaqs(englishL10n, '   '), faqEntries(englishL10n));
     });
 
     test('matches question and answer case-insensitively', () {
-      final results = filterFaqs('ACCESSIBILITY');
+      final results = filterFaqs(englishL10n, 'ACCESSIBILITY');
       expect(results, isNotEmpty);
       expect(results.every((e) => e.matches('accessibility')), isTrue);
     });
 
     test('finds the Web Blocker by its feature name', () {
-      final results = filterFaqs('Web Blocker');
+      final results = filterFaqs(englishL10n, 'Web Blocker');
       expect(
         results.map((e) => e.question),
         contains('How does the Web Blocker work?'),
       );
-      expect(FaqCategory.blockersLimits.label, 'App Blocker & Web Blocker');
+      expect(
+        FaqCategory.blockersLimits.label(englishL10n),
+        'App Blocker & Web Blocker',
+      );
     });
 
     test('answers use current names and the calm voice', () {
@@ -55,7 +59,7 @@ void main() {
         'website blocker',
         '2–10 minutes',
       ];
-      for (final e in kFaqEntries) {
+      for (final e in faqEntries(englishL10n)) {
         final text = '${e.question} ${e.answer}';
         expect(text, isNot(contains('!')), reason: e.question);
         for (final name in stale) {
@@ -65,13 +69,13 @@ void main() {
     });
 
     test('unmatched query returns an empty list', () {
-      expect(filterFaqs('zzz-not-a-real-term'), isEmpty);
+      expect(filterFaqs(englishL10n, 'zzz-not-a-real-term'), isEmpty);
     });
 
     test('every category has at least one entry', () {
       for (final category in FaqCategory.values) {
         expect(
-          kFaqEntries.where((e) => e.category == category),
+          faqEntries(englishL10n).where((e) => e.category == category),
           isNotEmpty,
           reason: 'no FAQ entries for ${category.name}',
         );

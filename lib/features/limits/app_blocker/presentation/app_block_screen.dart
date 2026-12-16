@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/widgets/app_picker_sheet.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
@@ -58,19 +59,14 @@ class _AppBlockViewState extends State<_AppBlockView> {
   @override
   Widget build(BuildContext context) {
     return GlassScaffold(
-      appBar: const GlassAppBar(
-        title: Text('App Blocker'),
-        actions: [
-          InfoButton(
-            'Switch off a feed like Reels or Shorts to keep the app but lose '
-            'the feed, or add an app to lock all of it.',
-          ),
-        ],
+      appBar: GlassAppBar(
+        title: Text(context.l10n.featureAppBlocker),
+        actions: [InfoButton(context.l10n.appBlockInfo)],
       ),
       floatingActionButton: GlassFab(
         onPressed: () => _showAdd(context),
         icon: const Icon(Icons.add_rounded),
-        label: 'Add app',
+        label: context.l10n.commonAddApp,
       ),
       body: SafeArea(
         child: BlocBuilder<TargetsCubit, TargetsState>(
@@ -127,7 +123,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
     required bool hint,
   }) {
     return [
-      const SectionHeader('Custom apps'),
+      SectionHeader(context.l10n.appBlockCustom),
       // Only one swipe pane open at a time across the list.
       SlidableAutoCloseBehavior(
         child: PanelGroup(
@@ -139,8 +135,8 @@ class _AppBlockViewState extends State<_AppBlockView> {
                   Icons.notifications_off_outlined,
                   color: context.tokens.ink2,
                 ),
-                title: 'Locked apps can still notify you',
-                subtitle: 'Turn on Notification silence in Settings → Privacy',
+                title: context.l10n.appBlockNotifyTitle,
+                subtitle: context.l10n.appBlockNotifyBody,
                 onTap: () => context.push(Routes.settings),
               ),
           ],
@@ -154,6 +150,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
   Widget _customRow(int i, AppBlockEntry entry) {
     return Builder(
       builder: (context) {
+        final l10n = context.l10n;
         final t = context.tokens;
         // M8: a live grant on this package. Selected off the cubit's DERIVED
         // `active` list, so the row actually rebuilds when the grant lapses
@@ -182,25 +179,25 @@ class _AppBlockViewState extends State<_AppBlockView> {
               if (entry.enabled)
                 RowAction(
                   icon: Icons.lock_open,
-                  label: 'Unblock',
+                  label: l10n.appBlockUnblock,
                   tone: t.statusText(t.statusSetup),
-                  semanticLabel: 'Unblock ${entry.appName}',
+                  semanticLabel: l10n.appBlockUnblockName(entry.appName),
                   onPressed: (_) => _lockOff(i, entry),
                 )
               else
                 RowAction(
                   icon: Icons.lock_outline,
-                  label: 'Block',
+                  label: l10n.appBlockBlock,
                   tone: t.brand.main,
-                  semanticLabel: 'Block ${entry.appName}',
+                  semanticLabel: l10n.limitsBlockName(entry.appName),
                   onPressed: (_) =>
                       context.read<AppBlockCubit>().toggle(i, enabled: true),
                 ),
               RowAction(
                 icon: Icons.delete_outline,
-                label: 'Remove',
+                label: l10n.appBlockRemove,
                 tone: t.over.main,
-                semanticLabel: 'Remove ${entry.appName}',
+                semanticLabel: l10n.limitsRemoveName(entry.appName),
                 onPressed: (_) => _remove(i, entry),
               ),
             ],
@@ -211,7 +208,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
             // merging would swallow the timer and "Block now" buttons.
             builder: (rowContext) => Semantics(
               container: true,
-              hint: 'Opens block and remove actions',
+              hint: l10n.appBlockRowHint,
               child: AppPressable(
                 onTap: () {
                   final slidable = Slidable.of(rowContext);
@@ -237,7 +234,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
                         ),
                       ),
                       title: entry.appName,
-                      subtitle: entry.enabled ? null : 'Not blocked',
+                      subtitle: entry.enabled ? null : l10n.appBlockNotBlocked,
                       // "Let me in for 15 minutes" — the headline of M8,
                       // and the reason a whole-app lock no longer has to be
                       // all or nothing. Only offered while the lock is
@@ -247,7 +244,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
                               icon: const Icon(Icons.timer_outlined),
                               // The same word the website rows use — one
                               // vocabulary for one mechanism.
-                              tooltip: 'Allow ${entry.appName} for a while',
+                              tooltip: l10n.limitsAllowName(entry.appName),
                               onPressed: () => _showAllowSheet(context, entry),
                             )
                           : null,
@@ -262,7 +259,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
                           children: [
                             Expanded(child: AllowedUntil(grant)),
                             SecondaryButton(
-                              label: 'Block now',
+                              label: l10n.unblockBlockNow,
                               onPressed: () =>
                                   context.read<UnblockCubit>().endEarly(
                                     UnblockTargetType.app,
@@ -298,9 +295,9 @@ class _AppBlockViewState extends State<_AppBlockView> {
     if (!mounted || at < 0 || cubit.state[at].enabled) return;
     GlassToast.show(
       context,
-      '${entry.appName} unblocked',
+      context.l10n.unblockedName(entry.appName),
       action: (
-        label: 'Undo',
+        label: context.l10n.commonUndo,
         onPressed: () {
           final at = find();
           if (at >= 0) cubit.toggle(at, enabled: true);
@@ -318,9 +315,9 @@ class _AppBlockViewState extends State<_AppBlockView> {
     }
     GlassToast.show(
       context,
-      '${entry.appName} removed',
+      context.l10n.limitsRemovedName(entry.appName),
       action: (
-        label: 'Undo',
+        label: context.l10n.commonUndo,
         onPressed: () {
           if (!cubit.isClosed) cubit.restore(entry, i);
         },
@@ -337,9 +334,9 @@ class _AppBlockViewState extends State<_AppBlockView> {
     if (!mounted || settings.state.enabledPlatformIds.contains(id)) return;
     GlassToast.show(
       context,
-      '${target.displayName} unblocked',
+      context.l10n.unblockedName(target.displayName),
       action: (
-        label: 'Undo',
+        label: context.l10n.commonUndo,
         onPressed: () {
           // An app uninstalled meanwhile has no feed left to block.
           final live = targets.state.targets.any(
@@ -359,7 +356,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
     final unblock = context.read<UnblockCubit>();
     final window = await showUnblockDurationSheet(
       context,
-      title: 'Unblock ${entry.appName}?',
+      title: context.l10n.unblockTitle(entry.appName),
       icon: Assets.images.icons.iconAppBlocker,
       remaining: unblock.state.grantsLeft,
     );
@@ -377,7 +374,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
     if (ok && context.mounted) {
       GlassToast.show(
         context,
-        '${entry.appName} unblocked for ${window.inMinutes} min',
+        context.l10n.unblockedNameFor(entry.appName, window.inMinutes),
         tone: AppTone.success,
       );
     }
@@ -389,24 +386,25 @@ class _AppBlockViewState extends State<_AppBlockView> {
     TargetsState state,
     Set<String> enabledIds,
   ) {
+    final l10n = context.l10n;
     if (state.isLoading) {
-      return const [
-        SectionHeader('Apps & feeds'),
+      return [
+        SectionHeader(l10n.appBlockFeeds),
         Padding(
-          padding: EdgeInsets.only(top: AppSpacing.md),
-          child: LoadingState(message: 'Loading apps…'),
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: LoadingState(message: l10n.commonLoadingApps),
         ),
       ];
     }
     if (state.error != null) {
       return [
-        const SectionHeader('Apps & feeds'),
+        SectionHeader(l10n.appBlockFeeds),
         EmptyState(
           icon: Icons.error_outline,
-          title: 'Could not load apps',
+          title: l10n.appBlockLoadFailed,
           subtitle: state.error,
           action: SecondaryButton(
-            label: 'Retry',
+            label: l10n.commonRetry,
             onPressed: () => context.read<TargetsCubit>().load(),
           ),
         ),
@@ -427,10 +425,10 @@ class _AppBlockViewState extends State<_AppBlockView> {
     final browsers = filtered.where((t) => t.isBrowser).toList();
 
     return [
-      const SectionHeader('Apps & feeds'),
+      SectionHeader(l10n.appBlockFeeds),
       if (state.targets.length > 8) ...[
         AppSearchField(
-          hintText: 'Search apps & feeds',
+          hintText: l10n.appBlockSearch,
           onChanged: (v) => setState(() => _query = v),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -443,7 +441,7 @@ class _AppBlockViewState extends State<_AppBlockView> {
           ],
         ),
       if (browsers.isNotEmpty) ...[
-        const SectionHeader('Browsers'),
+        SectionHeader(l10n.categoryBrowsers),
         PanelGroup(
           children: [
             for (final group in BlockAppGroup.from(browsers))
@@ -452,9 +450,12 @@ class _AppBlockViewState extends State<_AppBlockView> {
         ),
       ],
       if (filtered.isEmpty)
-        const Padding(
-          padding: EdgeInsets.only(top: AppSpacing.md),
-          child: EmptyState(icon: Icons.search_off, title: 'No matches'),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: EmptyState(
+            icon: Icons.search_off,
+            title: l10n.commonNoMatches,
+          ),
         ),
     ];
   }
@@ -479,17 +480,18 @@ class _AppBlockViewState extends State<_AppBlockView> {
     // natively anyway) — surface that in the picker instead of failing silently.
     final protected = await sl<ProtectedAppsRepository>().load();
     if (!context.mounted) return;
+    final l10n = context.l10n;
     final picked = await showAppPickerSheet(
       context,
-      title: 'Block an app',
-      confirmLabel: 'Block',
+      title: l10n.appBlockAddTitle,
+      confirmLabel: l10n.appBlockBlock,
       loadApps: sl<EngineRepository>().installedApps,
       refreshApps: () => sl<EngineRepository>().installedApps(refresh: true),
       unavailable: {
-        for (final e in cubit.state) e.packageName: 'Added',
+        for (final e in cubit.state) e.packageName: l10n.commonAdded,
         for (final a in ProtectedAppCatalog.apps)
-          a.packageName: 'Auto-protected',
-        for (final a in protected) a.packageName: 'Protected',
+          a.packageName: l10n.commonAutoProtected,
+        for (final a in protected) a.packageName: l10n.commonProtected,
       },
     );
     if (picked == null || picked.isEmpty) return;
@@ -509,24 +511,25 @@ class _AppBlockViewState extends State<_AppBlockView> {
     List<InstalledApp> picked,
     List<AppBlockAddResult> results,
   ) {
+    final l10n = context.l10n;
     final added = results.where((r) => r == AppBlockAddResult.added).length;
     if (added > 0) {
       GlassToast.show(
         context,
         added == picked.length
             ? (added == 1
-                  ? 'Added ${picked.first.appName}'
-                  : 'Added $added apps')
-            : 'Added $added of ${picked.length} apps',
+                  ? l10n.appBlockAddedOne(picked.first.appName)
+                  : l10n.appBlockAddedAll(added))
+            : l10n.appBlockAddedSome(added, picked.length),
         tone: AppTone.success,
       );
       return;
     }
     final message = switch (results.first) {
-      AppBlockAddResult.sensitive => 'Sensitive app — Detoxo never blocks it.',
-      AppBlockAddResult.duplicate => 'Already in your list.',
-      AppBlockAddResult.failed => 'Couldn’t save — try again.',
-      _ => 'That doesn’t look like a package id.',
+      AppBlockAddResult.sensitive => l10n.appBlockSensitive,
+      AppBlockAddResult.duplicate => l10n.appBlockDuplicate,
+      AppBlockAddResult.failed => l10n.appBlockSaveFailed,
+      _ => l10n.commonBadPackageId,
     };
     GlassToast.show(context, message, tone: AppTone.warning);
   }

@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:equatable/equatable.dart';
 
 /// Hard cap on ledger rows, pruned on write. At 2 overrides a week that is
@@ -42,19 +43,26 @@ enum BypassKind {
 /// making you name the reason is the point of the picker, so the list is not
 /// "improved" into something vaguer.
 enum OverrideReason {
-  feelingSick('FEELING_SICK', 'Feeling unwell'),
-  medicalAppointment('MEDICAL_APPOINTMENT', 'Medical appointment'),
-  family('FAMILY', 'Family'),
-  scheduleChange('SCHEDULE_CHANGE', 'My schedule changed'),
-  wrongSchedule('WRONG_SCHEDULE', 'I set this rule up wrong'),
-  other('OTHER', 'Something else');
+  feelingSick('FEELING_SICK'),
+  medicalAppointment('MEDICAL_APPOINTMENT'),
+  family('FAMILY'),
+  scheduleChange('SCHEDULE_CHANGE'),
+  wrongSchedule('WRONG_SCHEDULE'),
+  other('OTHER');
 
-  const OverrideReason(this.wire, this.label);
+  const OverrideReason(this.wire);
 
   final String wire;
 
   /// User-facing; never the wire token.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    feelingSick => l10n.overrideReasonSick,
+    medicalAppointment => l10n.overrideReasonMedical,
+    family => l10n.overrideReasonFamily,
+    scheduleChange => l10n.overrideReasonSchedule,
+    wrongSchedule => l10n.overrideReasonWrong,
+    other => l10n.overrideReasonOther,
+  };
 
   static OverrideReason? fromWire(String? v) {
     for (final r in values) {

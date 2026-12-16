@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/platform_channels/installed_app.dart';
 import 'package:detoxo/core/widgets/common_widgets.dart';
 import 'package:flutter/material.dart';
@@ -116,14 +117,14 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
           children: [
             Expanded(
               child: AppSearchField(
-                hintText: 'Search apps',
+                hintText: context.l10n.pickerSearch,
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
             if (refresh != null)
               IconButton(
                 icon: const Icon(Icons.refresh),
-                tooltip: 'Refresh app list',
+                tooltip: context.l10n.pickerRefresh,
                 onPressed: _loading ? null : () => _run(refresh),
               ),
           ],
@@ -132,7 +133,7 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
         Expanded(child: _content(context)),
         const SizedBox(height: AppSpacing.sm),
         SecondaryButton(
-          label: "Can't find it? Add manually",
+          label: context.l10n.pickerAddManually,
           onPressed: () => setState(() => _manual = true),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -153,14 +154,16 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
   }
 
   Widget _content(BuildContext context) {
-    if (_loading) return const LoadingState(message: 'Loading your apps…');
+    if (_loading) {
+      return LoadingState(message: context.l10n.pickerLoading);
+    }
 
     final apps = _apps;
     if (apps == null) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.error_outline,
-        title: 'Couldn’t read your apps',
-        subtitle: 'You can still add one manually below.',
+        title: context.l10n.pickerFailed,
+        subtitle: context.l10n.pickerFailedHint,
       );
     }
 
@@ -175,7 +178,10 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
               )
               .toList();
     if (filtered.isEmpty) {
-      return const EmptyState(icon: Icons.search_off, title: 'No matches');
+      return EmptyState(
+        icon: Icons.search_off,
+        title: context.l10n.commonNoMatches,
+      );
     }
 
     return ListView.separated(
@@ -235,7 +241,9 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
               children: [
                 TextField(
                   controller: _nameController,
-                  decoration: const InputDecoration(labelText: 'App name'),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pickerAppName,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 TextField(
@@ -244,8 +252,8 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
                   // autocapitalize/autocorrect (matches the web-blocker field).
                   keyboardType: TextInputType.url,
                   autocorrect: false,
-                  decoration: const InputDecoration(
-                    labelText: 'Package (com.example.app)',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pickerPackage,
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
@@ -253,7 +261,7 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
                   const SizedBox(height: AppSpacing.sm),
                   InlineHint(
                     icon: Icons.lock_outline,
-                    text: "Already $reason — this app can't be added here.",
+                    text: context.l10n.pickerUnavailable(reason),
                   ),
                 ],
               ],
@@ -262,7 +270,7 @@ class _AppPickerBodyState extends State<_AppPickerBody> {
         ),
         const SizedBox(height: AppSpacing.sm),
         SecondaryButton(
-          label: 'Back to app list',
+          label: context.l10n.pickerBack,
           onPressed: () => setState(() => _manual = false),
         ),
         const SizedBox(height: AppSpacing.xs),

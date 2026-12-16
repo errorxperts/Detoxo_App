@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// Shown on platforms (iOS) where the core AccessibilityService-based blocker
@@ -13,12 +14,12 @@ class UnsupportedScreen extends StatelessWidget {
     // here (its route was registered in M6), so this is the ONLY screen an
     // unsupported-platform user ever sees — a bare Material surface would be
     // the one place the app drops its own aesthetic.
-    return const GlassScaffold(
+    return GlassScaffold(
       body: SafeArea(
         child: EmptyState(
           icon: Icons.phonelink_erase,
-          title: 'Detoxo works on Android only',
-          subtitle: 'This version can’t run on this device.',
+          title: context.l10n.unsupportedTitle,
+          subtitle: context.l10n.unsupportedBody,
         ),
       ),
     );

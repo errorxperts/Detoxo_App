@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
@@ -19,8 +20,9 @@ class AppearanceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('Appearance')),
+      appBar: GlassAppBar(title: Text(l10n.featureAppearance)),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
           AppSpacing.gutter,
@@ -28,13 +30,13 @@ class AppearanceScreen extends StatelessWidget {
           AppSpacing.gutter,
           AppSpacing.xxl + MediaQuery.viewPaddingOf(context).bottom,
         ),
-        children: const [
-          SectionHeader('Theme'),
-          _ThemeControl(),
-          SectionHeader('Reel counter'),
-          _CounterSection(),
-          SectionHeader('Block screen'),
-          _BlockScreenSection(),
+        children: [
+          SectionHeader(l10n.commonTheme),
+          const _ThemeControl(),
+          SectionHeader(l10n.featureReelCounter),
+          const _CounterSection(),
+          SectionHeader(l10n.featureBlockScreen),
+          const _BlockScreenSection(),
         ],
       ),
     );
@@ -64,10 +66,11 @@ class _BlockScreenSection extends StatelessWidget {
           (c) => (c.state.activePlan, c.state.reelAllowance),
         );
     final cubit = context.read<BlockScreenStyleCubit>();
+    final l10n = context.l10n;
     return PanelGroup(
       children: [
         _SurfaceTile(
-          title: 'Block screen',
+          title: l10n.featureBlockScreen,
           previewHeight: 150,
           preview: BlockScreenPreview(
             style: style,
@@ -83,20 +86,21 @@ class _BlockScreenSection extends StatelessWidget {
           onEdit: () => unawaited(context.push(Routes.blockScreenStyle)),
           trailing: AppToggle(
             value: style.enabled,
-            semanticLabel: 'Block screen',
+            semanticLabel: l10n.featureBlockScreen,
             onChanged: (on) => cubit.setEnabled(enabled: on),
           ),
           // Off, app and website blocks fall back to a short toast (reel
           // walls follow the block mode, not this switch).
           status: !style.enabled
-              ? const _Status('Off · toast instead')
+              ? _Status(l10n.appearanceOffToast)
               : overlayGranted == false
               ? _Status.needsAccess(
+                  l10n,
                   () => unawaited(
                     context.read<ContentCounterCubit>().requestOverlay(),
                   ),
                 )
-              : const _Status.on(),
+              : _Status.on(l10n),
         ),
       ],
     );
@@ -117,6 +121,7 @@ class _CounterSection extends StatelessWidget {
     final count = context.watch<ContentCounterCubit>().state;
     final appearance = context.watch<CounterAppearanceCubit>().state;
     final cubit = context.read<ContentCounterCubit>();
+    final l10n = context.l10n;
     // A representative count so the bubble reads at a legible number even
     // before anything is counted today.
     final today = count.today > 0 ? count.today : 137;
@@ -127,7 +132,7 @@ class _CounterSection extends StatelessWidget {
       children: [
         AppToggleTile(
           leading: Icon(Icons.movie_filter_rounded, color: context.tokens.ink2),
-          title: 'Count short videos',
+          title: l10n.appearanceCountVideos,
           value: counterOn,
           onChanged: (on) => unawaited(cubit.setEnabled(enabled: on)),
         ),
@@ -137,7 +142,7 @@ class _CounterSection extends StatelessWidget {
             children: [
               Expanded(
                 child: _SurfaceTile(
-                  title: 'Bubble',
+                  title: l10n.appearanceBubble,
                   preview: BubblePreview(
                     style: appearance.bubble,
                     count: today,
@@ -149,7 +154,7 @@ class _CounterSection extends StatelessWidget {
                   trailing: AppToggle(
                     value: bubbleOn,
                     enabled: counterOn,
-                    semanticLabel: 'Bubble',
+                    semanticLabel: l10n.appearanceBubble,
                     onChanged: (on) =>
                         unawaited(cubit.setBubbleEnabled(enabled: on)),
                   ),
@@ -157,11 +162,12 @@ class _CounterSection extends StatelessWidget {
                   // missing, so no bubble can appear — say so, offer the fix.
                   status: count.bubbleBlocked
                       ? _Status.needsAccess(
+                          l10n,
                           () => unawaited(cubit.requestOverlay()),
                         )
                       : counterOn && bubbleOn
-                      ? const _Status.on()
-                      : const _Status.off(),
+                      ? _Status.on(l10n)
+                      : _Status.off(l10n),
                 ),
               ),
               const VerticalDivider(
@@ -171,7 +177,7 @@ class _CounterSection extends StatelessWidget {
               ),
               Expanded(
                 child: _SurfaceTile(
-                  title: 'Widget',
+                  title: l10n.appearanceWidget,
                   // The demo, so the tile reads as a real widget rather
                   // than the grey empty tile. Its clock is floored to the
                   // minute so a rebuild hands the preview an equal payload;
@@ -195,7 +201,7 @@ class _CounterSection extends StatelessWidget {
                   ),
                   editable: counterOn,
                   onEdit: () => unawaited(context.push(Routes.homeWidget)),
-                  status: counterOn ? const _Status.on() : const _Status.off(),
+                  status: counterOn ? _Status.on(l10n) : _Status.off(l10n),
                 ),
               ),
             ],
@@ -226,10 +232,10 @@ class _ThemeControl extends StatelessWidget {
     return BlocSelector<SettingsCubit, AppSettings, AppThemeMode>(
       selector: (s) => s.themeMode,
       builder: (context, mode) => GlassSegmented(
-        segments: const [
-          (label: 'System', icon: null),
-          (label: 'Light', icon: null),
-          (label: 'Dark', icon: null),
+        segments: [
+          (label: context.l10n.commonThemeSystem, icon: null),
+          (label: context.l10n.commonThemeLight, icon: null),
+          (label: context.l10n.commonThemeDark, icon: null),
         ],
         selectedIndex: _modes.indexOf(mode),
         onChanged: (i) =>
@@ -308,7 +314,7 @@ class _SurfaceTile extends StatelessWidget {
           AppPressable(
             enabled: editable,
             onTap: onEdit,
-            semanticLabel: 'Edit $title style',
+            semanticLabel: context.l10n.appearanceEditStyle(title),
             child: AnimatedOpacity(
               duration: context.motion(AppDurations.fast),
               opacity: editable ? 1 : 0.4,
@@ -332,12 +338,15 @@ class _SurfaceTile extends StatelessWidget {
 class _Status extends StatelessWidget {
   const _Status(this.label) : tone = AppTone.neutral, onFix = null;
 
-  const _Status.on() : label = 'On', tone = AppTone.success, onFix = null;
+  _Status.on(AppLocalizations l10n)
+    : label = l10n.commonOn,
+      tone = AppTone.success,
+      onFix = null;
 
-  const _Status.off() : this('Off');
+  _Status.off(AppLocalizations l10n) : this(l10n.commonOff);
 
-  const _Status.needsAccess(VoidCallback this.onFix)
-    : label = 'Needs access',
+  _Status.needsAccess(AppLocalizations l10n, VoidCallback this.onFix)
+    : label = l10n.commonNeedsAccess,
       tone = AppTone.warning;
 
   final String label;
@@ -359,7 +368,7 @@ class _Status extends StatelessWidget {
               ? pill
               : AppPressable(
                   onTap: onFix!,
-                  semanticLabel: 'Needs access. Allow display over other apps',
+                  semanticLabel: context.l10n.appearanceNeedsAccess,
                   child: ExcludeSemantics(child: pill),
                 ),
         ),

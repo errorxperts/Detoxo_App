@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_category.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/domain/entities/feedback_report.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/presentation/widgets/feedback_category_chips.dart';
@@ -75,6 +76,7 @@ class _GlassFeedbackFormState extends State<GlassFeedbackForm> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final draggable = widget.scrollController != null;
     // The spec SHEET chrome: 10 in from the edges, 22 inside, a 40×5 grabber
     // while the package lets the sheet be dragged. The package already sits
@@ -114,7 +116,7 @@ class _GlassFeedbackFormState extends State<GlassFeedbackForm> {
                           const SizedBox(width: AppSpacing.xs),
                           Expanded(
                             child: Text(
-                              'Share your feedback',
+                              l10n.feedbackTitle,
                               style: AppTypography.headline.copyWith(
                                 color: t.ink,
                               ),
@@ -140,7 +142,7 @@ class _GlassFeedbackFormState extends State<GlassFeedbackForm> {
                         Row(
                           children: [
                             Text(
-                              'Rate us',
+                              l10n.feedbackRateUs,
                               style: AppTypography.body.copyWith(color: t.ink2),
                             ),
                             const Spacer(),
@@ -162,8 +164,8 @@ class _GlassFeedbackFormState extends State<GlassFeedbackForm> {
                         textInputAction: TextInputAction.newline,
                         style: AppTypography.body.copyWith(color: t.ink),
                         decoration: InputDecoration(
-                          hintText: 'What went well, or what could be better?',
-                          helperText: 'A screenshot is attached automatically.',
+                          hintText: l10n.feedbackFieldHint,
+                          helperText: l10n.feedbackScreenshotNote,
                           helperStyle: AppTypography.subhead.copyWith(
                             color: t.ink2,
                           ),
@@ -195,7 +197,7 @@ class _GlassFeedbackFormState extends State<GlassFeedbackForm> {
                 AppSpacing.sheetSide,
               ),
               child: PrimaryButton(
-                label: _sending ? 'Sending…' : 'Send feedback',
+                label: _sending ? l10n.commonSending : l10n.featureSendFeedback,
                 icon: Icons.send_rounded,
                 expand: true,
                 onPressed: _canSubmit ? _submit : null,

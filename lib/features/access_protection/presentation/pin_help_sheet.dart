@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// What "Forgot PIN?" opens.
@@ -11,7 +12,7 @@ abstract final class PinHelpSheet {
   static Future<void> show(BuildContext context) {
     return GlassBottomSheet.show<void>(
       context: context,
-      title: 'Forgot your PIN?',
+      title: context.l10n.pinForgotTitle,
       child: const _Body(),
     );
   }
@@ -23,25 +24,24 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ink2 = context.tokens.ink2;
+    final l10n = context.l10n;
     return SingleChildScrollView(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Detoxo can’t unlock it for you: the PIN never leaves this phone. '
-            'Reinstalling Detoxo clears it along with all your settings.',
+            l10n.pinForgotBody,
             style: AppTypography.body.copyWith(color: ink2),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Turned on uninstall protection? Switch it off first in Android’s '
-            'Settings → Security → Device admin apps.',
+            l10n.pinForgotAdmin,
             style: AppTypography.subhead.copyWith(color: ink2),
           ),
           const SizedBox(height: AppSpacing.lg),
           PrimaryButton(
-            label: 'Got it',
+            label: l10n.commonGotIt,
             expand: true,
             onPressed: () => Navigator.of(context).pop(),
           ),

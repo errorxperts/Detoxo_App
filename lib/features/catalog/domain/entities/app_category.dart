@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/catalog/domain/entities/app_behavior.dart';
 import 'package:equatable/equatable.dart';
 
@@ -40,6 +41,22 @@ class AppCategory extends Equatable {
   final String displayName;
   final AppBehavior behavior;
   final List<CategoryService> services;
+
+  /// [displayName] in the user's language; a category the app does not ship
+  /// keeps its own name.
+  String label(AppLocalizations l10n) => switch (id) {
+    'short_form_video' => l10n.categoryShortForm,
+    'social' => l10n.categorySocial,
+    'video_streaming' => l10n.categoryStreaming,
+    'games' => l10n.categoryGames,
+    'news' => l10n.categoryNews,
+    'messaging' => l10n.categoryMessaging,
+    'browsers' => l10n.categoryBrowsers,
+    'tools' => l10n.categoryTools,
+    'productivity' => l10n.categoryProductivity,
+    'education' => l10n.categoryEducation,
+    _ => displayName,
+  };
 
   @override
   List<Object?> get props => [id, displayName, behavior, services];

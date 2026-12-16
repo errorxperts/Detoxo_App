@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/widgets/app_picker_sheet.dart';
 import 'package:detoxo/features/access_protection/access_protection.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
@@ -49,11 +50,11 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
         // set would be empty (it fails closed, but don't rely on it).
         final ready = !state.isLoading && state.error == null;
         return GlassScaffold(
-          appBar: const GlassAppBar(title: Text('Protected apps')),
+          appBar: GlassAppBar(title: Text(context.l10n.featureProtectedApps)),
           floatingActionButton: GlassFab(
             onPressed: ready ? () => _showAdd(context) : null,
             icon: const Icon(Icons.add_rounded),
-            label: 'Add app',
+            label: context.l10n.commonAddApp,
           ),
           body: SafeArea(
             child: ListView(
@@ -73,11 +74,12 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
   }
 
   List<Widget> _sections(BuildContext context, ProtectedAppsState state) {
+    final l10n = context.l10n;
     if (state.isLoading) {
-      return const [
+      return [
         Padding(
-          padding: EdgeInsets.only(top: AppSpacing.md),
-          child: LoadingState(message: 'Loading apps…'),
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: LoadingState(message: l10n.commonLoadingApps),
         ),
       ];
     }
@@ -87,10 +89,10 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
           padding: const EdgeInsets.only(top: AppSpacing.md),
           child: EmptyState(
             icon: Icons.error_outline,
-            title: 'Could not load protected apps',
+            title: l10n.protectedLoadFailed,
             subtitle: state.error,
             action: SecondaryButton(
-              label: 'Retry',
+              label: l10n.commonRetry,
               onPressed: () => context.read<ProtectedAppsCubit>().load(),
             ),
           ),
@@ -110,33 +112,35 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
 
     return [
       Text(
-        'Detoxo never reads, counts, blocks or interrupts these apps. It '
-        'pauses while you use them.',
+        l10n.protectedIntro,
         style: AppTypography.body.copyWith(color: context.tokens.ink2),
       ),
       if (state.autoProtected.length + state.apps.length > 8) ...[
         const SizedBox(height: AppSpacing.md),
         AppSearchField(
-          hintText: 'Search protected apps',
+          hintText: l10n.protectedSearchHint,
           onChanged: (v) => setState(() => _query = v),
         ),
       ],
       // No section until the first added app (the FAB is the way in), and
       // while searching an empty section disappears entirely.
       if (manual.isNotEmpty) ...[
-        const SectionHeader('Your apps'),
+        SectionHeader(l10n.protectedYourApps),
         PanelGroup(
           children: [for (final app in manual) _manualRow(context, app)],
         ),
       ],
       if (auto.isNotEmpty) ...[
-        const SectionHeader('Auto-protected'),
-        PanelGroup(children: [for (final app in auto) _autoRow(app)]),
+        SectionHeader(l10n.commonAutoProtected),
+        PanelGroup(children: [for (final app in auto) _autoRow(context, app)]),
       ],
       if (searching && auto.isEmpty && manual.isEmpty)
-        const Padding(
-          padding: EdgeInsets.only(top: AppSpacing.md),
-          child: EmptyState(icon: Icons.search_off, title: 'No matches'),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.md),
+          child: EmptyState(
+            icon: Icons.search_off,
+            title: l10n.commonNoMatches,
+          ),
         ),
     ];
   }
@@ -151,7 +155,7 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
       title: app.appName,
       trailing: IconButton(
         icon: Icon(Icons.delete_outline, color: context.tokens.ink2),
-        tooltip: 'Remove ${app.appName}',
+        tooltip: context.l10n.protectedRemove(app.appName),
         onPressed: () =>
             context.read<ProtectedAppsCubit>().remove(app.packageName),
       ),
@@ -159,10 +163,10 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
   }
 
   /// A catalog entry: read-only, always protected; the section says so.
-  Widget _autoRow(ProtectedApp app) => GlassListTile(
+  Widget _autoRow(BuildContext context, ProtectedApp app) => GlassListTile(
     leading: _avatar(app),
     title: app.appName,
-    subtitle: app.category.label,
+    subtitle: app.category.label(context.l10n),
   );
 
   // ── Add flow ──────────────────────────────────────────────────────────────
@@ -172,17 +176,19 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
     // An app has one role: custom-blocked apps can't also be protected.
     final blocked = await sl<AppBlockRepository>().load();
     if (!context.mounted) return;
+    final l10n = context.l10n;
     final picked = await showAppPickerSheet(
       context,
-      title: 'Protect an app',
-      confirmLabel: 'Protect',
+      title: l10n.protectedPickerTitle,
+      confirmLabel: l10n.commonProtect,
       loadApps: sl<EngineRepository>().installedApps,
       refreshApps: () => sl<EngineRepository>().installedApps(refresh: true),
       unavailable: {
-        for (final e in blocked) e.packageName: 'Blocked',
+        for (final e in blocked) e.packageName: l10n.protectedPickerBlocked,
         for (final app in ProtectedAppCatalog.apps)
-          app.packageName: 'Auto-protected',
-        for (final app in cubit.state.apps) app.packageName: 'Protected',
+          app.packageName: l10n.commonAutoProtected,
+        for (final app in cubit.state.apps)
+          app.packageName: l10n.commonProtected,
       },
     );
     if (picked == null || picked.isEmpty || !context.mounted) return;
@@ -208,23 +214,24 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
     List<InstalledApp> picked,
     List<ProtectedAddResult> results,
   ) {
+    final l10n = context.l10n;
     final added = results.where((r) => r == ProtectedAddResult.added).length;
     if (added > 0) {
       GlassToast.show(
         context,
         added == picked.length
             ? (added == 1
-                  ? 'Protected ${picked.first.appName}'
-                  : 'Protected $added apps')
-            : 'Protected $added of ${picked.length} apps',
+                  ? l10n.protectedAddedApp(picked.first.appName)
+                  : l10n.protectedAddedApps(added))
+            : l10n.protectedAddedSome(added, picked.length),
         tone: AppTone.success,
       );
       return;
     }
     final message = switch (results.first) {
-      ProtectedAddResult.alreadyCovered => 'Already protected automatically.',
-      ProtectedAddResult.duplicate => 'Already protected.',
-      _ => 'That doesn’t look like a package id.',
+      ProtectedAddResult.alreadyCovered => l10n.protectedAlreadyAuto,
+      ProtectedAddResult.duplicate => l10n.protectedAlready,
+      _ => l10n.commonBadPackageId,
     };
     GlassToast.show(context, message, tone: AppTone.warning);
   }

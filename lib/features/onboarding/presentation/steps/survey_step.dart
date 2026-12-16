@@ -137,6 +137,7 @@ class _SurveyStepState extends State<SurveyStep>
   @override
   Widget build(BuildContext context) {
     final p = widget.progress;
+    final l10n = context.l10n;
     final cubit = context.read<OnboardingCubit>();
     return _Carousel(
       focus: _focus,
@@ -150,7 +151,7 @@ class _SurveyStepState extends State<SurveyStep>
             onChanged: (v) => cubit.answer(fieldName, v),
             onDone: () => _go(SurveyStep.nextPage(p, SurveyStep.namePage)),
           ),
-          edit: 'Change your name',
+          edit: l10n.surveyEditName,
         ),
         (
           child: _TimeCard(
@@ -158,11 +159,11 @@ class _SurveyStepState extends State<SurveyStep>
             days: p.daysPerYear,
             onPick: _pickBand,
           ),
-          edit: 'Change your daily time',
+          edit: l10n.surveyEditTime,
         ),
         (
           child: _GoalCard(goal: p.mattersMost, onPick: _pickGoal),
-          edit: 'Change what matters most',
+          edit: l10n.surveyEditGoal,
         ),
         (child: _PlanCard(progress: p), edit: null),
       ],
@@ -333,7 +334,7 @@ class _IntroCard extends StatelessWidget {
         Semantics(
           header: true,
           child: Text(
-            'A few quick things',
+            context.l10n.surveyTitle,
             style: AppTypography.titleXl.copyWith(color: t.ink),
           ),
         ),
@@ -344,7 +345,7 @@ class _IntroCard extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                'Stays on this device. Shapes your setup.',
+                context.l10n.surveyPrivacy,
                 style: AppTypography.body.copyWith(color: t.ink2),
               ),
             ),
@@ -396,6 +397,7 @@ class _NameCardState extends State<_NameCard> {
     final t = context.tokens;
     final dark = t.brightness == Brightness.dark;
     final focused = _node.hasFocus;
+    final l10n = context.l10n;
     final name = widget.name;
     final ms = context.motion(AppDurations.normal);
     final label = AppTypography.label.copyWith(
@@ -406,7 +408,7 @@ class _NameCardState extends State<_NameCard> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'What should we call you?',
+          l10n.surveyNamePrompt,
           style: AppTypography.title.copyWith(color: t.ink),
         ),
         const SizedBox(height: AppSpacing.gap),
@@ -479,7 +481,7 @@ class _NameCardState extends State<_NameCard> {
                       // The floating label names the field for TalkBack even
                       // once it holds text, which a hint would not.
                       decoration: InputDecoration(
-                        labelText: 'Your first name',
+                        labelText: l10n.surveyNameLabel,
                         labelStyle: label,
                         floatingLabelStyle: label.copyWith(
                           color: focused ? t.accentText(t.brand) : t.ink2,
@@ -512,8 +514,8 @@ class _NameCardState extends State<_NameCard> {
             ),
             child: Text(
               name == null
-                  ? 'Optional. You can skip this.'
-                  : 'Nice to meet you, $name',
+                  ? l10n.surveyNameOptional
+                  : l10n.surveyNameHello(name),
             ),
           ),
         ),
@@ -537,7 +539,9 @@ class _GoButton extends StatelessWidget {
     final t = context.tokens;
     return AppPressable(
       onTap: onTap,
-      semanticLabel: lit ? 'Continue' : 'Skip your name',
+      semanticLabel: lit
+          ? context.l10n.commonContinue
+          : context.l10n.surveyNameSkip,
       pressedScale: 0.95,
       radius: BorderRadius.circular(_radius),
       child: AnimatedContainer(
@@ -601,28 +605,29 @@ class _TimeCard extends StatelessWidget {
   final int? days;
   final void Function(ScreenTimeBand band, {required bool settle}) onPick;
 
-  static const prompt = 'How long on reels a day?';
-
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     final dark = t.brightness == Brightness.dark;
+    final l10n = context.l10n;
     final b = band;
     final unsure = b == ScreenTimeBand.dontKnow;
     final step = b == null || unsure ? -1 : _steps.indexOf(b);
     final ms = context.motion(AppDurations.normal);
     final insight = switch (b) {
-      null => 'Tap or drag the bars',
-      ScreenTimeBand.dontKnow => 'No problem. Detoxo will measure it for you.',
+      null => l10n.surveyTimeHint,
+      ScreenTimeBand.dontKnow => l10n.surveyTimeUnsure,
       // "7+" has no top: count its floor, not the 8 h the domain assumes.
-      ScreenTimeBand.over7h =>
-        '${(7 * 365 / 24).round()}+ days a year on short videos',
-      _ => '≈ $days days a year on short videos',
+      ScreenTimeBand.over7h => l10n.surveyDaysAYearOver((7 * 365 / 24).round()),
+      _ => l10n.surveyDaysAYear(days ?? 0),
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(prompt, style: AppTypography.title.copyWith(color: t.ink)),
+        Text(
+          l10n.surveyTimePrompt,
+          style: AppTypography.title.copyWith(color: t.ink),
+        ),
         const SizedBox(height: 10),
         SizedBox(
           height: 48,
@@ -644,8 +649,8 @@ class _TimeCard extends StatelessWidget {
                         child: Text(
                           switch (b) {
                             null => '—',
-                            ScreenTimeBand.dontKnow => b.label,
-                            _ => '${b.label} h',
+                            ScreenTimeBand.dontKnow => b.label(l10n),
+                            _ => l10n.surveyHours(b.label(l10n)),
                           },
                           style: AppTypography.number.copyWith(
                             fontSize: 48,
@@ -659,7 +664,7 @@ class _TimeCard extends StatelessWidget {
                         opacity: step >= 0 ? 1 : 0,
                         duration: ms,
                         child: Text(
-                          'a day',
+                          l10n.surveyADay,
                           style: AppTypography.body.copyWith(color: t.ink2),
                         ),
                       ),
@@ -727,7 +732,7 @@ class _UnsurePill extends StatelessWidget {
           borderRadius: AppRadius.brPill,
         ),
         child: Text(
-          ScreenTimeBand.dontKnow.label,
+          ScreenTimeBand.dontKnow.label(context.l10n),
           style: AppTypography.count.copyWith(color: on ? t.ink : t.ink2),
         ),
       ),
@@ -759,11 +764,14 @@ class _MeterState extends State<_Meter> {
   /// The bar under the finger mid-drag: the store's answer lags a frame.
   int? _drag;
 
-  static String _spoken(ScreenTimeBand b) => switch (b) {
-    ScreenTimeBand.lessThan1h => 'Under 1 hour a day',
-    ScreenTimeBand.over7h => 'Over 7 hours a day',
-    _ => '${b.label.replaceFirst('–', ' to ')} hours a day',
-  };
+  static String _spoken(AppLocalizations l10n, ScreenTimeBand b) {
+    final ends = b.label(l10n).split('–');
+    return switch (b) {
+      ScreenTimeBand.lessThan1h => l10n.surveyHoursUnder1,
+      ScreenTimeBand.over7h => l10n.surveyHoursOver7,
+      _ => l10n.surveyHoursSpoken(ends.first, ends.last),
+    };
+  }
 
   void _pick(int i, {required bool settle}) {
     if (i != (_drag ?? widget.step)) AppHaptics.selection();
@@ -775,16 +783,17 @@ class _MeterState extends State<_Meter> {
     final t = context.tokens;
     final dark = t.brightness == Brightness.dark;
     final step = widget.step;
+    final l10n = context.l10n;
     return Semantics(
       slider: true,
-      label: _TimeCard.prompt,
+      label: l10n.surveyTimePrompt,
       value: step >= 0
-          ? _spoken(_steps[step])
-          : (widget.unsure ? 'Not sure' : 'Not set'),
+          ? _spoken(l10n, _steps[step])
+          : (widget.unsure ? l10n.surveyNotSure : l10n.surveyNotSet),
       increasedValue: step < _steps.length - 1
-          ? _spoken(_steps[step + 1])
+          ? _spoken(l10n, _steps[step + 1])
           : null,
-      decreasedValue: step > 0 ? _spoken(_steps[step - 1]) : null,
+      decreasedValue: step > 0 ? _spoken(l10n, _steps[step - 1]) : null,
       onIncrease: step < _steps.length - 1
           ? () => _pick(step + 1, settle: false)
           : null,
@@ -840,7 +849,7 @@ class _MeterState extends State<_Meter> {
                         if (i > 0) const SizedBox(width: AppSpacing.xs),
                         Expanded(
                           child: Text(
-                            _steps[i].label,
+                            _steps[i].label(l10n),
                             textAlign: TextAlign.center,
                             maxLines: 1,
                             softWrap: false,
@@ -924,7 +933,7 @@ class _GoalCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'What matters most right now?',
+          context.l10n.surveyGoalPrompt,
           style: AppTypography.title.copyWith(color: t.ink),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -935,7 +944,7 @@ class _GoalCard extends StatelessWidget {
               if (i > 0) const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: _GoalOption(
-                  label: m.label,
+                  label: m.label(context.l10n),
                   icon: _icons[m] ?? Icons.circle_outlined,
                   on: m == g,
                   onTap: () => onPick(m),
@@ -963,7 +972,7 @@ class _GoalCard extends StatelessWidget {
                   style: AppTypography.subhead.copyWith(color: tip),
                   child: Text(
                     g == null
-                        ? 'Pick one. You can change it later.'
+                        ? context.l10n.surveyGoalHint
                         : _promise(context, g),
                   ),
                 ),
@@ -1045,6 +1054,7 @@ class _PlanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final name = progress.name;
     final band = progress.band;
     final step = band == null ? -1 : _steps.indexOf(band);
@@ -1088,13 +1098,15 @@ class _PlanCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name == null ? 'You’re all set' : 'You’re all set, $name',
+                      name == null
+                          ? l10n.surveyAllSet
+                          : l10n.surveyAllSetName(name),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.headline.copyWith(color: t.ink),
                     ),
                     Text(
-                      'Here’s how Detoxo starts',
+                      l10n.surveyPlanIntro,
                       style: AppTypography.subhead.copyWith(color: t.ink2),
                     ),
                   ],
@@ -1111,9 +1123,9 @@ class _PlanCard extends StatelessWidget {
           _PlanLine(
             dot: step >= 0 ? _warmth(t, step) : t.ink3,
             text: switch (band) {
-              null => 'Add your daily time any time',
-              ScreenTimeBand.dontKnow => 'Detoxo will measure your daily time',
-              final ScreenTimeBand b => 'Starting point: ${b.label} h a day',
+              null => l10n.surveyPlanNoTime,
+              ScreenTimeBand.dontKnow => l10n.surveyPlanMeasure,
+              final ScreenTimeBand b => l10n.surveyPlanTime(b.label(l10n)),
             },
           ),
         ],
@@ -1146,18 +1158,18 @@ class _PlanLine extends StatelessWidget {
 /// What the starter rule for [m] will do, read FROM the preset it stamps (as
 /// the commitment step does), so no hour is restated here.
 String _promise(BuildContext context, MattersMost? m) {
+  final l10n = context.l10n;
   final template = starterPreset(m).template;
   final s = template.schedule;
   if (s == null) {
-    return 'Starts you on '
-        '${formatHm(context.l10n, Duration(milliseconds: template.thresholdMs))} '
-        'of reels a day';
+    return l10n.surveyPromiseBudget(
+      formatHm(l10n, Duration(milliseconds: template.thresholdMs)),
+    );
   }
   final from = formatLocalTime(context, s.startMin);
   return s.days.length == 7
-      ? 'Sets up a bedtime rule from $from'
-      : 'Sets up focus hours, weekdays $from–'
-            '${formatLocalTime(context, s.endMin)}';
+      ? l10n.surveyPromiseBedtime(from)
+      : l10n.surveyPromiseFocus(from, formatLocalTime(context, s.endMin));
 }
 
 /// A pick's pop: a dip and an overshoot back to size, replayed whenever the

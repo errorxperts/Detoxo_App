@@ -79,9 +79,9 @@ void main() {
     test('all six reason tokens round-trip', () {
       for (final r in OverrideReason.values) {
         expect(OverrideReason.fromWire(r.wire), r, reason: r.wire);
-        expect(r.label, isNotEmpty);
+        expect(r.label(englishL10n), isNotEmpty);
         expect(
-          r.label,
+          r.label(englishL10n),
           isNot(equals(r.wire)),
           reason: 'the wire token must never be user-facing',
         );

@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/domain/showcase_step.dart';
 import 'package:flutter/material.dart';
 
@@ -69,6 +70,7 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final l10n = context.l10n;
     final accent = context.accent;
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final last = index == total - 1;
@@ -123,7 +125,7 @@ class _Card extends StatelessWidget {
                     child: beat(
                       1,
                       Text(
-                        step.title,
+                        step.title(l10n),
                         style: AppTypography.headline.copyWith(color: t.ink),
                       ),
                     ),
@@ -134,7 +136,7 @@ class _Card extends StatelessWidget {
               beat(
                 2,
                 Text(
-                  step.body,
+                  step.body(l10n),
                   style: AppTypography.subhead.copyWith(color: t.ink2),
                 ),
               ),
@@ -149,7 +151,7 @@ class _Card extends StatelessWidget {
                   runSpacing: AppSpacing.xs,
                   children: [
                     Semantics(
-                      label: 'Step ${index + 1} of $total',
+                      label: l10n.showcaseStepOf(index + 1, total),
                       child: _StepDots(
                         index: index,
                         total: total,
@@ -163,15 +165,20 @@ class _Card extends StatelessWidget {
                       overflowAlignment: OverflowBarAlignment.end,
                       overflowSpacing: AppSpacing.xs,
                       children: [
-                        SecondaryButton(label: 'Skip', onPressed: onSkip),
+                        SecondaryButton(
+                          label: l10n.commonSkip,
+                          onPressed: onSkip,
+                        ),
                         LiquidPill(
                           tint: accent.main,
-                          semanticLabel: last ? 'Done' : 'Next',
+                          semanticLabel: last
+                              ? l10n.commonDone
+                              : l10n.commonNext,
                           onPressed: onNext,
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(last ? 'Done' : 'Next'),
+                              Text(last ? l10n.commonDone : l10n.commonNext),
                               const SizedBox(width: AppSpacing.xxs),
                               Icon(
                                 last

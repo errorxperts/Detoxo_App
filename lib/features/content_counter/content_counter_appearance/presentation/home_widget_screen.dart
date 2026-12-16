@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/home_widget_cubit.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/widgets/stage_carousel.dart';
@@ -28,9 +29,9 @@ class HomeWidgetScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => HomeWidgetCubit(sl())..load(),
       // GlassScaffold applies the SafeArea itself.
-      child: const GlassScaffold(
-        appBar: GlassAppBar(title: Text('Home widget')),
-        body: _Body(),
+      child: GlassScaffold(
+        appBar: GlassAppBar(title: Text(context.l10n.homeWidgetTitle)),
+        body: const _Body(),
       ),
     );
   }
@@ -143,7 +144,7 @@ class _BodyState extends State<_Body> {
         const _ThemeSection(),
         const SizedBox(height: AppSpacing.lg),
         PrimaryButton(
-          label: 'Add to home screen',
+          label: context.l10n.homeWidgetAdd,
           icon: Icons.add_to_home_screen_rounded,
           expand: true,
           onPressed: () => unawaited(_add(context)),
@@ -278,13 +279,13 @@ class _Caption extends StatelessWidget {
           key: ValueKey(family),
           children: [
             Text(
-              family.label,
+              family.label(context.l10n),
               textAlign: TextAlign.center,
               style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: AppSpacing.xxs),
             Text(
-              family.blurb,
+              family.blurb(context.l10n),
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: context.tokens.ink2),
             ),
@@ -313,7 +314,7 @@ class _Rail extends StatelessWidget {
           options: [
             for (final (i, family) in _families.indexed)
               VariantOption(
-                label: family.label,
+                label: family.label(context.l10n),
                 selected: family == state.family,
                 onTap: () => onPick(i),
                 preview: RailThumb(
@@ -346,12 +347,15 @@ class _SizeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = context.select((HomeWidgetCubit c) => c.state.size);
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Size', note: 'Preview only'),
+        SectionHeader(l10n.counterSize, note: l10n.homeWidgetSizeNote),
         GlassSegmented(
-          segments: [for (final s in _sizes) (label: s.label, icon: null)],
+          segments: [
+            for (final s in _sizes) (label: s.label(l10n), icon: null),
+          ],
           selectedIndex: _sizes.indexOf(size),
           onChanged: (i) =>
               context.read<HomeWidgetCubit>().selectSize(_sizes[i]),
@@ -387,7 +391,7 @@ class _LimitLink extends StatelessWidget {
                     Icons.timer_outlined,
                     color: context.tokens.ink2,
                   ),
-                  title: 'Set a daily limit',
+                  title: context.l10n.homeWidgetSetLimit,
                   onTap: () => unawaited(_setLimit(context)),
                 ),
               )
@@ -403,15 +407,16 @@ class _ThemeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = context.select((CounterAppearanceCubit c) => c.state.widget);
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Theme'),
+        SectionHeader(l10n.commonTheme),
         GlassSegmented(
-          segments: const [
-            (label: 'System', icon: null),
-            (label: 'Light', icon: null),
-            (label: 'Dark', icon: null),
+          segments: [
+            (label: l10n.commonThemeSystem, icon: null),
+            (label: l10n.commonThemeLight, icon: null),
+            (label: l10n.commonThemeDark, icon: null),
           ],
           selectedIndex: _themes.indexOf(style.theme),
           onChanged: (i) => context.read<CounterAppearanceCubit>().setWidget(
@@ -439,12 +444,11 @@ Future<void> _add(BuildContext context) async {
   final size = cubit.state.size;
   final ok = await cubit.pin();
   if (!context.mounted) return;
+  final l10n = context.l10n;
   GlassToast.show(context, switch ((ok, size)) {
-    (null, _) => 'Couldn’t add the widget. Try again.',
-    (false, _) =>
-      'Add it by hand: long-press your home screen and pick Detoxo from '
-          'Widgets.',
-    (true, WidgetSize.small) => 'Confirm the prompt to add it.',
-    (true, _) => 'Confirm the prompt, then long-press it to resize.',
+    (null, _) => l10n.homeWidgetAddFailed,
+    (false, _) => l10n.homeWidgetAddByHand,
+    (true, WidgetSize.small) => l10n.homeWidgetConfirm,
+    (true, _) => l10n.homeWidgetConfirmResize,
   }, tone: ok == true ? AppTone.neutral : AppTone.warning);
 }

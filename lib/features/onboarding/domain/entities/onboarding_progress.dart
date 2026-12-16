@@ -1,8 +1,10 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:equatable/equatable.dart';
 
 /// Where the first run has got to. The wire strings are a storage contract —
 /// a rename is a migration. [completed] is terminal and never rendered.
 enum OnboardingStepId {
+  language('LANGUAGE'),
   welcome('WELCOME'),
   survey('SURVEY'),
   selection('SELECTION'),
@@ -14,7 +16,7 @@ enum OnboardingStepId {
 
   final String wire;
 
-  /// Unknown token (a document from a newer build) degrades to [welcome]
+  /// Unknown token (a document from a newer build) degrades to [language]
   /// rather than throwing — the user replays a step instead of hitting a
   /// crash loop they cannot escape.
   static OnboardingStepId fromWire(String? v) {
@@ -24,12 +26,13 @@ enum OnboardingStepId {
     for (final s in values) {
       if (s.wire == v) return s;
     }
-    return OnboardingStepId.welcome;
+    return OnboardingStepId.language;
   }
 
   /// The steps the walker renders, in order. [completed] is excluded: it is a
   /// terminal marker, not a screen, so the progress bar counts real steps.
   static const List<OnboardingStepId> visible = [
+    language,
     welcome,
     survey,
     selection,
@@ -40,7 +43,7 @@ enum OnboardingStepId {
 
 /// Self-reported daily short-form time. [hoursPerDay] is the survey's day
 /// count's only input, so a band is a number with a label rather than a bare enum.
-/// The label is the survey meter's: hours, unit-less ("2–3" reads "2–3 h").
+/// [label] is the survey meter's: hours, unit-less ("2–3" reads "2–3 h").
 enum ScreenTimeBand {
   lessThan1h('LESS_THAN_1H', 0.5, '<1'),
   between1And2h('BETWEEN_1_AND_2H', 1.5, '1–2'),
@@ -49,16 +52,19 @@ enum ScreenTimeBand {
   between4And5h('BETWEEN_4_AND_5H', 4.5, '4–5'),
   between5And7h('BETWEEN_5_AND_7H', 6, '5–7'),
   over7h('OVER_7H', 8, '7+'),
-  dontKnow('DONT_KNOW', 3, 'Not sure');
+  dontKnow('DONT_KNOW', 3, '');
 
-  const ScreenTimeBand(this.wire, this.hoursPerDay, this.label);
+  const ScreenTimeBand(this.wire, this.hoursPerDay, this._range);
 
   final String wire;
 
   /// Midpoint of the band; the honest answer for [dontKnow] is the global
   /// average, not zero — a zero count would reward not answering.
   final double hoursPerDay;
-  final String label;
+  final String _range;
+
+  String label(AppLocalizations l10n) =>
+      this == dontKnow ? l10n.surveyNotSure : _range;
 
   static ScreenTimeBand? fromWire(String? v) {
     for (final b in values) {
@@ -70,16 +76,23 @@ enum ScreenTimeBand {
 
 /// Why the user is here. Chooses the starter rule — see `starter_rule.dart`.
 enum MattersMost {
-  focus('FOCUS', 'Focus'),
-  sleep('SLEEP', 'Sleep'),
-  present('PRESENT', 'Presence'),
-  mental('MENTAL', 'Mood'),
-  other('OTHER', 'Other');
+  focus('FOCUS'),
+  sleep('SLEEP'),
+  present('PRESENT'),
+  mental('MENTAL'),
+  other('OTHER');
 
-  const MattersMost(this.wire, this.label);
+  const MattersMost(this.wire);
 
   final String wire;
-  final String label;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    focus => l10n.surveyGoalFocus,
+    sleep => l10n.surveyGoalSleep,
+    present => l10n.surveyGoalPresence,
+    mental => l10n.surveyGoalMood,
+    other => l10n.commonOther,
+  };
 
   static MattersMost? fromWire(String? v) {
     for (final m in values) {
@@ -94,7 +107,7 @@ enum MattersMost {
 /// document written by a newer build degrades a field instead of throwing.
 class OnboardingProgress extends Equatable {
   const OnboardingProgress({
-    this.step = OnboardingStepId.welcome,
+    this.step = OnboardingStepId.language,
     this.name,
     this.band,
     this.mattersMost,

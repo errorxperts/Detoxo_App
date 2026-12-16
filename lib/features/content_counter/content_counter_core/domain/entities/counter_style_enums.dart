@@ -4,6 +4,8 @@
 // `ContentCounterStore` or sent over the command channel) so (de)serialization
 // is explicit and order-independent — mirroring the pattern in `enums.dart`.
 
+import 'package:detoxo/generated/l10n/app_localizations.dart';
+
 /// The visual style of the floating counter bubble: one of six board designs.
 /// Each is a shell (the circle's chrome) plus a face (what it shows), drawn
 /// natively and mirrored by a Flutter preview; the colour always follows
@@ -11,18 +13,25 @@
 /// style that is no longer offered (NEON, STEPS, WEATHER, OUTLINE) reads back
 /// as it.
 enum BubbleVariant {
-  mascot('MASCOT', 'Mascot'),
-  ring('RING', 'Ring'),
-  liquid('LIQUID', 'Liquid'),
-  hourglass('HOURGLASS', 'Hourglass'),
-  bezel('BEZEL', 'Bezel'),
-  drop('DROP', 'Drop');
+  mascot('MASCOT'),
+  ring('RING'),
+  liquid('LIQUID'),
+  hourglass('HOURGLASS'),
+  bezel('BEZEL'),
+  drop('DROP');
 
-  const BubbleVariant(this.wire, this.label);
+  const BubbleVariant(this.wire);
   final String wire;
 
   /// Display name in the app.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+    mascot => l10n.bubbleStyleMascot,
+    ring => l10n.bubbleStyleRing,
+    liquid => l10n.bubbleStyleLiquid,
+    hourglass => l10n.bubbleStyleHourglass,
+    bezel => l10n.bubbleStyleBezel,
+    drop => l10n.bubbleStyleDrop,
+  };
 
   static BubbleVariant fromWire(String? v) =>
       values.firstWhere((e) => e.wire == v, orElse: () => BubbleVariant.ring);
@@ -69,47 +78,39 @@ enum WidgetTheme {
 /// native provider plus one face per language; [wire] names it on the channel,
 /// in the widget tap and in analytics.
 enum WidgetFamily {
-  count('COUNT', 'Count', 'Today at a glance. The tile colour is the tier.'),
-  nextColour(
-    'NEXT_COLOUR',
-    'Next colour',
-    'The ring fills over each block of 100 reels, then the tile changes colour.',
-  ),
-  timeLimit(
-    'TIME_LIMIT',
-    'Time limit',
-    "Watch time left in today's limit, in twelve segments.",
-  ),
-  rhythm(
-    'RHYTHM',
-    'Rhythm',
-    "When today's scrolling happened, hour by hour, with the peak hour called out.",
-  ),
-  bonsai(
-    'BONSAI',
-    'Bonsai',
-    'A living tree on a neutral tile. It loses a stage every 100 reels, from Blooming to Leafless.',
-  ),
-  bento(
-    'BENTO',
-    'Bento',
-    'A neutral shell with modules. The count module carries the tier colour; the rest stay calm.',
-  ),
-  plan(
-    'PLAN',
-    'Plan',
-    'Whether blocking is on right now, and which plan is running. A pause counts down.',
-  );
+  count('COUNT'),
+  nextColour('NEXT_COLOUR'),
+  timeLimit('TIME_LIMIT'),
+  rhythm('RHYTHM'),
+  bonsai('BONSAI'),
+  bento('BENTO'),
+  plan('PLAN');
 
-  const WidgetFamily(this.wire, this.label, this.blurb);
+  const WidgetFamily(this.wire);
   final String wire;
 
-  /// Display name in the app (the rail). The Android picker's names are
-  /// native, `res/values/strings.xml` `widget_label_*`.
-  final String label;
+  /// Display name in the app (the rail); the Android picker's names are
+  /// generated from the same keys.
+  String label(AppLocalizations l10n) => switch (this) {
+    count => l10n.widgetLabelCount,
+    nextColour => l10n.widgetLabelNextColour,
+    timeLimit => l10n.widgetLabelTimeLimit,
+    rhythm => l10n.widgetLabelRhythm,
+    bonsai => l10n.widgetLabelBonsai,
+    bento => l10n.widgetLabelBento,
+    plan => l10n.widgetLabelPlan,
+  };
 
   /// The one muted line describing the family in the app.
-  final String blurb;
+  String blurb(AppLocalizations l10n) => switch (this) {
+    count => l10n.homeWidgetCountHint,
+    nextColour => l10n.homeWidgetNextColourHint,
+    timeLimit => l10n.homeWidgetTimeLimitHint,
+    rhythm => l10n.homeWidgetRhythmHint,
+    bonsai => l10n.homeWidgetBonsaiHint,
+    bento => l10n.homeWidgetBentoHint,
+    plan => l10n.homeWidgetPlanHint,
+  };
 
   static WidgetFamily fromWire(String? v) =>
       values.firstWhere((e) => e.wire == v, orElse: () => WidgetFamily.count);
@@ -119,13 +120,18 @@ enum WidgetFamily {
 /// launcher cell; in the app it is the preview's size switch. Its design box
 /// lives with the drawing code (`WidgetSizeGeometry`).
 enum WidgetSize {
-  small('SMALL', 'Small'),
-  medium('MEDIUM', 'Medium'),
-  large('LARGE', 'Large');
+  small('SMALL'),
+  medium('MEDIUM'),
+  large('LARGE');
 
-  const WidgetSize(this.wire, this.label);
+  const WidgetSize(this.wire);
   final String wire;
-  final String label;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    small => l10n.homeWidgetSmall,
+    medium => l10n.homeWidgetMedium,
+    large => l10n.homeWidgetLarge,
+  };
 
   static WidgetSize fromWire(String? v) =>
       values.firstWhere((e) => e.wire == v, orElse: () => WidgetSize.small);

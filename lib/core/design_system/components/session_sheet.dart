@@ -9,6 +9,7 @@ import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -154,10 +155,17 @@ class _SessionSheetState extends State<_SessionSheet> {
 
   bool get _reels => widget.kind == SessionKind.reels;
 
+  /// The unit under the number, which is [n].
   String _unit(int n) => switch (widget.kind) {
-    SessionKind.reels => n == 1 ? 'reel' : 'reels',
-    SessionKind.time => n == 1 ? 'minute' : 'minutes',
+    SessionKind.reels =>
+      n == 1 ? context.l10n.sessionReel : context.l10n.sessionReels,
+    SessionKind.time =>
+      n == 1 ? context.l10n.sessionMinute : context.l10n.sessionMinutes,
   };
+
+  /// "3 reels" or "5 minutes", read aloud.
+  String _say(int n) =>
+      _reels ? context.l10n.countReels(n) : context.l10n.minutesSpoken(n);
 
   @override
   void dispose() {
@@ -284,12 +292,14 @@ class _SessionSheetState extends State<_SessionSheet> {
               Semantics(
                 header: true,
                 child: Text(
-                  'Session blocker',
+                  context.l10n.sessionTitle,
                   style: AppTypography.headline.copyWith(color: t.ink),
                 ),
               ),
               Text(
-                _reels ? 'By reel count' : 'By time',
+                _reels
+                    ? context.l10n.sessionByReels
+                    : context.l10n.sessionByTime,
                 style: AppTypography.subhead.copyWith(color: t.ink2),
               ),
             ],
@@ -299,7 +309,7 @@ class _SessionSheetState extends State<_SessionSheet> {
           onTap: () => Navigator.of(context).pop(),
           pressedScale: .95,
           radius: AppRadius.brPill,
-          semanticLabel: 'Close',
+          semanticLabel: context.l10n.commonClose,
           minTapTarget: AppSizes.minTapTargetSquare,
           child: _Circle(
             size: _closeCircle,
@@ -317,14 +327,14 @@ class _SessionSheetState extends State<_SessionSheet> {
   Widget _stepper(AppTokens t) => Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      _stepButton(t, -1, 'One fewer reel', _minus),
+      _stepButton(t, -1, context.l10n.sessionFewer, _minus),
       const SizedBox(width: _stepGap),
       SizedBox(
         width: _numberColumn,
         child: Semantics(
           container: true,
           liveRegion: true,
-          label: '$_value ${_unit(_value)}',
+          label: _say(_value),
           child: ExcludeSemantics(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -350,7 +360,7 @@ class _SessionSheetState extends State<_SessionSheet> {
         ),
       ),
       const SizedBox(width: _stepGap),
-      _stepButton(t, 1, 'One more reel', _plus),
+      _stepButton(t, 1, context.l10n.sessionMore, _plus),
     ],
   );
 
@@ -410,14 +420,13 @@ class _SessionSheetState extends State<_SessionSheet> {
     final p = t.brand;
     final dark = t.brightness == Brightness.dark;
     final range = widget.max - widget.min;
-    String say(int v) => '$v ${_unit(v)}';
     return Center(
       child: Semantics(
         slider: true,
-        label: 'Session length',
-        value: say(_value),
-        increasedValue: say(math.min(_value + 1, widget.max)),
-        decreasedValue: say(math.max(_value - 1, widget.min)),
+        label: context.l10n.sessionLength,
+        value: _say(_value),
+        increasedValue: _say(math.min(_value + 1, widget.max)),
+        decreasedValue: _say(math.max(_value - 1, widget.min)),
         onIncrease: () => _set(_value + 1, bump: false),
         onDecrease: () => _set(_value - 1, bump: false),
         child: FocusableActionDetector(
@@ -541,7 +550,7 @@ class _SessionSheetState extends State<_SessionSheet> {
       container: true,
       explicitChildNodes: true,
       role: ui.SemanticsRole.radioGroup,
-      label: 'Quick pick',
+      label: context.l10n.sessionQuickPick,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: t.control,
@@ -595,7 +604,7 @@ class _SessionSheetState extends State<_SessionSheet> {
                         haptic: false,
                         pressedScale: .94,
                         radius: chipRadius,
-                        semanticLabel: '$n ${_unit(n)}',
+                        semanticLabel: _say(n),
                         selected: n == _value,
                         inMutuallyExclusiveGroup: true,
                         child: SizedBox(
@@ -627,7 +636,9 @@ class _SessionSheetState extends State<_SessionSheet> {
   Widget _startButton(AppTokens t) {
     final done = _started;
     final ink = done ? t.startedInk : t.startInk;
-    final label = done ? 'Session started' : widget.startLabel(_value);
+    final label = done
+        ? context.l10n.sessionStarted
+        : widget.startLabel(_value);
     return Semantics(
       // Announces the start; the label tracking the value stays quiet.
       liveRegion: done,

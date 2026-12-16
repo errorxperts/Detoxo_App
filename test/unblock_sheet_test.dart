@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/design_system/theme/app_theme.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/plans/presentation/widgets/session_dialogs.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/app_settings.dart';
 import 'package:detoxo/features/blocking/shared/presentation/settings_cubit.dart';
@@ -151,7 +152,7 @@ void main() {
     await tester.tap(find.text('Start 10-reel session'));
     await tester.pumpAndSettle();
     verify(() => cubit.setOneReel(count: 10)).called(1);
-    expect(find.text(SessionDialogs.startFailed), findsOneWidget);
+    expect(find.text(englishL10n.sessionStartFailed), findsOneWidget);
     expect(find.text('Session started'), findsNothing);
     expect(find.text('Start 10-reel session'), findsOneWidget);
   });

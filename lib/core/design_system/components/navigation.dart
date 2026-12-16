@@ -6,6 +6,7 @@ import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
 
@@ -227,7 +228,7 @@ class TabHeader extends StatelessWidget {
         GlassIconButton(
           bare: true,
           icon: Glyph(Assets.svg.sidebar, color: t.ink),
-          semanticLabel: 'Menu',
+          semanticLabel: context.l10n.coreMenu,
           onPressed: onMenu,
         ),
       ],

@@ -91,7 +91,7 @@ Future<void> bootApp() async {
 /// renders both tab names as a `Text`, so `find.text('Today')` /
 /// `('Insights')` match the tab bar on every home screen and tab names are
 /// never screen markers — the real Today marker is `'Block All'`.
-const kOnboardingMarker = 'Take your time back';
+const kOnboardingMarker = 'Choose your language';
 const kPermissionsMarker = 'Set up protection';
 const kPinLockMarker = 'Enter your PIN';
 const kHomeMarker = 'Block All';
@@ -142,6 +142,9 @@ Future<Finder> reachHome(
     // Skip lands on the feed picks, not past onboarding. Next goes live once
     // the target scan seeds the default picks (or finds nothing to pick), so
     // keep tapping it until the commitment shows; Get started then hands off.
+    // The language list has no Skip: Next keeps the device's language.
+    await tester.tap(find.text('Next'));
+    await settle(tester, frames: 10);
     await tester.tap(find.text('Skip'));
     final commitment = find.text('DAILY CEILING');
     final deadline = DateTime.now().add(const Duration(seconds: 45));

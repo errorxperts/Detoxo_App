@@ -52,19 +52,14 @@ class _WebBlockView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassScaffold(
-      appBar: const GlassAppBar(
-        title: Text('Web Blocker'),
-        actions: [
-          InfoButton(
-            'Detoxo reads the address bar and backs you out of blocked sites. '
-            'Tap a popular site, add your own, or open Protection.',
-          ),
-        ],
+      appBar: GlassAppBar(
+        title: Text(context.l10n.featureWebBlocker),
+        actions: [InfoButton(context.l10n.webInfo)],
       ),
       floatingActionButton: GlassFab(
         onPressed: () => _showSiteSheet(context),
         icon: const Icon(Icons.add_rounded),
-        label: 'Add website',
+        label: context.l10n.commonAddWebsite,
       ),
       body: SafeArea(
         child: BlocConsumer<WebBlockCubit, WebBlockState>(
@@ -82,7 +77,7 @@ class _WebBlockView extends StatelessWidget {
           // rebuild is the cheap option over selector plumbing.
           builder: (context, state) {
             if (state.isLoading) {
-              return const LoadingState(message: 'Loading…');
+              return LoadingState(message: context.l10n.commonLoading);
             }
             // The list has no right padding so the chip rows can scroll off the
             // screen edge; every other child adds it back.
@@ -90,7 +85,6 @@ class _WebBlockView extends StatelessWidget {
               padding: const EdgeInsets.only(right: AppSpacing.gutter),
               child: child,
             );
-            final count = state.entries.length;
             return ListView(
               padding: EdgeInsets.fromLTRB(
                 AppSpacing.gutter,
@@ -104,18 +98,16 @@ class _WebBlockView extends StatelessWidget {
                 // emits that follow.
                 if (state.hasStats)
                   inset(_StatsSection(stats: state.stats)).entrance(),
-                inset(const SectionHeader('Popular sites')),
+                inset(SectionHeader(context.l10n.webPopular)),
                 _PopularChips(state: state),
                 const SizedBox(height: AppSpacing.md),
                 inset(_ProtectionRow(activeCount: state.protectionCount)),
                 inset(
                   SectionHeader(
-                    'Your blocklist',
-                    note: !state.hasEntries
-                        ? null
-                        : count == 1
-                        ? '1 site'
-                        : '$count sites',
+                    context.l10n.webBlocklist,
+                    note: state.hasEntries
+                        ? context.l10n.countSites(state.entries.length)
+                        : null,
                   ),
                 ),
                 inset(_Blocklist(state: state)),
@@ -144,13 +136,15 @@ Future<void> _showSiteSheet(
   final cubit = context.read<WebBlockCubit>();
   final host = await GlassBottomSheet.show<String>(
     context: context,
-    title: entry == null ? 'Block a website' : 'Edit website',
+    title: entry == null ? context.l10n.webAddTitle : context.l10n.webEditTitle,
     child: _SiteSheet(cubit: cubit, entry: entry),
   );
   if (host != null && context.mounted) {
     GlassToast.show(
       context,
-      entry == null ? 'Blocked $host' : 'Updated to $host',
+      entry == null
+          ? context.l10n.webBlocked(host)
+          : context.l10n.webUpdated(host),
       tone: AppTone.success,
     );
   }
@@ -179,7 +173,7 @@ class _StatsSection extends StatelessWidget {
             children: [
               Expanded(
                 child: StatCard(
-                  label: 'Blocked today',
+                  label: context.l10n.webStatToday,
                   value: stats.blockedToday,
                   icon: Icons.block,
                 ),
@@ -187,7 +181,7 @@ class _StatsSection extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: StatCard(
-                  label: 'Total blocked',
+                  label: context.l10n.webStatTotal,
                   value: stats.totalBlocked,
                   icon: Icons.public_off,
                 ),
@@ -195,7 +189,7 @@ class _StatsSection extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: StatCard(
-                  label: 'Focus saved',
+                  label: context.l10n.webStatFocus,
                   text: formatHm(
                     context.l10n,
                     Duration(minutes: stats.focusMinutesSaved),
@@ -212,7 +206,7 @@ class _StatsSection extends StatelessWidget {
                 Icon(Icons.trending_up, size: 16, color: t.ink2),
                 const SizedBox(width: AppSpacing.xs),
                 Text(
-                  'Most blocked: ',
+                  '${context.l10n.webMostBlocked} ',
                   style: AppTypography.subhead.copyWith(color: t.ink2),
                 ),
                 Flexible(
@@ -247,16 +241,16 @@ class _UnsupportedBrowsersNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = 'Not covered: ${browsers.join(', ')}';
+    final l10n = context.l10n;
+    final title = l10n.webNotCovered(browsers.join(', '));
     return NoticeLine(
       title,
       onTap: () => AppDialog.show<void>(
         context: context,
         title: title,
-        message:
-            'Detoxo can’t read the address bar in '
-            '${browsers.length == 1 ? 'this browser' : 'these browsers'}, so '
-            'your blocklist and the 18+ filter don’t apply there.',
+        message: browsers.length == 1
+            ? l10n.webNotCoveredBodyOne
+            : l10n.webNotCoveredBodyMany,
       ),
     );
   }
@@ -275,8 +269,11 @@ class _ProtectionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return GlassListTile(
       leading: Icon(Icons.shield_outlined, color: context.tokens.ink2),
-      title: 'Protection',
-      subtitle: '$activeCount of ${WebBlockState.protectionTotal} on',
+      title: context.l10n.webProtection,
+      subtitle: context.l10n.webProtectionCount(
+        activeCount,
+        WebBlockState.protectionTotal,
+      ),
       onTap: () async {
         final cubit = context.read<WebBlockCubit>();
         await context.push<void>(Routes.webProtection);
@@ -305,7 +302,7 @@ class _PopularChips extends StatelessWidget {
       // edge; only the far end of the scroll keeps a gutter.
       padding: const EdgeInsets.only(right: AppSpacing.gutter),
       trailing: AppChip(
-        label: 'Add website',
+        label: context.l10n.commonAddWebsite,
         icon: Icons.add,
         selected: false,
         // A one-shot action, not a toggle: without this it announced as
@@ -331,7 +328,7 @@ class _PopularChips extends StatelessWidget {
                 _removeSite(
                   context,
                   listed,
-                  '${site.name} unblocked',
+                  context.l10n.unblockedName(site.name),
                   commit: () => cubit.togglePopular(site),
                 );
               }
@@ -350,6 +347,7 @@ class _Blocklist extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<WebBlockCubit>();
     if (state.loadFailed) {
       // Unreadable, NOT empty: offering "add your own" here would invite the
@@ -357,12 +355,10 @@ class _Blocklist extends StatelessWidget {
       // enforced natively. Retry, and say what actually happened.
       return EmptyState(
         icon: Icons.error_outline,
-        title: "Couldn't open your blocklist",
-        subtitle:
-            'Your saved sites are still blocked. Try again, or reopen this '
-            'screen.',
+        title: l10n.webLoadFailed,
+        subtitle: l10n.webLoadFailedBody,
         action: PrimaryButton(
-          label: 'Try again',
+          label: l10n.webTryAgain,
           flat: true,
           onPressed: cubit.load,
         ),
@@ -372,10 +368,10 @@ class _Blocklist extends StatelessWidget {
       // Same idiom as sibling screens: primary empty list = EmptyState + CTA.
       return EmptyState(
         icon: Icons.public_off,
-        title: 'No sites blocked yet',
-        subtitle: 'Tap a popular site above or add your own.',
+        title: l10n.webEmptyTitle,
+        subtitle: l10n.webEmptyBody,
         action: PrimaryButton(
-          label: 'Add website',
+          label: context.l10n.commonAddWebsite,
           flat: true,
           onPressed: () => _showSiteSheet(context),
         ),
@@ -389,16 +385,16 @@ class _Blocklist extends StatelessWidget {
         // list below the threshold — otherwise an active filter would have no
         // affordance to clear it. Threshold 8 matches the sibling screens.
         if (state.entries.length > 8 || state.query.isNotEmpty) ...[
-          AppSearchField(
-            hintText: 'Search blocked sites',
-            onChanged: cubit.search,
-          ),
+          AppSearchField(hintText: l10n.webSearch, onChanged: cubit.search),
           const SizedBox(height: AppSpacing.sm),
         ],
         if (entries.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: AppSpacing.sm),
-            child: EmptyState(icon: Icons.search_off, title: 'No matches'),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: EmptyState(
+              icon: Icons.search_off,
+              title: l10n.commonNoMatches,
+            ),
           )
         else
           // Only one swipe pane open at a time across the list.
@@ -421,6 +417,7 @@ class _BlocklistRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<WebBlockCubit>();
     final isCustom = entry.source == WebBlockSource.custom;
     final t = context.tokens;
@@ -459,11 +456,11 @@ class _BlocklistRow extends StatelessWidget {
           if (entry.enabled)
             RowAction(
               icon: paused ? Icons.play_arrow : Icons.timer_outlined,
-              label: paused ? 'Resume' : 'Allow',
+              label: paused ? l10n.webResume : l10n.webAllow,
               tone: t.statusText(t.statusSetup),
               semanticLabel: paused
-                  ? 'Resume blocking ${entry.label}'
-                  : 'Allow ${entry.label} for a while',
+                  ? l10n.webResumeName(entry.label)
+                  : l10n.limitsAllowName(entry.label),
               onPressed: (context) => paused
                   ? context.read<UnblockCubit>().endEarly(
                       UnblockTargetType.website,
@@ -478,20 +475,20 @@ class _BlocklistRow extends StatelessWidget {
           if (isCustom)
             RowAction(
               icon: Icons.edit_outlined,
-              label: 'Edit',
+              label: l10n.webEdit,
               tone: t.brand.main,
-              semanticLabel: 'Edit ${entry.label}',
+              semanticLabel: l10n.webEditName(entry.label),
               onPressed: (context) => _showSiteSheet(context, entry: entry),
             ),
           RowAction(
             icon: Icons.delete_outline,
-            label: 'Delete',
+            label: l10n.commonDelete,
             tone: t.over.main,
-            semanticLabel: 'Remove ${entry.label}',
+            semanticLabel: l10n.limitsRemoveName(entry.label),
             onPressed: (_) => _removeSite(
               context,
               entry,
-              '${entry.label} removed',
+              l10n.limitsRemovedName(entry.label),
               commit: () => cubit.removeEntry(entry),
             ),
           ),
@@ -504,7 +501,7 @@ class _BlocklistRow extends StatelessWidget {
         // button" and those actions are unreachable.
         builder: (rowContext) => MergeSemantics(
           child: Semantics(
-            hint: 'Opens allow, edit and delete actions',
+            hint: l10n.webRowHint,
             child: AppPressable(
               // Tap toggles the pane: swipe discoverability + a non-swipe path.
               onTap: () {
@@ -531,7 +528,7 @@ class _BlocklistRow extends StatelessWidget {
                     subtitle: isCustom ? null : entry.pattern,
                     trailing: AppToggle(
                       value: entry.enabled,
-                      semanticLabel: 'Block ${entry.label}',
+                      semanticLabel: l10n.limitsBlockName(entry.label),
                       onChanged: (v) => v
                           ? cubit.toggleEntry(entry, enabled: true)
                           : _siteOff(context, entry),
@@ -580,9 +577,9 @@ Future<void> _siteOff(BuildContext context, WebBlockEntry entry) async {
   if (!screen.mounted || find()?.enabled != false) return;
   GlassToast.show(
     screen,
-    '${entry.label} unblocked',
+    screen.l10n.unblockedName(entry.label),
     action: (
-      label: 'Undo',
+      label: screen.l10n.commonUndo,
       onPressed: () {
         final now = find();
         if (now != null) cubit.toggleEntry(now, enabled: true);
@@ -613,7 +610,7 @@ Future<void> _removeSite(
     screen,
     message,
     action: (
-      label: 'Undo',
+      label: screen.l10n.commonUndo,
       onPressed: () {
         if (!cubit.isClosed) cubit.restoreEntry(entry, index);
       },
@@ -630,7 +627,7 @@ Future<void> _showAllowSheet(BuildContext context, WebBlockEntry entry) async {
   final unblock = context.read<UnblockCubit>();
   final window = await showUnblockDurationSheet(
     context,
-    title: 'Unblock ${entry.label}?',
+    title: context.l10n.unblockTitle(entry.label),
     icon: Assets.images.icons.iconWebBlocker,
     remaining: unblock.state.grantsLeft,
   );
@@ -651,7 +648,7 @@ Future<void> _showAllowSheet(BuildContext context, WebBlockEntry entry) async {
   if (ok && context.mounted) {
     GlassToast.show(
       context,
-      '${entry.label} unblocked for ${window.inMinutes} min',
+      context.l10n.unblockedNameFor(entry.label, window.inMinutes),
       tone: AppTone.success,
     );
   }
@@ -723,14 +720,14 @@ class _SiteSheetState extends State<_SiteSheet> {
             if (_error != null) setState(() => _error = null);
           },
           decoration: InputDecoration(
-            hintText: 'e.g. youtube.com',
+            hintText: context.l10n.webDomainHint('youtube.com'),
             errorText: _error?.call(context.l10n),
             prefixIcon: const Icon(Icons.public),
           ),
         ),
         const SizedBox(height: AppSpacing.md),
         PrimaryButton(
-          label: _isEdit ? 'Save' : 'Block website',
+          label: _isEdit ? context.l10n.webSave : context.l10n.webBlockButton,
           onPressed: _submit,
           expand: true,
         ),

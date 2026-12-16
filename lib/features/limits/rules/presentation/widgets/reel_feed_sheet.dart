@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// A sheet of toggle rows over `(id, label)` options; pops the chosen ids.
@@ -36,10 +37,10 @@ class _ReelFeedSheetState extends State<ReelFeedSheet> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.options.isEmpty)
-          const EmptyState(
+          EmptyState(
             icon: Icons.play_disabled,
-            title: 'No reel feeds found',
-            subtitle: 'Install a supported app to pick its feed.',
+            title: context.l10n.ruleNoFeedsTitle,
+            subtitle: context.l10n.ruleNoFeedsBody,
           )
         else
           ConstrainedBox(
@@ -64,7 +65,7 @@ class _ReelFeedSheetState extends State<ReelFeedSheet> {
           ),
         const SizedBox(height: AppSpacing.md),
         PrimaryButton(
-          label: 'Done',
+          label: context.l10n.commonDone,
           expand: true,
           onPressed: () => Navigator.of(context).pop(_picked),
         ),

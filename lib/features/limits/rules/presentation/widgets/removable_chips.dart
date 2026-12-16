@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// A wrap of selected chips that each remove their own item on tap — the
@@ -29,7 +30,9 @@ class RemovableChips extends StatelessWidget {
           // "Instagram, selected" would be a trap for a screen reader user.
           // Momentary: a one-shot removal, so no selected state and no check
           // beside the close icon.
-          semanticLabel: 'Remove ${label?.call(item) ?? item}',
+          semanticLabel: context.l10n.limitsRemoveName(
+            label?.call(item) ?? item,
+          ),
           selected: true,
           momentary: true,
           icon: Icons.close,

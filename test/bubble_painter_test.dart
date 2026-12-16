@@ -170,7 +170,7 @@ void main() {
     for (final v in BubbleVariant.values) {
       for (final MapEntry(key: name, value: (build, remaining))
           in states.entries) {
-        test('${v.label} · $name', () {
+        test('${v.name} · $name', () {
           final recorder = PictureRecorder();
           final canvas = Canvas(recorder);
           final painter = BubblePainter(

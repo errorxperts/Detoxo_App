@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/app_feedback.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:flutter/material.dart';
@@ -13,21 +14,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// captures the underlying screen — not the sheet.
 abstract final class ReportIssueDialog {
   static Future<void> show(BuildContext context) {
+    final l10n = context.l10n;
     return AppDialog.show<void>(
       context: context,
-      title: 'Report an issue',
+      title: l10n.featureReportIssue,
       icon: Icons.bug_report_outlined,
-      message:
-          'Tap Report a bug to capture this screen, mark it up and send it to '
-          'us with your device details.',
+      message: l10n.reportIssueBody,
       content: const _FeedbackButtonToggle(),
       actions: [
         SecondaryButton(
-          label: 'Close',
+          label: l10n.commonClose,
           onPressed: () => Navigator.of(context).pop(),
         ),
         PrimaryButton(
-          label: 'Report a bug',
+          label: l10n.reportBug,
           icon: Icons.bug_report_outlined,
           onPressed: () {
             Navigator.of(context).pop();
@@ -58,8 +58,8 @@ class _FeedbackButtonToggle extends StatelessWidget {
                 Icons.feedback_outlined,
                 color: context.tokens.ink2,
               ),
-              title: 'Feedback button',
-              subtitle: 'Show a feedback button in every top bar',
+              title: context.l10n.featureFeedbackButton,
+              subtitle: context.l10n.featureFeedbackButtonHint,
               value: settings.showFeedbackButton,
               onChanged: (v) => context
                   .read<SettingsCubit>()

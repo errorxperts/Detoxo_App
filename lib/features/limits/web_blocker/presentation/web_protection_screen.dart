@@ -58,7 +58,7 @@ class _WebProtectionView extends StatelessWidget {
       ),
       title: title,
       message: message,
-      action: 'Slide to turn off',
+      action: context.l10n.commonSlideTurnOff,
       cancel: cancel,
       tone: ConfirmTone.critical,
     );
@@ -69,15 +69,11 @@ class _WebProtectionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return GlassScaffold(
-      appBar: const GlassAppBar(
-        title: Text('Protection'),
-        actions: [
-          InfoButton(
-            'Each switch blocks a whole category of sites in every supported '
-            'browser, on top of your blocklist.',
-          ),
-        ],
+      appBar: GlassAppBar(
+        title: Text(l10n.webProtection),
+        actions: [InfoButton(l10n.webProtectionInfo)],
       ),
       body: SafeArea(
         child: BlocConsumer<WebBlockCubit, WebBlockState>(
@@ -92,7 +88,7 @@ class _WebProtectionView extends StatelessWidget {
           },
           builder: (context, state) {
             if (state.isLoading) {
-              return const LoadingState(message: 'Loading…');
+              return LoadingState(message: l10n.commonLoading);
             }
             final cubit = context.read<WebBlockCubit>();
             final ink2 = context.tokens.ink2;
@@ -105,46 +101,42 @@ class _WebProtectionView extends StatelessWidget {
               ),
               children: [
                 Text(
-                  'One switch, a whole category of sites.',
+                  l10n.webProtectionIntro,
                   style: AppTypography.subhead.copyWith(color: ink2),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 PanelGroup(
                   children: [
                     AppToggleTile(
-                      title: 'Block websites of blocked apps',
-                      subtitle: 'Apps you block stay blocked in the browser',
+                      title: l10n.webForAppsTitle,
+                      subtitle: l10n.webForAppsBody,
                       leading: Icon(Icons.apps_outlined, color: ink2),
                       value: state.blockForApps,
                       onChanged: (v) => v
                           ? cubit.setBlockForApps(value: true)
                           : _turnOff(
                               context,
-                              title: 'Unblock sites of blocked apps?',
-                              message:
-                                  'Their websites open again in your browser.',
-                              cancel: 'Keep them blocked',
-                              toast: 'Sites of blocked apps unblocked',
+                              title: l10n.webForAppsOffTitle,
+                              message: l10n.webForAppsOffBody,
+                              cancel: l10n.webForAppsOffCancel,
+                              toast: l10n.webForAppsOffDone,
                               commit: () => cubit.setBlockForApps(value: false),
                               landed: () => !cubit.state.blockForApps,
                             ),
                     ),
                     AppToggleTile(
-                      title: 'Block adult content (18+)',
-                      subtitle:
-                          'Blocks 200+ known adult sites and every .xxx, '
-                          '.porn, .sex or .adult address',
+                      title: l10n.webAdultTitle,
+                      subtitle: l10n.webAdultBody,
                       leading: Icon(Icons.shield_outlined, color: ink2),
                       value: state.blockAdult,
                       onChanged: (v) => v
                           ? cubit.setBlockAdult(value: true)
                           : _turnOff(
                               context,
-                              title: 'Turn off the 18+ filter?',
-                              message:
-                                  'Adult sites open again in every browser.',
-                              cancel: 'Keep it on',
-                              toast: '18+ filter off',
+                              title: l10n.webAdultOffTitle,
+                              message: l10n.webAdultOffBody,
+                              cancel: l10n.commonKeepItOn,
+                              toast: l10n.webAdultOffDone,
                               commit: () => cubit.setBlockAdult(value: false),
                               landed: () => !cubit.state.blockAdult,
                             ),

@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/features/permissions/domain/entities/permission_status.dart';
 import 'package:detoxo/features/permissions/presentation/permission_actions.dart';
@@ -40,6 +41,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final cubit = context.read<PermissionsCubit>();
     // Same predicate as the gate — the progress, the rows and the button must
     // never contradict each other under a flaky (unknown) read.
@@ -47,7 +49,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
         s.where(cubit.effectivelyGranted).length;
 
     return GlassScaffold(
-      appBar: const GlassAppBar(title: Text('Set up protection')),
+      appBar: GlassAppBar(title: Text(l10n.permTitle)),
       body: BlocConsumer<PermissionsCubit, List<PermissionStatus>>(
         // A grant lands while the user is away in system settings; a pulse on
         // the way back confirms it took. Not on the first load.
@@ -84,7 +86,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                         // Each section says what it is, so no row needs a
                         // "Required" pill.
                         if (required.isNotEmpty) ...[
-                          const SectionHeader('Required'),
+                          SectionHeader(l10n.permRequired),
                           PanelGroup(
                             children: [
                               for (final s in required)
@@ -93,7 +95,7 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                           ),
                         ],
                         if (optional.isNotEmpty) ...[
-                          const SectionHeader('Recommended'),
+                          SectionHeader(l10n.permRecommended),
                           PanelGroup(
                             children: [
                               for (final s in optional)
@@ -115,8 +117,8 @@ class _PermissionsScreenState extends State<PermissionsScreen>
                   ),
                   child: PrimaryButton(
                     label: next == null
-                        ? 'Continue'
-                        : 'Grant ${next.kind.label}',
+                        ? l10n.commonContinue
+                        : l10n.permGrant(next.kind.label(l10n)),
                     expand: true,
                     // Statuses not read yet: an empty list passes the gate
                     // vacuously, so hold the button until they arrive.
@@ -154,12 +156,12 @@ class _Progress extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                done == total ? 'Ready to block' : 'Allow access to block',
+                done == total ? context.l10n.permReady : context.l10n.permAllow,
                 style: AppTypography.label.copyWith(color: t.ink),
               ),
             ),
             Text(
-              '$done of $total on',
+              context.l10n.countOnOfTotal(done, total),
               style: AppTypography.subhead.copyWith(color: t.ink2),
             ),
           ],
@@ -168,7 +170,7 @@ class _Progress extends StatelessWidget {
         ProgressBar(progress: done / total, height: 6, animate: true),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Screen content is checked on your phone and never stored or sent.',
+          context.l10n.permPrivacy,
           style: AppTypography.subhead.copyWith(color: t.ink2),
         ),
       ],

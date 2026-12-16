@@ -1223,6 +1223,944 @@
   "@daysWeekends": {
     "description": "Saturday and Sunday."
   },
+  "commonDone": "Done",
+  "@commonDone": {
+    "description": "Button."
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Button."
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "Button: try loading again."
+  },
+  "commonContinue": "Continue",
+  "@commonContinue": {
+    "description": "Button."
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Button."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Button."
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Button."
+  },
+  "commonGotIt": "Got it",
+  "@commonGotIt": {
+    "description": "Button: closes a message."
+  },
+  "commonNext": "Next",
+  "@commonNext": {
+    "description": "Button: go to the next step."
+  },
+  "commonSkip": "Skip",
+  "@commonSkip": {
+    "description": "Button: skip this step."
+  },
+  "commonAddApp": "Add app",
+  "@commonAddApp": {
+    "description": "Button."
+  },
+  "commonAddWebsite": "Add website",
+  "@commonAddWebsite": {
+    "description": "Button."
+  },
+  "commonAdded": "Added",
+  "@commonAdded": {
+    "description": "The item is already on the list."
+  },
+  "commonNotNow": "Not now",
+  "@commonNotNow": {
+    "description": "Button: decline for the moment."
+  },
+  "commonGrant": "Grant",
+  "@commonGrant": {
+    "description": "Button: give the Android permission."
+  },
+  "commonProtect": "Protect",
+  "@commonProtect": {
+    "description": "Button."
+  },
+  "commonOn": "On",
+  "@commonOn": {
+    "description": "A feature that is switched on."
+  },
+  "commonOther": "Other",
+  "@commonOther": {
+    "description": "The last choice in a list: none of the above."
+  },
+  "commonNoMatches": "No matches",
+  "@commonNoMatches": {
+    "description": "A search found nothing."
+  },
+  "commonLoading": "Loading…",
+  "commonLoadingApps": "Loading apps…",
+  "commonSending": "Sending…",
+  "commonPickOne": "Pick at least one",
+  "commonNeedsAccess": "Needs access",
+  "@commonNeedsAccess": {
+    "description": "An Android permission is missing."
+  },
+  "commonUsageAccess": "Usage access",
+  "@commonUsageAccess": {
+    "description": "Name of an Android permission."
+  },
+  "commonProtected": "Protected",
+  "@commonProtected": {
+    "description": "Never blocked by Detoxo."
+  },
+  "commonAutoProtected": "Auto-protected",
+  "@commonAutoProtected": {
+    "description": "Detoxo protects this app by itself; it is never blocked."
+  },
+  "commonSlideTurnOff": "Slide to turn off",
+  "@commonSlideTurnOff": {
+    "description": "On a slider the user drags to confirm."
+  },
+  "commonKeepItOn": "Keep it on",
+  "@commonKeepItOn": {
+    "description": "Button: cancel turning something off."
+  },
+  "commonBadPackageId": "That doesn’t look like a package id.",
+  "@commonBadPackageId": {
+    "description": "A package id is an Android app's technical name, such as com.example.app."
+  },
+  "commonNoEmailApp": "Couldn't open an email app. Reach us at {email}",
+  "@commonNoEmailApp": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTheme": "Theme",
+  "@commonTheme": {
+    "description": "Light or dark look."
+  },
+  "commonThemeSystem": "System",
+  "@commonThemeSystem": {
+    "description": "Theme that follows the phone."
+  },
+  "commonThemeLight": "Light",
+  "@commonThemeLight": {
+    "description": "The light theme."
+  },
+  "commonThemeDark": "Dark",
+  "@commonThemeDark": {
+    "description": "The dark theme."
+  },
+  "commonWebsites": "Websites",
+  "commonReels": "Reels",
+  "@commonReels": {
+    "description": "Short videos."
+  },
+  "featureAppBlocker": "App Blocker",
+  "@featureAppBlocker": {
+    "description": "Feature name."
+  },
+  "featureWebBlocker": "Web Blocker",
+  "@featureWebBlocker": {
+    "description": "Feature name."
+  },
+  "featureBlockerRules": "Blocker rules",
+  "@featureBlockerRules": {
+    "description": "Feature name: schedules and limits."
+  },
+  "featureDailyLimit": "Daily limit",
+  "@featureDailyLimit": {
+    "description": "Feature name: daily reel time."
+  },
+  "featureProtectedApps": "Protected apps",
+  "@featureProtectedApps": {
+    "description": "Feature name: apps Detoxo never blocks."
+  },
+  "featureBlockScreen": "Block screen",
+  "@featureBlockScreen": {
+    "description": "Feature name: the screen shown over a blocked app."
+  },
+  "featureReelCounter": "Reel counter",
+  "@featureReelCounter": {
+    "description": "Feature name."
+  },
+  "featureInsights": "Insights",
+  "@featureInsights": {
+    "description": "Feature name: usage statistics."
+  },
+  "featureAppearance": "Appearance",
+  "@featureAppearance": {
+    "description": "Feature name: how the app, bubble and widgets look."
+  },
+  "featureProtection": "Protection",
+  "@featureProtection": {
+    "description": "Section name: PIN and uninstall protection."
+  },
+  "featureSettings": "Settings",
+  "featureHelp": "Help & support",
+  "featureTutorials": "Feature tutorials",
+  "featureShareIdea": "Share an idea",
+  "featureReportIssue": "Report an issue",
+  "featureSendFeedback": "Send feedback",
+  "featureFeedbackButton": "Feedback button",
+  "featureFeedbackButtonHint": "Show a feedback button in every top bar",
+  "featurePrivacyPolicy": "Privacy Policy",
+  "featureTerms": "Terms & Conditions",
+  "planPause": "Pause",
+  "@planPause": {
+    "description": "Name of the mode that starts a timed break."
+  },
+  "insightsScreenTime": "Screen time",
+  "@insightsScreenTime": {
+    "description": "Above the time spent on the phone today."
+  },
+  "insightsBlocked": "Blocked",
+  "@insightsBlocked": {
+    "description": "Above the number of blocks today. Little space."
+  },
+  "insightsPickups": "Pickups",
+  "@insightsPickups": {
+    "description": "Above the number of times the phone was picked up today. Little space."
+  },
+  "insightsAllTime": "All time: {count}",
+  "@insightsAllTime": {
+    "description": "Under today's number: the total since the start. Little space.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsYesterday": "Yesterday: {value}",
+  "@insightsYesterday": {
+    "description": "Under today's number. value is a number or a time such as \"2h 5m\". Little space.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsFirstPickup": "First {time}",
+  "@insightsFirstPickup": {
+    "description": "When the phone was first picked up today: \"First 7 AM\". Little space.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsDistraction": "Distraction",
+  "@insightsDistraction": {
+    "description": "Section heading: time spent in distracting apps."
+  },
+  "insightsDistractionShare": "{time} · {percent}% of screen time",
+  "@insightsDistractionShare": {
+    "description": "\"1h 10m · 44% of screen time\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsDistractionShareA11y": "{time}, {percent} percent of screen time",
+  "@insightsDistractionShareA11y": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsNothingYet": "Nothing yet today",
+  "insightsSwitches": "App switches",
+  "@insightsSwitches": {
+    "description": "Above how often the user moved from one app to another. Little space."
+  },
+  "insightsOpens": "Distracting opens",
+  "@insightsOpens": {
+    "description": "Above how often distracting apps were opened. Little space."
+  },
+  "insightsLoading": "Reading your screen time…",
+  "insightsAccessUnknown": "Couldn't read your screen time.",
+  "insightsAccessNeeded": "Needed to show your screen time.",
+  "@insightsAccessNeeded": {
+    "description": "Why an Android permission is needed."
+  },
+  "insightsAbout": "About these numbers",
+  "@insightsAbout": {
+    "description": "Sheet title and the info button's label."
+  },
+  "insightsAboutBody": "Screen time, distraction time and the app list come from Android’s records — the same ones Digital Wellbeing reads — so an app left open but idle still counts.\n\nOpens and switches are counted from app changes.\n\nReels and blocks are Detoxo’s own counts; quiet playback can be undercounted.\n\nScreen-time history starts the day you first opened this screen.",
+  "@insightsAboutBody": {
+    "description": "Digital Wellbeing is Android's own screen-time app."
+  },
+  "insightsByApp": "By app",
+  "@insightsByApp": {
+    "description": "Section heading over a list of apps."
+  },
+  "insightsSegmentBlocks": "Blocks",
+  "@insightsSegmentBlocks": {
+    "description": "Tab: how often each app was blocked. Little space."
+  },
+  "insightsSegmentTime": "Time",
+  "@insightsSegmentTime": {
+    "description": "Tab: time spent in each app. Little space."
+  },
+  "insightsEmptyOff": "Counting is off. Turn it on under Appearance.",
+  "@insightsEmptyOff": {
+    "description": "Appearance is a screen name."
+  },
+  "insightsEmptyReels": "No reels counted yet.",
+  "insightsEmptyBlocks": "No blocks yet today.",
+  "insightsEmptyTime": "Nothing yet today.",
+  "insightsRowA11y": "{app}, {figure}. Set a daily limit",
+  "@insightsRowA11y": {
+    "description": "Read aloud. figure reads \"1h 10m\" or \"31 blocks\".",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "figure": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsLimitName": "Limit {app}",
+  "@insightsLimitName": {
+    "description": "Name given to a new daily limit for this app.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlockInfo": "Switch off a feed like Reels or Shorts to keep the app but lose the feed, or add an app to lock all of it.",
+  "@appBlockInfo": {
+    "description": "Help text behind the info button. Reels and Shorts are names of short-video feeds."
+  },
+  "appBlockCustom": "Custom apps",
+  "@appBlockCustom": {
+    "description": "Section heading: apps the user added."
+  },
+  "appBlockNotifyTitle": "Locked apps can still notify you",
+  "appBlockNotifyBody": "Turn on Notification silence in Settings → Privacy",
+  "@appBlockNotifyBody": {
+    "description": "Notification silence is a switch in the Privacy part of Settings."
+  },
+  "appBlockUnblock": "Unblock",
+  "@appBlockUnblock": {
+    "description": "Button with little space: stop blocking this app."
+  },
+  "appBlockUnblockName": "Unblock {name}",
+  "@appBlockUnblockName": {
+    "description": "Read aloud by the screen reader for the button \"Unblock\". name is an app.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlockBlock": "Block",
+  "@appBlockBlock": {
+    "description": "Button with little space: block the app."
+  },
+  "appBlockRemove": "Remove",
+  "@appBlockRemove": {
+    "description": "Button with little space: take the app off the list."
+  },
+  "appBlockRowHint": "Opens block and remove actions",
+  "@appBlockRowHint": {
+    "description": "Read aloud by the screen reader: what tapping the row does."
+  },
+  "appBlockNotBlocked": "Not blocked",
+  "@appBlockNotBlocked": {
+    "description": "Under an app on the list whose block is switched off."
+  },
+  "appBlockFeeds": "Apps & feeds",
+  "@appBlockFeeds": {
+    "description": "Section heading."
+  },
+  "appBlockLoadFailed": "Could not load apps",
+  "appBlockSearch": "Search apps & feeds",
+  "@appBlockSearch": {
+    "description": "Hint in a search field."
+  },
+  "appBlockAddTitle": "Block an app",
+  "@appBlockAddTitle": {
+    "description": "Title of a list of installed apps."
+  },
+  "appBlockAddedOne": "Added {name}",
+  "@appBlockAddedOne": {
+    "description": "Toast. name is an app.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appBlockAddedAll": "{count, plural, one{Added {count} app} other{Added {count} apps}}",
+  "@appBlockAddedAll": {
+    "description": "Toast.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "appBlockAddedSome": "Added {added} of {total} apps",
+  "@appBlockAddedSome": {
+    "description": "Toast: some of the picked apps could not be added. total is 2 or more.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appBlockSensitive": "Sensitive app — Detoxo never blocks it.",
+  "@appBlockSensitive": {
+    "description": "Toast. A sensitive app is, for example, a banking app."
+  },
+  "appBlockDuplicate": "Already in your list.",
+  "@appBlockDuplicate": {
+    "description": "Toast."
+  },
+  "appBlockSaveFailed": "Couldn’t save — try again.",
+  "@appBlockSaveFailed": {
+    "description": "Toast."
+  },
+  "wallEditInfo": "Shows a quote when something is blocked. It follows your app theme. Off, app and website blocks show a short message instead.",
+  "@wallEditInfo": {
+    "description": "\"Off\": when the block screen is switched off."
+  },
+  "wallEditShow": "Show block screen",
+  "@wallEditShow": {
+    "description": "A switch."
+  },
+  "wallEditShowHint": "For app & website blocks",
+  "wallEditTheme": "Follows your app theme",
+  "@wallEditTheme": {
+    "description": "Under the preview."
+  },
+  "wallEditTry": "Try it on your phone",
+  "@wallEditTry": {
+    "description": "Button: shows the real block screen."
+  },
+  "wallEditNeedsOverlay": "Needs “Display over other apps” — tap to allow",
+  "@wallEditNeedsOverlay": {
+    "description": "The quoted words are the name of an Android permission."
+  },
+  "wallEditTryFailed": "Couldn’t show the preview — check “Display over other apps” under Appearance.",
+  "@wallEditTryFailed": {
+    "description": "The quoted words are the name of an Android permission; Appearance is a screen name."
+  },
+  "wallEditOptions": "Options",
+  "@wallEditOptions": {
+    "description": "Section heading."
+  },
+  "wallEditCount": "Reel count today",
+  "@wallEditCount": {
+    "description": "A switch: show this on the block screen."
+  },
+  "wallEditOpens": "Times opened today",
+  "@wallEditOpens": {
+    "description": "A switch: show how often the app was opened."
+  },
+  "wallEditOpensHint": "Needs Usage access",
+  "@wallEditOpensHint": {
+    "description": "Usage access is an Android permission."
+  },
+  "wallEditWait": "Wait 5 seconds to go back",
+  "@wallEditWait": {
+    "description": "A switch: the way back to the app unlocks after 5 seconds."
+  },
+  "wallPreviewA11y": "Block screen preview. {content}",
+  "@wallPreviewA11y": {
+    "description": "Read aloud. content is what the block screen says.",
+    "placeholders": {
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "wallPreviewOffA11y": "Block screen preview, off. {content}",
+  "@wallPreviewOffA11y": {
+    "description": "Read aloud. The block screen is switched off; content is what it says.",
+    "placeholders": {
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "wallPreviewQuote": "Do not let the behavior of others destroy your inner peace.",
+  "@wallPreviewQuote": {
+    "description": "Sample quote by the Dalai Lama; keep the meaning."
+  },
+  "wallPreviewQuoteShort": "Lost time is never found again.",
+  "@wallPreviewQuoteShort": {
+    "description": "Sample quote by Benjamin Franklin; keep the meaning. At most two short lines."
+  },
+  "sessionStartFailed": "Couldn't start the session — try again",
+  "@sessionStartFailed": {
+    "description": "A session is a timed break, or a number of reels allowed."
+  },
+  "sessionResumesAt": "Blocking resumes at {time}",
+  "@sessionResumesAt": {
+    "description": "time is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionResumesAfter": "{count, plural, one{Blocking resumes after {count} reel} other{Blocking resumes after {count} reels}}",
+  "@sessionResumesAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionStartMinutes": "Start {minutes}-min session",
+  "@sessionStartMinutes": {
+    "description": "Button: reels are allowed for this many minutes.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionStartReels": "Start {count}-reel session",
+  "@sessionStartReels": {
+    "description": "Button: this many reels are allowed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "consciousIntro": "Earn 1 minute of reels for every {minutes} minutes away, up to {cap} minutes banked.",
+  "@consciousIntro": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
+  "consciousTurnOn": "Turn on Conscious",
+  "@consciousTurnOn": {
+    "description": "Button. Conscious is the mode name."
+  },
+  "consciousTurnOff": "Turn off Conscious",
+  "@consciousTurnOff": {
+    "description": "Button. Conscious is the mode name."
+  },
+  "consciousCap": "banked · cap {time}",
+  "@consciousCap": {
+    "description": "Under the earned time: \"4:32 / banked · cap 10m\". cap is the most that can be earned.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consciousSpending": "Spending banked time now. Step away to earn more.",
+  "consciousReady": "Open reels to spend it.",
+  "@consciousReady": {
+    "description": "\"it\" is the earned time."
+  },
+  "consciousEarning": "Earning 1 minute for every {minutes} minutes away.",
+  "@consciousEarning": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "blocklistSwitchA11y": "Block {name}",
+  "@blocklistSwitchA11y": {
+    "description": "Read aloud: a switch. \"Block Instagram Reels\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "blocklistNotInstalled": "Not installed",
+  "@blocklistNotInstalled": {
+    "description": "The app is not on this phone."
+  },
+  "blocklistChoose": "Tap to choose what to block",
+  "blocklistCount": "{count} of {total} blocked",
+  "@blocklistCount": {
+    "description": "How many of an app's sections are blocked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "countOn": "{count} on",
+  "@countOn": {
+    "description": "Very little space. How many are switched on: \"3 on\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countOnOfTotal": "{on} of {total} on",
+  "@countOnOfTotal": {
+    "description": "Little space. How many of all are switched on: \"1 of 2 on\".",
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "blockerPaused": "Paused",
+  "@blockerPaused": {
+    "description": "State of a blocker: set up, but not blocking right now. Little space."
+  },
+  "blockerNotSetUp": "Not set up",
+  "@blockerNotSetUp": {
+    "description": "State of a blocker: nothing on its list yet. Little space."
+  },
+  "coreMoreInfo": "More info",
+  "@coreMoreInfo": {
+    "description": "Read aloud: a button that opens a short explanation."
+  },
+  "coreMenu": "Menu",
+  "@coreMenu": {
+    "description": "Read aloud: a button that opens the side menu."
+  },
+  "coreConfirm": "Confirm",
+  "@coreConfirm": {
+    "description": "Button."
+  },
+  "coreSearch": "Search",
+  "@coreSearch": {
+    "description": "Hint in an empty search field."
+  },
+  "coreClearSearch": "Clear search",
+  "@coreClearSearch": {
+    "description": "Read aloud: a button that empties the search field."
+  },
+  "coreBlockingMode": "Blocking mode",
+  "@coreBlockingMode": {
+    "description": "Read aloud, before the list of modes (Block All, Conscious, One Reel…)."
+  },
+  "corePermissionAction": "{action} {permission}",
+  "@corePermissionAction": {
+    "description": "Read aloud: a button's label, then the permission it is for: \"Fix this Accessibility\".",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "coreOpensAndroidSettings": "Opens Android settings",
+  "@coreOpensAndroidSettings": {
+    "description": "Read aloud after a switch: what tapping it does."
+  },
+  "coreChecking": "Checking…",
+  "@coreChecking": {
+    "description": "The permission's state is not known yet. Little space."
+  },
+  "ringReelsToday": "reels today",
+  "@ringReelsToday": {
+    "description": "Little space. Follows a number in bold type: \"152 reels today\"."
+  },
+  "ringDayStreak": "day streak",
+  "@ringDayStreak": {
+    "description": "Little space. Follows a number in bold type: \"5 day streak\": days in a row under the daily limit."
+  },
+  "ringA11y": "{reels} reels today, {streak} day streak",
+  "@ringA11y": {
+    "description": "Read aloud. Both are numbers, or \"—\" when nothing is counted.",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      },
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionTitle": "Session blocker",
+  "@sessionTitle": {
+    "description": "Title of the sheet that allows a number of reels, or a number of minutes."
+  },
+  "sessionByReels": "By reel count",
+  "@sessionByReels": {
+    "description": "Under the title: the session ends after a number of reels."
+  },
+  "sessionByTime": "By time",
+  "@sessionByTime": {
+    "description": "Under the title: the session ends after a number of minutes."
+  },
+  "sessionReel": "reel",
+  "@sessionReel": {
+    "description": "One. Drawn in capitals under the number 1."
+  },
+  "sessionReels": "reels",
+  "@sessionReels": {
+    "description": "More than one. Drawn in capitals under a number."
+  },
+  "sessionMinute": "minute",
+  "@sessionMinute": {
+    "description": "One. Drawn in capitals under the number 1."
+  },
+  "sessionMinutes": "minutes",
+  "@sessionMinutes": {
+    "description": "More than one. Drawn in capitals under a number."
+  },
+  "sessionFewer": "One fewer reel",
+  "@sessionFewer": {
+    "description": "Read aloud: the minus button."
+  },
+  "sessionMore": "One more reel",
+  "@sessionMore": {
+    "description": "Read aloud: the plus button."
+  },
+  "sessionLength": "Session length",
+  "@sessionLength": {
+    "description": "Read aloud: names the minutes dial."
+  },
+  "sessionQuickPick": "Quick pick",
+  "@sessionQuickPick": {
+    "description": "Read aloud: names a row of ready-made values."
+  },
+  "sessionStarted": "Session started",
+  "@sessionStarted": {
+    "description": "Shown on the button for a second after it is tapped."
+  },
+  "pickerSearch": "Search apps",
+  "@pickerSearch": {
+    "description": "Hint in an empty search field."
+  },
+  "pickerRefresh": "Refresh app list",
+  "@pickerRefresh": {
+    "description": "Tooltip of a button."
+  },
+  "pickerAddManually": "Can't find it? Add manually",
+  "@pickerAddManually": {
+    "description": "Button: type the app's details by hand."
+  },
+  "pickerLoading": "Loading your apps…",
+  "pickerFailed": "Couldn’t read your apps",
+  "pickerFailedHint": "You can still add one manually below.",
+  "pickerAppName": "App name",
+  "@pickerAppName": {
+    "description": "Label of a text field."
+  },
+  "pickerPackage": "Package (com.example.app)",
+  "@pickerPackage": {
+    "description": "Label of a text field: an Android app's technical name. Keep the example."
+  },
+  "pickerUnavailable": "Already {reason} — this app can't be added here.",
+  "@pickerUnavailable": {
+    "description": "reason is the badge shown on that app: \"Added\", \"Protected\" or \"Auto-protected\".",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "pickerBack": "Back to app list",
+  "@pickerBack": {
+    "description": "Button."
+  },
+  "splashTagline": "Reclaim your attention",
+  "@splashTagline": {
+    "description": "Under the app's name on the opening screen."
+  },
+  "unsupportedTitle": "Detoxo works on Android only",
+  "unsupportedBody": "This version can’t run on this device.",
+  "homeWidgetTitle": "Home widget",
+  "homeWidgetAdd": "Add to home screen",
+  "@homeWidgetAdd": {
+    "description": "Button."
+  },
+  "homeWidgetAddFailed": "Couldn’t add the widget. Try again.",
+  "homeWidgetAddByHand": "Add it by hand: long-press your home screen and pick Detoxo from Widgets.",
+  "@homeWidgetAddByHand": {
+    "description": "Widgets is the phone's own list of widgets."
+  },
+  "homeWidgetConfirm": "Confirm the prompt to add it.",
+  "@homeWidgetConfirm": {
+    "description": "The phone asks whether to add the widget."
+  },
+  "homeWidgetConfirmResize": "Confirm the prompt, then long-press it to resize.",
+  "@homeWidgetConfirmResize": {
+    "description": "The phone asks whether to add the widget; \"it\" is the widget."
+  },
+  "homeWidgetSizeNote": "Preview only",
+  "@homeWidgetSizeNote": {
+    "description": "Beside the heading \"Size\": the size chosen here does not change the widget. Little space."
+  },
+  "homeWidgetSmall": "Small",
+  "@homeWidgetSmall": {
+    "description": "Widget size. Little space."
+  },
+  "homeWidgetMedium": "Medium",
+  "@homeWidgetMedium": {
+    "description": "Widget size. Little space."
+  },
+  "homeWidgetLarge": "Large",
+  "@homeWidgetLarge": {
+    "description": "Widget size. Little space."
+  },
+  "homeWidgetSetLimit": "Set a daily limit",
+  "homeWidgetPreviewA11y": "{widget}, {size} preview: {content}",
+  "@homeWidgetPreviewA11y": {
+    "description": "Read aloud. \"Count, Small preview: 152 reels today, 1h 10m watched\".",
+    "placeholders": {
+      "widget": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWidgetCountHint": "Today at a glance. The tile colour is the tier.",
+  "@homeWidgetCountHint": {
+    "description": "Tier: level 1 to 5 by reels watched."
+  },
+  "homeWidgetNextColourHint": "The ring fills over each block of 100 reels, then the tile changes colour.",
+  "homeWidgetTimeLimitHint": "Watch time left in today's limit, in twelve segments.",
+  "homeWidgetRhythmHint": "When today's scrolling happened, hour by hour, with the peak hour called out.",
+  "homeWidgetBonsaiHint": "A living tree on a neutral tile. It loses a stage every 100 reels, from Blooming to Leafless.",
+  "@homeWidgetBonsaiHint": {
+    "description": "Blooming and Leafless: word them as in widgetStageBlooming and widgetStageLeafless."
+  },
+  "homeWidgetBentoHint": "A neutral shell with modules. The count module carries the tier colour; the rest stay calm.",
+  "@homeWidgetBentoHint": {
+    "description": "Modules: the widget's boxes."
+  },
+  "homeWidgetPlanHint": "Whether blocking is on right now, and which plan is running. A pause counts down.",
+  "counterSize": "Size",
+  "@counterSize": {
+    "description": "Heading or slider: how big the widget or the bubble is."
+  },
+  "bubbleTitle": "Bubble style",
+  "@bubbleTitle": {
+    "description": "The bubble is the small floating circle that counts reels."
+  },
+  "bubbleTapHint": "Tap the bubble for the timer",
+  "@bubbleTapHint": {
+    "description": "On the preview. Little space."
+  },
+  "bubbleCaption": "{style} · {line}",
+  "@bubbleCaption": {
+    "description": "\"Ring · 63 reels to the next colour.\" The style's name is drawn bold.",
+    "placeholders": {
+      "style": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "bubbleCountA11y": "Preview count",
+  "@bubbleCountA11y": {
+    "description": "Read aloud: a slider that sets the number on the preview."
+  },
+  "bubbleReplay": "Replay appear",
+  "@bubbleReplay": {
+    "description": "Button: shows again how the bubble appears."
+  },
+  "bubbleStyles": "Style",
+  "@bubbleStyles": {
+    "description": "Section heading over the bubble styles."
+  },
+  "bubbleCustomize": "Customize",
+  "@bubbleCustomize": {
+    "description": "Section heading over the size and opacity sliders."
+  },
+  "bubbleOpacity": "Opacity",
+  "bubbleStyleMascot": "Mascot",
+  "@bubbleStyleMascot": {
+    "description": "Name of a bubble style: a small character. Little space."
+  },
+  "bubbleStyleRing": "Ring",
+  "@bubbleStyleRing": {
+    "description": "Name of a bubble style: a circle that fills. Little space."
+  },
+  "bubbleStyleLiquid": "Liquid",
+  "@bubbleStyleLiquid": {
+    "description": "Name of a bubble style: a glass that fills. Little space."
+  },
+  "bubbleStyleHourglass": "Hourglass",
+  "@bubbleStyleHourglass": {
+    "description": "Name of a bubble style. Little space."
+  },
+  "bubbleStyleBezel": "Bezel",
+  "@bubbleStyleBezel": {
+    "description": "Name of a bubble style: the marked rim of a watch. Little space."
+  },
+  "bubbleStyleDrop": "Drop",
+  "@bubbleStyleDrop": {
+    "description": "Name of a bubble style: a drop of water. Little space."
+  },
+  "dailyLimitCounterOff": "Reel counter is off. Turn it on in Appearance to enforce the limit.",
+  "@dailyLimitCounterOff": {
+    "description": "Reel counter and Appearance are names used in the app."
+  },
+  "dailyLimitNeedsOverlay": "Needs “Display over other apps”. Feeds still close at the limit; the block screen needs this permission.",
+  "@dailyLimitNeedsOverlay": {
+    "description": "“Display over other apps” is an Android permission: use the name Android shows in your language."
+  },
+  "dailyLimitSave": "Save limit",
+  "@dailyLimitSave": {
+    "description": "Button."
+  },
+  "dailyLimitSaved": "Daily limit saved",
+  "@dailyLimitSaved": {
+    "description": "Toast."
+  },
+  "dailyLimitNote": "Reel feeds stay blocked until midnight once today’s reel time reaches the limit. A Pause lifts it.",
+  "@dailyLimitNote": {
+    "description": "Pause is the mode that starts a timed break."
+  },
+  "dailyLimitShare": "{percent}% of the daily limit used",
+  "@dailyLimitShare": {
+    "description": "Read aloud by the screen reader for the progress bar.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "ruleAppsSelected": "{count, plural, one{{count} app selected} other{{count} apps selected}}",
   "@ruleAppsSelected": {
     "placeholders": {
@@ -1265,6 +2203,1211 @@
         "type": "int"
       }
     }
+  },
+  "showcaseStepOf": "Step {step} of {total}",
+  "@showcaseStepOf": {
+    "description": "Read aloud by the screen reader for the progress dots.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "showcaseBlockAll": "Total focus. Every distracting app and reel is blocked the moment you open it — no exceptions.",
+  "@showcaseBlockAll": {
+    "description": "Tour card about the Block All mode."
+  },
+  "showcaseConscious": "Earn your scroll. Stay off reels to bank time, then spend it mindfully whenever you choose.",
+  "@showcaseConscious": {
+    "description": "Tour card about the Conscious mode. Banking time is earning it for later."
+  },
+  "showcaseOneReel": "Watch a single reel, then Detoxo locks straight back to your base mode. Quick scrolls don’t use it up: a reel counts after a couple of seconds.",
+  "@showcaseOneReel": {
+    "description": "Tour card about the One Reel mode. The base mode is the one that was on before."
+  },
+  "showcasePause": "Need a breather? Unblock reels for a few minutes, then blocking returns to your base mode on its own.",
+  "@showcasePause": {
+    "description": "Tour card about the Pause mode. The base mode is the one that was on before."
+  },
+  "showcaseUnblock": "Pick how many reels to watch, from 1 to 20. Blocking comes back after the last one.",
+  "@showcaseUnblock": {
+    "description": "Tour card about the Unblock mode."
+  },
+  "showcaseAppBlocker": "Choose exactly which apps Detoxo guards. Tap any time to manage your blocked apps.",
+  "@showcaseAppBlocker": {
+    "description": "Tour card about the App Blocker."
+  },
+  "showcaseWebBlocker": "Block distracting and adult websites right in your browser — no VPN required.",
+  "@showcaseWebBlocker": {
+    "description": "Tour card about the Web Blocker."
+  },
+  "feedbackTitle": "Share your feedback",
+  "@feedbackTitle": {
+    "description": "Heading of the form."
+  },
+  "feedbackCategoryBug": "Bug",
+  "@feedbackCategoryBug": {
+    "description": "Little space. Kind of feedback: something is broken."
+  },
+  "feedbackCategorySuggestion": "Suggestion",
+  "@feedbackCategorySuggestion": {
+    "description": "Little space. Kind of feedback."
+  },
+  "feedbackRateUs": "Rate us",
+  "@feedbackRateUs": {
+    "description": "Label beside five stars."
+  },
+  "feedbackClearRating": "Clear rating",
+  "@feedbackClearRating": {
+    "description": "Read aloud by the screen reader, on the star that is already chosen."
+  },
+  "feedbackRateStars": "Rate {star} of 5 stars",
+  "@feedbackRateStars": {
+    "description": "Read aloud by the screen reader. star is 1 to 5.",
+    "placeholders": {
+      "star": {
+        "type": "int"
+      }
+    }
+  },
+  "feedbackFieldHint": "What went well, or what could be better?",
+  "@feedbackFieldHint": {
+    "description": "Hint in the empty text field."
+  },
+  "feedbackScreenshotNote": "A screenshot is attached automatically.",
+  "@feedbackScreenshotNote": {
+    "description": "Under the text field."
+  },
+  "upgradeAvailable": "Update available",
+  "@upgradeAvailable": {
+    "description": "Title. The user may update later."
+  },
+  "upgradeRequired": "Update required",
+  "@upgradeRequired": {
+    "description": "Title. Detoxo cannot be used until it is updated."
+  },
+  "upgradeVersionReady": "Detoxo {version} is available.",
+  "@upgradeVersionReady": {
+    "description": "version is a number such as 1.2.0. Followed by upgradeOptional or upgradeMustUpdate.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "upgradeNewVersionReady": "A new version of Detoxo is available.",
+  "@upgradeNewVersionReady": {
+    "description": "Used when the version number is unknown. Followed by upgradeOptional or upgradeMustUpdate."
+  },
+  "upgradeOptional": "Update now to get the latest features and fixes.",
+  "@upgradeOptional": {
+    "description": "Follows \"Detoxo 1.2.0 is available.\""
+  },
+  "upgradeMustUpdate": "This update is required to keep using Detoxo.",
+  "@upgradeMustUpdate": {
+    "description": "Follows \"Detoxo 1.2.0 is available.\""
+  },
+  "upgradeWhatsNew": "What's new",
+  "@upgradeWhatsNew": {
+    "description": "Small heading over the list of changes; English shows it in capitals."
+  },
+  "upgradeLater": "Later",
+  "@upgradeLater": {
+    "description": "Button: ask again another day."
+  },
+  "upgradeNow": "Update now",
+  "@upgradeNow": {
+    "description": "Button: opens the Play Store."
+  },
+  "upgradeSkipVersion": "Skip this version",
+  "@upgradeSkipVersion": {
+    "description": "Button: never ask about this version again."
+  },
+  "appearanceBubble": "Bubble",
+  "@appearanceBubble": {
+    "description": "Little space. The small floating circle that shows the reel count."
+  },
+  "appearanceWidget": "Widget",
+  "@appearanceWidget": {
+    "description": "Little space. The home-screen widget with the reel count."
+  },
+  "appearanceCountVideos": "Count short videos",
+  "@appearanceCountVideos": {
+    "description": "Switch: turns the reel counter on."
+  },
+  "appearanceOffToast": "Off · toast instead",
+  "@appearanceOffToast": {
+    "description": "Status of the block screen: it is switched off, so a short message (a toast) shows instead."
+  },
+  "appearanceEditStyle": "Edit {name} style",
+  "@appearanceEditStyle": {
+    "description": "Read aloud by the screen reader. name is Bubble, Widget or Block screen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceNeedsAccess": "Needs access. Allow display over other apps",
+  "@appearanceNeedsAccess": {
+    "description": "Read aloud by the screen reader: a button that opens Android's \"Display over other apps\" permission."
+  },
+  "feedbackNavigate": "Navigate",
+  "@feedbackNavigate": {
+    "description": "Tab over the screenshot preview: move around the app before sending. Very short."
+  },
+  "feedbackDraw": "Draw",
+  "@feedbackDraw": {
+    "description": "Tab over the screenshot preview: draw on the screenshot. Very short."
+  },
+  "faqTitle": "FAQ",
+  "@faqTitle": {
+    "description": "Title of the screen and of the row that opens it: frequently asked questions."
+  },
+  "faqSearchHint": "Search FAQs",
+  "@faqSearchHint": {
+    "description": "Hint in the search field."
+  },
+  "faqNoResults": "No results",
+  "@faqNoResults": {
+    "description": "A search found nothing."
+  },
+  "faqNoResultsHint": "Try different keywords, or email {email}",
+  "@faqNoResultsHint": {
+    "description": "Under \"No results\". email is the support address.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "faqCategorySetup": "Setup & permissions",
+  "@faqCategorySetup": {
+    "description": "FAQ section heading."
+  },
+  "faqCategoryBlocking": "Blocking & plans",
+  "@faqCategoryBlocking": {
+    "description": "FAQ section heading. Plans are the blocking modes."
+  },
+  "faqCategoryBlockers": "App Blocker & Web Blocker",
+  "@faqCategoryBlockers": {
+    "description": "FAQ section heading: two feature names (featureAppBlocker, featureWebBlocker)."
+  },
+  "faqCategoryPin": "PIN & recovery",
+  "@faqCategoryPin": {
+    "description": "FAQ section heading."
+  },
+  "faqCategoryPrivacy": "Privacy & data",
+  "@faqCategoryPrivacy": {
+    "description": "FAQ section heading."
+  },
+  "faqCategoryPlatform": "Platform & iOS",
+  "@faqCategoryPlatform": {
+    "description": "FAQ section heading."
+  },
+  "faqCategoryTroubleshooting": "Troubleshooting",
+  "@faqCategoryTroubleshooting": {
+    "description": "FAQ section heading."
+  },
+  "faqAccessibilityQ": "Why does Detoxo need the Accessibility permission?",
+  "faqAccessibilityA": "It is the only way an Android app can tell that a reel or short feed is on screen inside another app. Detoxo uses it purely to detect a short-video feed and pull you out of it — nothing else.",
+  "faqPermissionsQ": "Which permissions are required and which are optional?",
+  "@faqPermissionsQ": {
+    "description": "Permissions are the Android permissions Detoxo asks for."
+  },
+  "faqPermissionsA": "Only two are required to block: Accessibility and Display over other apps. Notifications, Usage access, Unrestricted battery and Uninstall protection are recommended but optional — you can add them later.",
+  "@faqPermissionsA": {
+    "description": "Accessibility, Display over other apps, Notifications, Usage access, Unrestricted battery and Uninstall protection are the names on the Permissions screen: use the same words."
+  },
+  "faqOverlayQ": "Why does Detoxo need \"Display over other apps\"?",
+  "@faqOverlayQ": {
+    "description": "\"Display over other apps\" is an Android permission: use the name Android shows in this language."
+  },
+  "faqOverlayA": "So it can draw the block screen and PIN prompt on top of other apps, and float the optional reel-counter bubble. Without it, blocking still works but the bubble stays hidden.",
+  "faqSkippedPermissionQ": "I skipped a permission — can I add it later?",
+  "faqSkippedPermissionA": "Yes. Open Settings → Permissions and grant it any time; Detoxo opens the right system screen and updates automatically when you return. You never have to redo onboarding.",
+  "@faqSkippedPermissionA": {
+    "description": "Settings → Permissions is the path inside Detoxo: use the same words as on screen."
+  },
+  "faqNotificationQ": "Why is there a permanent \"Detoxo is active\" notification?",
+  "@faqNotificationQ": {
+    "description": "\"Detoxo is active\" is the notification title (fgsTitle): use the same words."
+  },
+  "faqNotificationA": "Android requires an ongoing notification to keep the blocker alive in the background. It is a silent status marker, not an alert, and it makes no sound.",
+  "faqPlansQ": "What's the difference between Block All, Conscious, One Reel and Pause?",
+  "@faqPlansQ": {
+    "description": "The four names are mode names (planBlockAll, planConscious, planOneReel, planPause): use the same words."
+  },
+  "faqPlansA": "Block All closes every reel on sight. Conscious lets you earn watch-time by staying off reels. One Reel allows a single clip, then blocks the rest, and Unblock does the same for a count of 1 to 20 reels. Pause lifts reel and website blocking for a short, timed break.",
+  "@faqPlansA": {
+    "description": "Block All, Conscious, One Reel, Unblock and Pause are mode names: use the same words as the plan* keys."
+  },
+  "faqConsciousQ": "How does Conscious earn me watch-time?",
+  "@faqConsciousQ": {
+    "description": "Conscious is a mode name (planConscious)."
+  },
+  "faqConsciousA": "Staying off reels banks about 1 minute of allowance for every 10 minutes you abstain, up to a 10-minute cap. Watching a reel spends the bank; when it hits zero, blocking resumes until you earn more.",
+  "@faqConsciousA": {
+    "description": "The bank is the reel time earned so far."
+  },
+  "faqHowBlocksQ": "How does Detoxo actually stop me from scrolling?",
+  "faqHowBlocksA": "By default it presses Back — the same as tapping your phone’s back button — which closes the feed. Depending on your settings it can instead close the app or lock the screen, with an optional buzz.",
+  "@faqHowBlocksA": {
+    "description": "Back is the Android back button. A buzz is a short vibration."
+  },
+  "faqRestOfAppQ": "Can I still use the rest of the app?",
+  "faqRestOfAppA": "Yes. Detoxo only steps in on the infinite reel/short feed. You can still message, search and post as normal — it blocks the bottomless part, not the whole app.",
+  "faqBreakQ": "How do I take a quick break?",
+  "faqBreakA": "Tap Pause on Today, pick 1 to 10 minutes and tap Start. Reels and websites stay unblocked until the timer ends, then blocking turns itself back on. App locks stay on.",
+  "@faqBreakA": {
+    "description": "Pause (planPause) and Start are button labels, Today is the first tab: use the same words as on screen."
+  },
+  "faqTurnOffQ": "How do I turn blocking off entirely?",
+  "faqTurnOffA": "Open Settings and switch off Blocking active. If you set a PIN, Detoxo asks for it first; then you wait a moment and slide to confirm.",
+  "@faqTurnOffA": {
+    "description": "Blocking active is the name of a switch in Settings: use the same words as on screen."
+  },
+  "faqCounterSeparateQ": "Is the reel counter separate from blocking?",
+  "faqCounterSeparateA": "Completely. It runs on its own and keeps tallying even when blocking is off, paused, or the app is one you didn’t block — so you always get an honest number.",
+  "faqCounterWhenQ": "When does a video actually count?",
+  "faqCounterWhenA": "Once you’ve stopped on it for about a second. Flicks, half-swipes and scrolling the comments are ignored, and the same reel never counts twice — so the number reflects the reels you actually saw.",
+  "faqCounterSkipsQ": "What does the counter skip?",
+  "faqCounterSkipsA": "It counts reels and shorts but deliberately skips regular feeds, Stories and statuses — those aren’t \"reels\".",
+  "@faqCounterSkipsA": {
+    "description": "Stories and statuses are parts of other apps (Instagram, WhatsApp)."
+  },
+  "faqCounterWhereQ": "Where can I see my count?",
+  "faqCounterWhereA": "Three ways: inside the app on Today and in Insights, on an optional floating bubble that hovers while you watch, and on an optional 2×2 home-screen widget. The bubble and widget work even when Detoxo is closed.",
+  "@faqCounterWhereA": {
+    "description": "Today and Insights are tab names. The bubble is a small floating circle with the count. 2×2 is the widget size."
+  },
+  "faqBubblePermissionQ": "Why does the floating bubble need a permission?",
+  "faqBubblePermissionA": "The bubble floats on top of other apps, which needs the Display over other apps permission. It is optional — skip it and counting still works everywhere; you just won’t see the bubble.",
+  "@faqBubblePermissionA": {
+    "description": "Display over other apps is an Android permission."
+  },
+  "faqWholeAppsQ": "Can I block whole apps and websites too?",
+  "faqWholeAppsA": "Yes. Beyond reels, you can build a blocklist of distracting apps and websites, including an optional built-in adult-content list.",
+  "faqWebBlockerQ": "How does the Web Blocker work?",
+  "@faqWebBlockerQ": {
+    "description": "Web Blocker is a feature name (featureWebBlocker)."
+  },
+  "faqWebBlockerA": "It reads your browser’s address bar (using the same Accessibility permission) and presses Back when you land on a blocked site — no VPN required.",
+  "@faqWebBlockerA": {
+    "description": "Back is the Android back button. VPN stays as it is."
+  },
+  "faqDailyLimitQ": "What is the daily limit?",
+  "@faqDailyLimitQ": {
+    "description": "The daily limit is a cap on reel time (featureDailyLimit)."
+  },
+  "faqDailyLimitA": "A cap on your reel time each day. Once today’s reel time reaches it, reel feeds stay blocked until midnight while the rest of each app keeps working. Change it in Settings → Daily limit.",
+  "@faqDailyLimitA": {
+    "description": "Settings → Daily limit is the path inside Detoxo: use the same words as on screen."
+  },
+  "faqWhyPinQ": "Why set a PIN?",
+  "faqWhyPinA": "A PIN stops you from disabling Detoxo or changing protected settings on impulse. You can unlock with fingerprint or face where supported, and too many wrong tries trigger a growing cooldown.",
+  "faqForgotPinQ": "I forgot my PIN — how do I get back in?",
+  "faqForgotPinA": "There is no reset, and that is deliberate. Your PIN never leaves your phone and there is no account behind it, so any code Detoxo could accept would be a bypass anyone holding your phone could use. If you are locked out for good, uninstall Detoxo and install it again — that clears the PIN along with your settings and counts. Turn off uninstall protection first if you enabled it (Android Settings → Security → Device admin apps).",
+  "@faqForgotPinA": {
+    "description": "Android Settings → Security → Device admin apps is a path in the phone settings: use the names Android shows."
+  },
+  "faqChangePinQ": "Can I change my PIN type or turn the lock off?",
+  "faqChangePinA": "Yes. Open Settings → PIN settings to change the PIN type, what it guards and biometrics. To turn the lock off, switch off PIN lock in Settings; Detoxo asks for your current PIN, then you wait a moment and slide to confirm.",
+  "@faqChangePinA": {
+    "description": "PIN settings and PIN lock are names on the Settings screen: use the same words."
+  },
+  "faqDataUploadQ": "Does Detoxo read or upload my data?",
+  "faqDataUploadA": "Your content stays on your phone — what you watch, browse and type never leaves it. Detoxo only sends anonymous, aggregated usage and crash data to Google Firebase so we can fix bugs and improve the app.",
+  "@faqDataUploadA": {
+    "description": "Google Firebase is a product name."
+  },
+  "faqCollectedQ": "What exactly is collected?",
+  "faqCollectedA": "Which screens you open, when you change plan or toggle protection, how often blocking fires by app category (e.g. \"YouTube\", never the exact video or URL), rough reel-count totals, crashes and performance — tied to a random on-device ID, not your name or an account.",
+  "faqSitesRecordedQ": "Are the sites or videos I block recorded?",
+  "faqSitesRecordedA": "No. When Detoxo bounces you off a site it records only that a block happened — never which site or video.",
+  "faqAdsQ": "Are there ads, ad tracking or data selling?",
+  "faqAdsA": "None. Detoxo has no ads, no ad tracking, and never sells your data.",
+  "faqIosQ": "Does Detoxo work on iPhone / iOS?",
+  "faqIosA": "No — Detoxo is Android-only, and this isn’t a temporary gap. The whole product relies on Android’s Accessibility Service to see a reel feed and press Back, which iOS deliberately doesn’t allow.",
+  "@faqIosA": {
+    "description": "Back is the Android back button. Accessibility Service is an Android term."
+  },
+  "faqSwitchStuckQ": "The Accessibility or \"Display over other apps\" switch won’t turn on",
+  "@faqSwitchStuckQ": {
+    "description": "A statement naming the problem, not a question. Accessibility and \"Display over other apps\" are Android settings: use the names Android shows."
+  },
+  "faqSwitchStuckA": "If Android showed \"Restricted setting\" or \"App was denied access\", that is Android protecting apps installed outside the Play Store — not a problem with Detoxo. Open Android Settings → Apps → Detoxo, tap the three-dot menu at the top right and choose \"Allow restricted settings\" (some phones list it at the bottom of App info instead), then come back and tap Grant. It is a one-time confirmation and unlocks every switch at once. Detoxo also offers a \"Fix this\" button once it notices a switch isn’t taking. Installing from the Play Store avoids this entirely.",
+  "@faqSwitchStuckA": {
+    "description": "\"Restricted setting\", \"App was denied access\", \"Allow restricted settings\", App info and Android Settings → Apps are texts shown by Android: use its wording in this language. Grant (commonGrant) and \"Fix this\" are Detoxo buttons."
+  },
+  "faqBatteryQ": "Will Detoxo drain my battery?",
+  "faqBatteryA": "The impact is small. Detoxo only reacts briefly when a screen changes, limits how often it checks each app, and caps work per check. There is no constant polling and nothing running in the cloud.",
+  "faqBlockingStoppedQ": "Blocking stopped working — what should I check?",
+  "faqBlockingStoppedA": "Make sure Accessibility is still on (Settings → Permissions) and that battery is unrestricted, then reopen Detoxo so it can re-enable protection. Detoxo notices a switched-off permission and invites you to turn it back on.",
+  "@faqBlockingStoppedA": {
+    "description": "Settings → Permissions is the path inside Detoxo."
+  },
+  "faqUninstallQ": "How do I uninstall Detoxo?",
+  "faqUninstallA": "Like any app — unless you turned on the optional Device Admin protection. If you did, first remove Detoxo as a device administrator (from its settings, or Android’s Security settings), then uninstall normally.",
+  "@faqUninstallA": {
+    "description": "Device Admin is an Android term."
+  },
+  "helpSectionGetHelp": "Get help",
+  "@helpSectionGetHelp": {
+    "description": "Section heading."
+  },
+  "helpSectionLearn": "Learn & share",
+  "@helpSectionLearn": {
+    "description": "Section heading."
+  },
+  "helpSectionLegal": "Legal",
+  "@helpSectionLegal": {
+    "description": "Section heading: privacy policy and terms."
+  },
+  "helpReportIssueHint": "Tell us about a bug or problem",
+  "@helpReportIssueHint": {
+    "description": "Under \"Report an issue\"."
+  },
+  "helpFaqHint": "Answers to common questions",
+  "@helpFaqHint": {
+    "description": "Under \"FAQ\"."
+  },
+  "helpTutorialsHint": "Replay the guided tours",
+  "@helpTutorialsHint": {
+    "description": "Under \"Feature tutorials\"."
+  },
+  "helpShareIdeaHint": "Suggest a feature or improvement",
+  "@helpShareIdeaHint": {
+    "description": "Under \"Share an idea\"."
+  },
+  "helpPrivacyHint": "How we handle your data",
+  "@helpPrivacyHint": {
+    "description": "Under \"Privacy Policy\"."
+  },
+  "helpTermsHint": "The terms for using Detoxo",
+  "@helpTermsHint": {
+    "description": "Under \"Terms & Conditions\"."
+  },
+  "tutorialSectionTours": "Guided tours",
+  "@tutorialSectionTours": {
+    "description": "Section heading. A tour points at parts of the screen one by one."
+  },
+  "tutorialTodayTour": "Today tour",
+  "@tutorialTodayTour": {
+    "description": "Row that replays the tour of the Today tab. Today is the tab's name."
+  },
+  "tutorialTodayTourHint": "Replay the walkthrough of Detoxo's features",
+  "@tutorialTodayTourHint": {
+    "description": "Under \"Today tour\"."
+  },
+  "tutorialFeedbackHint": "Shows where it sits in the top bar and turns it on",
+  "@tutorialFeedbackHint": {
+    "description": "Under \"Feedback button\": starts a short tour of that button."
+  },
+  "tutorialFeedbackBody": "Tap it any time to capture the screen, mark it up and send it to us.",
+  "@tutorialFeedbackBody": {
+    "description": "Tour card about the feedback button. Marking up is drawing on the screenshot."
+  },
+  "ideaIntro": "Tell us what would make Detoxo better. It goes straight to the team.",
+  "ideaSectionYourIdea": "Your idea",
+  "@ideaSectionYourIdea": {
+    "description": "Section heading over the text field."
+  },
+  "ideaFieldHint": "What would make Detoxo better?",
+  "@ideaFieldHint": {
+    "description": "Hint in the empty text field."
+  },
+  "ideaEveryIdeaHelps": "Every idea helps",
+  "@ideaEveryIdeaHelps": {
+    "description": "Under the empty text field, where the character count appears later."
+  },
+  "ideaCharacters": "{count, plural, one{{count} character} other{{count} characters}}",
+  "@ideaCharacters": {
+    "description": "Under the text field: the length of the text typed so far.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ideaSectionNudge": "Need a nudge?",
+  "@ideaSectionNudge": {
+    "description": "Section heading over buttons that start the sentence for the user. A nudge is a little help to begin."
+  },
+  "ideaPromptFeature": "A new feature",
+  "@ideaPromptFeature": {
+    "description": "Button: starts the idea with ideaStarterFeature."
+  },
+  "ideaStarterFeature": "I wish Detoxo could",
+  "@ideaStarterFeature": {
+    "description": "Start of a sentence put in the text field; the user types the rest after it. Word it so that the rest can follow."
+  },
+  "ideaPromptBlocking": "Better blocking",
+  "@ideaPromptBlocking": {
+    "description": "Button: starts the idea with ideaStarterBlocking."
+  },
+  "ideaStarterBlocking": "Blocking would be better if",
+  "@ideaStarterBlocking": {
+    "description": "Start of a sentence put in the text field; the user types the rest after it."
+  },
+  "ideaStarterCounter": "For the reel counter,",
+  "@ideaStarterCounter": {
+    "description": "Start of a sentence put in the text field; the user types the rest after it."
+  },
+  "ideaPromptBubble": "Bubble or widget",
+  "@ideaPromptBubble": {
+    "description": "Button: starts the idea with ideaStarterBubble. The bubble is the small floating reel count; the widget is on the home screen."
+  },
+  "ideaStarterBubble": "For the bubble / home widget,",
+  "@ideaStarterBubble": {
+    "description": "Start of a sentence put in the text field; the user types the rest after it."
+  },
+  "ideaSend": "Send idea",
+  "@ideaSend": {
+    "description": "Button."
+  },
+  "ideaOpensEmail": "Opens your email app, addressed to {email}.",
+  "@ideaOpensEmail": {
+    "description": "Under the Send button.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "ideaSent": "Your idea is on its way. Thank you.",
+  "@ideaSent": {
+    "description": "Message shown after sending."
+  },
+  "reportIssueBody": "Tap Report a bug to capture this screen, mark it up and send it to us with your device details.",
+  "@reportIssueBody": {
+    "description": "\"Report a bug\" is the button below (reportBug): use the same words. Marking up is drawing on the screenshot."
+  },
+  "reportBug": "Report a bug",
+  "@reportBug": {
+    "description": "Button."
+  },
+  "legalLoadFailed": "Couldn't load this page",
+  "legalLoadFailedHint": "Check your connection and try again.",
+  "@legalLoadFailedHint": {
+    "description": "Under \"Couldn't load this page\"."
+  },
+  "languageTitle": "Choose your language",
+  "@languageTitle": {
+    "description": "Title of the first screen of a new install, above the list of languages. The same words title the sheet in Settings."
+  },
+  "languageBody": "You can change it any time in Settings.",
+  "@languageBody": {
+    "description": "Under \"Choose your language\"."
+  },
+  "languageLabel": "Language",
+  "@languageLabel": {
+    "description": "Settings row that opens the list of languages."
+  },
+  "languageFollowPhone": "Same as phone",
+  "@languageFollowPhone": {
+    "description": "First row of the list in Settings: Detoxo uses the phone's own language. Also shown as the current choice."
+  },
+  "onbBack": "Back",
+  "@onbBack": {
+    "description": "Button: go to the previous step. Little space."
+  },
+  "onbStepOf": "Step {step} of {total}",
+  "@onbStepOf": {
+    "description": "Read aloud: how far the setup is.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbGetStarted": "Get started",
+  "@onbGetStarted": {
+    "description": "Button on the last step."
+  },
+  "onbWelcomeTitle": "Take your time back",
+  "@onbWelcomeTitle": {
+    "description": "Headline of the first screen. \"Your time\" as in hours of the day, not \"don't hurry\"."
+  },
+  "onbWelcomeBody": "Detoxo spots reels the moment they play and pulls you back out, right inside the apps you already use.",
+  "onbWelcomeNote": "Blocks the reels, not the app",
+  "onbDeal": "Here’s the deal",
+  "@onbDeal": {
+    "description": "Headline of the last step, above what the user signs up to."
+  },
+  "onbDealName": "Here’s the deal, {name}",
+  "@onbDealName": {
+    "description": "The same headline with the user's first name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onbFirstRule": "Your first rule",
+  "@onbFirstRule": {
+    "description": "Section heading, drawn in capitals."
+  },
+  "onbRuleBudget": "{time} of feed a day",
+  "@onbRuleBudget": {
+    "description": "\"30m of feed a day\". feed = endless short videos.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onbRuleBudgetDetail": "After that the feeds you picked stop opening until tomorrow.",
+  "onbRuleDaily": "Every day from {start} to {end}",
+  "@onbRuleDaily": {
+    "description": "Clock times: \"Every day from 10 PM to 7 AM\".",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "onbRuleWeekdays": "Weekdays from {start} to {end}",
+  "@onbRuleWeekdays": {
+    "description": "Clock times: \"Weekdays from 9 AM to 5 PM\". Monday to Friday.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "onbRuleHoursDetail": "The feeds you picked stop opening in these hours.",
+  "onbDailyCeiling": "Daily ceiling",
+  "@onbDailyCeiling": {
+    "description": "Section heading, drawn in capitals: the most reel time allowed per day."
+  },
+  "onbPerDay": "Per day",
+  "@onbPerDay": {
+    "description": "Very little space, drawn in capitals above a duration on a dial."
+  },
+  "onbDragToSet": "Drag to set",
+  "@onbDragToSet": {
+    "description": "Very little space. How to use the dial."
+  },
+  "onbFindingApps": "Finding your apps…",
+  "onbNothingTitle": "Nothing to protect yet",
+  "onbNothingBody": "None of the apps Detoxo guards are installed. Install one and it shows up here — or add feeds later from the blocklist.",
+  "onbAppsFailedTitle": "Could not read your apps",
+  "onbAppsFailedBody": "Detoxo could not read your installed apps. You can pick feeds later from the blocklist.",
+  "onbPickTitle": "What should Detoxo guard?",
+  "@onbPickTitle": {
+    "description": "Headline above the list of apps and feeds to block."
+  },
+  "onbPickBody": "Only the endless feeds — the rest of each app keeps working. Change this any time.",
+  "surveyTitle": "A few quick things",
+  "surveyPrivacy": "Stays on this device. Shapes your setup.",
+  "@surveyPrivacy": {
+    "description": "About the user's answers."
+  },
+  "surveyEditName": "Change your name",
+  "@surveyEditName": {
+    "description": "Read aloud: a button back to an answered question."
+  },
+  "surveyEditTime": "Change your daily time",
+  "@surveyEditTime": {
+    "description": "Read aloud: a button back to an answered question. Time spent on reels."
+  },
+  "surveyEditGoal": "Change what matters most",
+  "@surveyEditGoal": {
+    "description": "Read aloud: a button back to an answered question."
+  },
+  "surveyNamePrompt": "What should we call you?",
+  "surveyNameLabel": "Your first name",
+  "@surveyNameLabel": {
+    "description": "Label of a text field."
+  },
+  "surveyNameOptional": "Optional. You can skip this.",
+  "surveyNameHello": "Nice to meet you, {name}",
+  "@surveyNameHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyNameSkip": "Skip your name",
+  "@surveyNameSkip": {
+    "description": "Read aloud: the arrow button while the name is empty."
+  },
+  "surveyTimePrompt": "How long on reels a day?",
+  "surveyTimeHint": "Tap or drag the bars",
+  "surveyTimeUnsure": "No problem. Detoxo will measure it for you.",
+  "surveyDaysAYearOver": "{days}+ days a year on short videos",
+  "@surveyDaysAYearOver": {
+    "description": "\"106+ days a year\": at least that many whole days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "surveyDaysAYear": "≈ {days} days a year on short videos",
+  "@surveyDaysAYear": {
+    "description": "\"≈ 38 days a year\": about that many whole days. Always more than one.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "surveyHours": "{range} h",
+  "@surveyHours": {
+    "description": "In very large type: \"2–3 h\", \"<1 h\" or \"7+ h\". Use the usual short form of hours.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyADay": "a day",
+  "@surveyADay": {
+    "description": "Small, right after \"2–3 h\" in very large type."
+  },
+  "surveyNotSure": "Not sure",
+  "@surveyNotSure": {
+    "description": "Button, little space: the user does not know how long."
+  },
+  "surveyNotSet": "Not set",
+  "@surveyNotSet": {
+    "description": "Read aloud: no answer given yet."
+  },
+  "surveyHoursUnder1": "Under 1 hour a day",
+  "@surveyHoursUnder1": {
+    "description": "Read aloud."
+  },
+  "surveyHoursOver7": "Over 7 hours a day",
+  "@surveyHoursOver7": {
+    "description": "Read aloud."
+  },
+  "surveyHoursSpoken": "{from} to {to} hours a day",
+  "@surveyHoursSpoken": {
+    "description": "Read aloud: \"2 to 3 hours a day\".",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyGoalPrompt": "What matters most right now?",
+  "surveyGoalHint": "Pick one. You can change it later.",
+  "surveyGoalFocus": "Focus",
+  "@surveyGoalFocus": {
+    "description": "Answer to \"What matters most right now?\": concentration at work or study. Very little space: one short word."
+  },
+  "surveyGoalSleep": "Sleep",
+  "@surveyGoalSleep": {
+    "description": "Answer to \"What matters most right now?\". Very little space: one short word."
+  },
+  "surveyGoalPresence": "Presence",
+  "@surveyGoalPresence": {
+    "description": "Answer to \"What matters most right now?\": being there for the people around you. Very little space: one short word."
+  },
+  "surveyGoalMood": "Mood",
+  "@surveyGoalMood": {
+    "description": "Answer to \"What matters most right now?\": feeling better. Very little space: one short word."
+  },
+  "surveyPromiseBudget": "Starts you on {time} of reels a day",
+  "@surveyPromiseBudget": {
+    "description": "What the answer sets up: \"Starts you on 30m of reels a day\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyPromiseBedtime": "Sets up a bedtime rule from {time}",
+  "@surveyPromiseBedtime": {
+    "description": "What the answer sets up: \"… from 10 PM\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyPromiseFocus": "Sets up focus hours, weekdays {start}–{end}",
+  "@surveyPromiseFocus": {
+    "description": "What the answer sets up: \"… weekdays 9 AM–5 PM\".",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyAllSet": "You’re all set",
+  "surveyAllSetName": "You’re all set, {name}",
+  "@surveyAllSetName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "surveyPlanIntro": "Here’s how Detoxo starts",
+  "@surveyPlanIntro": {
+    "description": "Above a short list of what was set up."
+  },
+  "surveyPlanNoTime": "Add your daily time any time",
+  "@surveyPlanNoTime": {
+    "description": "Daily time = how long the user spends on reels."
+  },
+  "surveyPlanMeasure": "Detoxo will measure your daily time",
+  "surveyPlanTime": "Starting point: {range} h a day",
+  "@surveyPlanTime": {
+    "description": "\"Starting point: 2–3 h a day\".",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "permAccessibility": "Accessibility",
+  "@permAccessibility": {
+    "description": "Name of an Android permission: use Android's own word in this language."
+  },
+  "permAccessibilityWhy": "Lets Detoxo detect and block reels & shorts.",
+  "permOverlay": "Display over other apps",
+  "@permOverlay": {
+    "description": "Name of an Android permission: use Android's own words in this language."
+  },
+  "permOverlayWhy": "Shows the block / PIN screen over other apps.",
+  "permNotifications": "Notifications",
+  "@permNotifications": {
+    "description": "Name of an Android permission."
+  },
+  "permNotificationsWhy": "Alerts you if protection stops.",
+  "permUsageWhy": "Powers app usage limits.",
+  "@permUsageWhy": {
+    "description": "Why Detoxo asks for Usage access."
+  },
+  "permBattery": "Unrestricted battery",
+  "@permBattery": {
+    "description": "Name of an Android battery setting: use Android's own words in this language."
+  },
+  "permBatteryWhy": "Keeps the blocker alive in the background.",
+  "permDeviceAdmin": "Uninstall protection",
+  "@permDeviceAdmin": {
+    "description": "Name of a permission."
+  },
+  "permDeviceAdminWhy": "Optional uninstall protection.",
+  "permNotificationAccess": "Notification access",
+  "@permNotificationAccess": {
+    "description": "Name of an Android permission, different from Notifications: lets Detoxo silence other apps' notifications."
+  },
+  "permNotificationAccessWhy": "Silences notifications from apps you have locked.",
+  "permTitle": "Set up protection",
+  "@permTitle": {
+    "description": "Title of the screen that asks for the Android permissions."
+  },
+  "permRequired": "Required",
+  "@permRequired": {
+    "description": "Section heading, drawn in capitals."
+  },
+  "permRecommended": "Recommended",
+  "@permRecommended": {
+    "description": "Section heading, drawn in capitals."
+  },
+  "permReady": "Ready to block",
+  "@permReady": {
+    "description": "Every required permission is on."
+  },
+  "permAllow": "Allow access to block",
+  "@permAllow": {
+    "description": "Some required permission is still off: give access so that Detoxo can block."
+  },
+  "permPrivacy": "Screen content is checked on your phone and never stored or sent.",
+  "permGrant": "Grant {permission}",
+  "@permGrant": {
+    "description": "Button: \"Grant Accessibility\". permission is the permission's name.",
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "permFixThis": "Fix this",
+  "@permFixThis": {
+    "description": "Button: opens help for a permission Android refuses. Little space."
+  },
+  "permAccessibilityDisclosureTitle": "How Detoxo uses Accessibility",
+  "@permAccessibilityDisclosureTitle": {
+    "description": "Title of a policy disclosure. Accessibility is the permission's name."
+  },
+  "permAccessibilityDisclosure": "Detoxo uses the Accessibility Service to detect short-form video (reels, shorts) in your apps and block it so you can stay focused.\n\nIt reads on-screen content only to find and block distracting feeds. That check happens on your device, in the moment, and is thrown away immediately — Detoxo does not collect, store or transmit your screen content, messages or keystrokes.\n\nThe next screen is Android’s own. Find Detoxo in the list and turn it on.",
+  "@permAccessibilityDisclosure": {
+    "description": "A Google Play policy disclosure: translate exactly, add or drop nothing. Keep the empty lines between paragraphs."
+  },
+  "permNotificationDisclosureTitle": "How Detoxo uses Notification access",
+  "@permNotificationDisclosureTitle": {
+    "description": "Title of a policy disclosure. Notification access is the permission's name."
+  },
+  "permNotificationDisclosure": "Android gives this permission access to every notification on your device — there is no way to ask for only some apps.\n\nDetoxo reads two things: which app sent the notification, and whether the app marked it as a message, call or alarm. If it came from an app you have locked or scheduled, and it is not one of those, it is dismissed so it can’t pull you back.\n\nMessages and calls always come through, even from a blocked app. Nothing else is read — not the title, the text, the sender or the images — and nothing is stored, logged or sent anywhere.\n\nApps on your Protected list are never touched. You can turn this off any time in Settings, and Detoxo stops receiving notifications entirely.\n\nThe next screen is Android’s own. Find Detoxo in the list and turn it on.",
+  "@permNotificationDisclosure": {
+    "description": "A Google Play policy disclosure: translate exactly, add or drop nothing. Keep the empty lines between paragraphs."
+  },
+  "restrictedTitle": "Android is blocking this switch",
+  "restrictedBody": "Android locks a few switches for apps not from the Play Store. Allow them once:",
+  "@restrictedBody": {
+    "description": "Followed by four numbered steps."
+  },
+  "restrictedStep1": "Tap Open app info below.",
+  "@restrictedStep1": {
+    "description": "Step 1. \"Open app info\" is the button restrictedOpenInfo: use the same words."
+  },
+  "restrictedStep2": "Tap the ⋮ menu at the top right.",
+  "@restrictedStep2": {
+    "description": "Step 2. Keep the ⋮ sign."
+  },
+  "restrictedStep3": "Choose Allow restricted settings.",
+  "@restrictedStep3": {
+    "description": "Step 3. \"Allow restricted settings\" is an Android menu item: use Android's own words in this language."
+  },
+  "restrictedStep4": "Come back to Detoxo and tap Grant again.",
+  "@restrictedStep4": {
+    "description": "Step 4. \"Grant\" is the button commonGrant: use the same word."
+  },
+  "restrictedHint": "Not in the ⋮ menu? Some phones list it at the bottom of App info.",
+  "@restrictedHint": {
+    "description": "App info is an Android settings screen: use Android's own words in this language."
+  },
+  "restrictedOpenInfo": "Open app info",
+  "@restrictedOpenInfo": {
+    "description": "Button: opens Android's App info screen for Detoxo."
+  },
+  "pinLock": "PIN lock",
+  "@pinLock": {
+    "description": "Feature name: Detoxo asks for a PIN."
+  },
+  "pinType": "PIN type",
+  "@pinType": {
+    "description": "Section heading, row and sheet title."
+  },
+  "pinTypeNow": "Right now that is {pin}.",
+  "@pinTypeNow": {
+    "description": "Follows the line that explains a PIN made from the date or the time.",
+    "placeholders": {
+      "pin": {
+        "type": "String"
+      }
+    }
+  },
+  "pinYour": "Your PIN",
+  "@pinYour": {
+    "description": "Section heading."
+  },
+  "pinField": "PIN",
+  "@pinField": {
+    "description": "Label of a text field."
+  },
+  "pinFieldHint": "Enter 4–10 digits",
+  "@pinFieldHint": {
+    "description": "Hint in a text field."
+  },
+  "pinConfirm": "Confirm PIN",
+  "@pinConfirm": {
+    "description": "Label of a text field: type the PIN again."
+  },
+  "pinTooShort": "Use at least 4 digits",
+  "pinDiffer": "The two PINs differ",
+  "pinSaved": "PIN saved",
+  "pinProtect": "Protect",
+  "@pinProtect": {
+    "description": "Section heading over the switches for what the PIN guards."
+  },
+  "pinScopeApp": "Opening Detoxo",
+  "@pinScopeApp": {
+    "description": "A switch: ask for the PIN then."
+  },
+  "pinScopeAppHint": "Ask for the PIN at launch",
+  "pinScopeSettings": "Changing protected settings",
+  "@pinScopeSettings": {
+    "description": "A switch: ask for the PIN then."
+  },
+  "pinScopeSettingsHint": "Ask before disabling blocking, resetting data or changing the PIN",
+  "pinAutoLock": "Auto-lock",
+  "@pinAutoLock": {
+    "description": "Section heading and sheet title: when Detoxo locks again."
+  },
+  "pinRelock": "Re-lock after leaving Detoxo",
+  "pinHideScreen": "Hide screen in Recents",
+  "@pinHideScreen": {
+    "description": "Recents is Android's list of recently used apps."
+  },
+  "pinHideScreenHint": "Blanks the app preview and blocks screenshots",
+  "pinConvenience": "Convenience",
+  "@pinConvenience": {
+    "description": "Section heading over the fingerprint switch."
+  },
+  "pinBiometric": "Unlock with fingerprint or device credential",
+  "@pinBiometric": {
+    "description": "A switch, and the screen-reader text of the fingerprint key. The device credential is the phone's own PIN, pattern or password."
+  },
+  "pinBiometricHint": "Use fingerprint / face, or your device PIN, pattern or password",
+  "pinNoRecovery": "Detoxo can’t recover a forgotten PIN. Reinstalling clears it with all settings.",
+  "pinSave": "Save PIN",
+  "@pinSave": {
+    "description": "Button."
+  },
+  "pinOff": "Turn off PIN lock",
+  "@pinOff": {
+    "description": "Button."
+  },
+  "pinOffTitle": "Turn off PIN lock?",
+  "pinOffMessage": "Detoxo and its protected settings stop asking for a PIN.",
+  "pinOffDone": "PIN lock turned off",
+  "pinTypeNone": "None — no lock",
+  "pinTypeCustom": "Custom PIN",
+  "@pinTypeCustom": {
+    "description": "A PIN the user chooses."
+  },
+  "pinTypeDate": "Today's date",
+  "@pinTypeDate": {
+    "description": "The PIN is today's date."
+  },
+  "pinTypeTime": "Current time",
+  "@pinTypeTime": {
+    "description": "The PIN is the time right now."
+  },
+  "pinTypeUnsupported": "Unsupported",
+  "@pinTypeUnsupported": {
+    "description": "A kind of PIN this version does not know."
+  },
+  "pinTypeNoneHint": "Detoxo won't ask for a PIN — this is the default.",
+  "pinTypeCustomHint": "A PIN you choose (4–10 digits).",
+  "pinTypeDateHint": "Derived from the date (ddMMyyyy) — changes daily.",
+  "@pinTypeDateHint": {
+    "description": "Keep ddMMyyyy: day, month and year as digits."
+  },
+  "pinTypeTimeHint": "Derived from the clock (HHmm) — changes each minute.",
+  "@pinTypeTimeHint": {
+    "description": "Keep HHmm: hours and minutes as digits."
+  },
+  "pinAutoLockNever": "Never — only on relaunch",
+  "pinAutoLockNow": "Immediately",
+  "pinAutoLockSeconds": "{count, plural, one{After {count} second} other{After {count} seconds}}",
+  "@pinAutoLockSeconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinAutoLockMinutes": "{count, plural, one{After {count} minute} other{After {count} minutes}}",
+  "@pinAutoLockMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinAutoLockScreenOff": "When screen turns off",
+  "pinAutoLockNeverHint": "Ask again only when Detoxo restarts",
+  "pinAutoLockNowHint": "Ask every time you leave and come back",
+  "pinAutoLockScreenOffHint": "Stay unlocked while the screen stays on",
+  "pinAutoLockTimedHint": "Ask after this long away from Detoxo",
+  "@pinAutoLockTimedHint": {
+    "description": "Under \"After 15 seconds\"."
+  },
+  "pinEnterYour": "Enter your PIN",
+  "@pinEnterYour": {
+    "description": "Title."
+  },
+  "pinEnter": "Enter PIN",
+  "@pinEnter": {
+    "description": "Title."
+  },
+  "pinEnterApp": "Unlock Detoxo to continue",
+  "pinEnterSettings": "Confirm to change protected settings",
+  "pinEnterLockedApps": "Confirm to manage locked apps",
+  "pinEnterOther": "Confirm to continue",
+  "pinIncorrect": "Incorrect PIN",
+  "pinLockedOut": "Too many attempts. Try again in {time}",
+  "@pinLockedOut": {
+    "description": "time is a countdown such as 4:59.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pinLockedOutA11y": "Too many attempts. Try again at {time}",
+  "@pinLockedOutA11y": {
+    "description": "Read aloud. time is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pinLockedOutTomorrowA11y": "Too many attempts. Try again tomorrow at {time}",
+  "@pinLockedOutTomorrowA11y": {
+    "description": "Read aloud. time is a clock time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "pinDigitsA11y": "{count} of {total} digits entered",
+  "@pinDigitsA11y": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pinForgot": "Forgot PIN?",
+  "@pinForgot": {
+    "description": "Button."
+  },
+  "pinForgotTitle": "Forgot your PIN?",
+  "pinForgotBody": "Detoxo can’t unlock it for you: the PIN never leaves this phone. Reinstalling Detoxo clears it along with all your settings.",
+  "pinForgotAdmin": "Turned on uninstall protection? Switch it off first in Android’s Settings → Security → Device admin apps.",
+  "@pinForgotAdmin": {
+    "description": "The last three are Android's own menu names."
+  },
+  "pinPromptTitle": "Authentication required",
+  "@pinPromptTitle": {
+    "description": "Title of Android's fingerprint prompt. At most 60 characters."
+  },
+  "pinPromptHint": "Verify identity",
+  "@pinPromptHint": {
+    "description": "Under the title of Android's fingerprint prompt. At most 60 characters."
+  },
+  "pinPromptReason": "Unlock Detoxo",
+  "@pinPromptReason": {
+    "description": "The reason given on Android's fingerprint prompt. At most 60 characters."
+  },
+  "protectedIntro": "Detoxo never reads, counts, blocks or interrupts these apps. It pauses while you use them.",
+  "protectedSearchHint": "Search protected apps",
+  "@protectedSearchHint": {
+    "description": "Hint in the search field."
+  },
+  "protectedYourApps": "Your apps",
+  "@protectedYourApps": {
+    "description": "Section heading: the apps the user added."
+  },
+  "protectedLoadFailed": "Could not load protected apps",
+  "protectedRemove": "Remove {app}",
+  "@protectedRemove": {
+    "description": "Read aloud by the screen reader: button that takes the app off the list.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "protectedPickerTitle": "Protect an app",
+  "@protectedPickerTitle": {
+    "description": "Title of the sheet where the user picks apps."
+  },
+  "protectedPickerBlocked": "Blocked",
+  "@protectedPickerBlocked": {
+    "description": "Little space. Why an app cannot be picked: the App Blocker already blocks it."
+  },
+  "protectedAddedApp": "Protected {app}",
+  "@protectedAddedApp": {
+    "description": "Message after adding one app: it is now protected.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "protectedAddedApps": "{count, plural, one{Protected {count} app} other{Protected {count} apps}}",
+  "@protectedAddedApps": {
+    "description": "Message after adding several apps: they are now protected.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "protectedAddedSome": "Protected {added} of {total} apps",
+  "@protectedAddedSome": {
+    "description": "Message when only some of the picked apps could be added: \"Protected 2 of 3 apps\". total is 2 or more.",
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "protectedAlreadyAuto": "Already protected automatically.",
+  "@protectedAlreadyAuto": {
+    "description": "Message when nothing was added."
+  },
+  "protectedAlready": "Already protected.",
+  "@protectedAlready": {
+    "description": "Message when nothing was added."
+  },
+  "protectedCategoryBanking": "Banking",
+  "@protectedCategoryBanking": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryPayments": "Payments",
+  "@protectedCategoryPayments": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryGovernment": "Government",
+  "@protectedCategoryGovernment": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryIdentity": "Identity",
+  "@protectedCategoryIdentity": {
+    "description": "Kind of app, under its name: identity documents such as Aadhaar."
+  },
+  "protectedCategoryPasswordManager": "Password manager",
+  "@protectedCategoryPasswordManager": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryAuthentication": "Authentication",
+  "@protectedCategoryAuthentication": {
+    "description": "Kind of app, under its name: login codes."
+  },
+  "protectedCategoryHealthcare": "Healthcare",
+  "@protectedCategoryHealthcare": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryInsurance": "Insurance",
+  "@protectedCategoryInsurance": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryInvestment": "Investment",
+  "@protectedCategoryInvestment": {
+    "description": "Kind of app, under its name."
+  },
+  "protectedCategoryPersonalData": "Personal data",
+  "@protectedCategoryPersonalData": {
+    "description": "Kind of app, under its name."
   },
   "ruleKindSchedule": "Schedule",
   "@ruleKindSchedule": {
@@ -1575,6 +3718,551 @@
       }
     }
   },
+  "rulesInfo": "Schedules block their targets during the hours you pick. Daily limits block once today's budget is spent, until midnight. A Pause lifts rules the way it lifts reel blocking — unless a rule is marked Strict or Locked. App Blocker locks always stay on.",
+  "@rulesInfo": {
+    "description": "Help text behind the info button. Pause, Strict, Locked and App Blocker are names used in the app: word them as ruleStrict, ruleLocked and featureAppBlocker are."
+  },
+  "rulesNew": "New rule",
+  "@rulesNew": {
+    "description": "Button, and the title of the sheet it opens."
+  },
+  "rulesYours": "Your rules",
+  "@rulesYours": {
+    "description": "Section heading."
+  },
+  "rulesEmptyTitle": "No rules yet",
+  "rulesEmptyBody": "Block apps on a schedule, or cap how long and how often you use them each day.",
+  "rulesPresets": "Start from a preset",
+  "@rulesPresets": {
+    "description": "Section heading above ready-made rules."
+  },
+  "ruleKindScheduleHint": "Block apps, sites or reel feeds during set hours",
+  "@ruleKindScheduleHint": {
+    "description": "Under \"Schedule\" when choosing a kind of rule."
+  },
+  "ruleKindTimeLimitHint": "A daily budget of minutes, then blocked until midnight",
+  "@ruleKindTimeLimitHint": {
+    "description": "Under \"Daily time limit\" when choosing a kind of rule."
+  },
+  "ruleKindOpenLimitHint": "A number of opens a day, then blocked until midnight",
+  "@ruleKindOpenLimitHint": {
+    "description": "Under \"Open limit\" when choosing a kind of rule."
+  },
+  "ruleEnable": "Enable {name}",
+  "@ruleEnable": {
+    "description": "Read aloud by the screen reader for a rule's switch. name is the rule's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleTurnedOff": "{name} off",
+  "@ruleTurnedOff": {
+    "description": "Toast: the rule with this name was switched off. Opposite of \"{name} on\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleUsageNeeded": "Usage access needed",
+  "@ruleUsageNeeded": {
+    "description": "Little space. Usage access is an Android permission."
+  },
+  "ruleReelLimit": "Daily reel limit",
+  "@ruleReelLimit": {
+    "description": "Section heading: the daily limit on reel time."
+  },
+  "ruleReelLimitTitle": "Reels · {time} a day",
+  "@ruleReelLimitTitle": {
+    "description": "\"Reels · 30m a day\": the daily limit on reel time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleReelLimitOn": "Blocks every reel feed at the limit, until midnight",
+  "ruleReelLimitOff": "Reel counter is off, so the limit can’t be enforced",
+  "@ruleReelLimitOff": {
+    "description": "Reel counter is a feature name."
+  },
+  "ruleEditTitle": "Edit rule",
+  "@ruleEditTitle": {
+    "description": "Screen title."
+  },
+  "ruleNewSchedule": "New schedule",
+  "@ruleNewSchedule": {
+    "description": "Screen title: creating a rule that blocks between set hours."
+  },
+  "ruleNewTimeLimit": "New daily time limit",
+  "@ruleNewTimeLimit": {
+    "description": "Screen title: creating a rule with a daily budget of minutes."
+  },
+  "ruleNewOpenLimit": "New open limit",
+  "@ruleNewOpenLimit": {
+    "description": "Screen title: creating a rule that limits how many times a day an app is opened."
+  },
+  "ruleDefaultTimeLimit": "Time limit",
+  "@ruleDefaultTimeLimit": {
+    "description": "The name a daily time limit rule gets when the user types none."
+  },
+  "ruleName": "Name",
+  "@ruleName": {
+    "description": "Label of the text field for the rule's name."
+  },
+  "ruleTimeLimitHint": "Once the budget is spent, the apps block until midnight.",
+  "ruleOpenLimitHint": "After that many launches, the apps block until midnight.",
+  "ruleOpensSpoken": "{count, plural, one{{count} open} other{{count} opens}}",
+  "@ruleOpensSpoken": {
+    "description": "Read aloud by the screen reader on a slider: how many times a day an app may be opened.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleSectionBlock": "Block",
+  "@ruleSectionBlock": {
+    "description": "Section heading: what this rule blocks."
+  },
+  "ruleApps": "Apps",
+  "ruleReelFeeds": "Reel feeds",
+  "@ruleReelFeeds": {
+    "description": "A reel feed is one app's short-video section, such as Instagram Reels."
+  },
+  "ruleNoneSelected": "None selected",
+  "@ruleNoneSelected": {
+    "description": "Under Apps, Reel feeds or Websites: nothing picked yet."
+  },
+  "ruleLimitsHint": "Limits count app time from Android usage access, so they apply to apps and categories.",
+  "@ruleLimitsHint": {
+    "description": "Usage access is an Android permission."
+  },
+  "ruleCategories": "Categories",
+  "@ruleCategories": {
+    "description": "Section heading: kinds of apps, such as Social or Games."
+  },
+  "ruleAllDistracting": "All distracting",
+  "@ruleAllDistracting": {
+    "description": "Chip with little space: picks every distracting category at once."
+  },
+  "ruleAllDistractingSpoken": "All distracting categories",
+  "@ruleAllDistractingSpoken": {
+    "description": "Read aloud by the screen reader for the chip \"All distracting\"."
+  },
+  "ruleSectionCommitment": "Commitment",
+  "@ruleSectionCommitment": {
+    "description": "Section heading: how hard the rule is to get around (Strict, Lock)."
+  },
+  "ruleSaveChanges": "Save changes",
+  "@ruleSaveChanges": {
+    "description": "Button."
+  },
+  "ruleSave": "Save rule",
+  "@ruleSave": {
+    "description": "Button."
+  },
+  "ruleDelete": "Delete rule",
+  "@ruleDelete": {
+    "description": "Button."
+  },
+  "ruleSectionWhen": "When",
+  "@ruleSectionWhen": {
+    "description": "Section heading: the days and hours of a schedule."
+  },
+  "ruleDayMonday": "Monday",
+  "@ruleDayMonday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDayTuesday": "Tuesday",
+  "@ruleDayTuesday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDayWednesday": "Wednesday",
+  "@ruleDayWednesday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDayThursday": "Thursday",
+  "@ruleDayThursday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDayFriday": "Friday",
+  "@ruleDayFriday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDaySaturday": "Saturday",
+  "@ruleDaySaturday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleDaySunday": "Sunday",
+  "@ruleDaySunday": {
+    "description": "Full weekday name, read aloud by the screen reader."
+  },
+  "ruleStarts": "Starts",
+  "@ruleStarts": {
+    "description": "Row title; the time a schedule starts is shown under it."
+  },
+  "ruleEnds": "Ends",
+  "@ruleEnds": {
+    "description": "Row title; the time a schedule ends is shown under it."
+  },
+  "ruleOvernightHint": "Ends the next morning — the whole night counts as the start day.",
+  "ruleSectionBudget": "Daily budget",
+  "@ruleSectionBudget": {
+    "description": "Section heading: minutes or opens allowed per day."
+  },
+  "rulePickStart": "Blocking starts",
+  "@rulePickStart": {
+    "description": "Title of the clock used to pick the start time."
+  },
+  "rulePickEnd": "Blocking ends",
+  "@rulePickEnd": {
+    "description": "Title of the clock used to pick the end time."
+  },
+  "ruleChooseApps": "Choose apps",
+  "@ruleChooseApps": {
+    "description": "Title of a list of installed apps."
+  },
+  "ruleAddApps": "Add",
+  "@ruleAddApps": {
+    "description": "Button: adds the apps ticked in the list."
+  },
+  "ruleStrictHint": "A Pause won't lift this rule",
+  "@ruleStrictHint": {
+    "description": "Under \"Strict\". Pause is the mode that starts a timed break."
+  },
+  "ruleLockTitle": "Lock this rule",
+  "@ruleLockTitle": {
+    "description": "Switch."
+  },
+  "ruleLockPending": "Takes effect when you save.",
+  "ruleLockHint": "No off switch. Lifting it costs an override.",
+  "@ruleLockHint": {
+    "description": "An override is a rare, rationed way to pause a locked rule."
+  },
+  "ruleLockConfirmTitle": "Lock this rule?",
+  "ruleLockConfirmBody": "A locked rule has no off switch and can’t be deleted. An override lifts it for up to an hour, twice a week. Reset app data is the only way to remove it.",
+  "@ruleLockConfirmBody": {
+    "description": "An override is a rare, rationed way to pause a locked rule. Reset app data is an item in Settings."
+  },
+  "ruleLockConfirm": "Lock it",
+  "@ruleLockConfirm": {
+    "description": "Button."
+  },
+  "ruleCoverDistracting": "Cover every distracting app",
+  "@ruleCoverDistracting": {
+    "description": "Switch: the locked rule blocks all distracting apps."
+  },
+  "ruleCoverDistractingHint": "Keeps holding as new ones are installed",
+  "@ruleCoverDistractingHint": {
+    "description": "Under \"Cover every distracting app\"."
+  },
+  "ruleStrictNote": "Strict rules keep blocking apps, reel feeds and websites even during a Pause.",
+  "@ruleStrictNote": {
+    "description": "Pause is the mode that starts a timed break."
+  },
+  "ruleLockedNote": "Locked: no off switch, no delete, and a Pause doesn’t lift it. Widen it any time; an override gets you through.",
+  "@ruleLockedNote": {
+    "description": "Widen: add more apps to it."
+  },
+  "ruleLockingNote": "Saving locks this rule. After that the only way in is an override.",
+  "ruleSaved": "Rule saved.",
+  "@ruleSaved": {
+    "description": "Toast."
+  },
+  "ruleCreated": "Rule created.",
+  "@ruleCreated": {
+    "description": "Toast."
+  },
+  "ruleDeleteTitle": "Delete {name}?",
+  "@ruleDeleteTitle": {
+    "description": "name is the rule's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleDeleteBody": "Its apps and sites unblock right away.",
+  "ruleDeleteSlide": "Slide to delete",
+  "@ruleDeleteSlide": {
+    "description": "On a slider the user drags to confirm."
+  },
+  "ruleDeleteCancel": "Keep the rule",
+  "@ruleDeleteCancel": {
+    "description": "Button: cancel deleting."
+  },
+  "ruleDeleted": "{name} deleted",
+  "@ruleDeleted": {
+    "description": "Toast. name is the rule's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNoFeedsTitle": "No reel feeds found",
+  "ruleNoFeedsBody": "Install a supported app to pick its feed.",
+  "categoryShortForm": "Short-form video",
+  "@categoryShortForm": {
+    "description": "A kind of app: Instagram, TikTok…"
+  },
+  "categorySocial": "Social",
+  "@categorySocial": {
+    "description": "A kind of app: social media."
+  },
+  "categoryStreaming": "Video streaming",
+  "@categoryStreaming": {
+    "description": "A kind of app: Netflix, Prime Video…"
+  },
+  "categoryGames": "Games",
+  "@categoryGames": {
+    "description": "A kind of app."
+  },
+  "categoryNews": "News",
+  "@categoryNews": {
+    "description": "A kind of app."
+  },
+  "categoryMessaging": "Messaging",
+  "@categoryMessaging": {
+    "description": "A kind of app: chat apps."
+  },
+  "categoryBrowsers": "Browsers",
+  "@categoryBrowsers": {
+    "description": "A kind of app: web browsers. Also a section heading."
+  },
+  "categoryTools": "Tools",
+  "@categoryTools": {
+    "description": "A kind of app: small utilities."
+  },
+  "categoryProductivity": "Productivity",
+  "@categoryProductivity": {
+    "description": "A kind of app: work apps."
+  },
+  "categoryEducation": "Education",
+  "@categoryEducation": {
+    "description": "A kind of app."
+  },
+  "settingsDailyLimitHint": "Cap your reel time per day",
+  "settingsBlockingActive": "Blocking active",
+  "@settingsBlockingActive": {
+    "description": "A switch that turns all blocking on or off."
+  },
+  "settingsBlockingActiveHint": "Master switch for all detection",
+  "@settingsBlockingActiveHint": {
+    "description": "Detection: finding reels, apps and sites to block."
+  },
+  "settingsVibrate": "Vibrate on block",
+  "@settingsVibrate": {
+    "description": "A switch: the phone buzzes when something is blocked."
+  },
+  "settingsVibrateHint": "Haptic buzz each time a reel is blocked",
+  "settingsNudge": "Soft nudge",
+  "@settingsNudge": {
+    "description": "Feature name: a small card over an app, gently telling how long it has been open."
+  },
+  "settingsNudgeHint": "A card that says how long you’ve been in a distracting app. Nothing is blocked.",
+  "settingsNudgeMissing": "No cards can appear until you allow it",
+  "@settingsNudgeMissing": {
+    "description": "Under \"Soft nudge\", while an Android permission is missing."
+  },
+  "settingsNudgeEvery": "Nudge me every",
+  "@settingsNudgeEvery": {
+    "description": "Row and sheet title; the choices under it are times such as \"15m\"."
+  },
+  "settingsNudgeSummary": "{time} · up to {count} per app a day",
+  "@settingsNudgeSummary": {
+    "description": "Under \"Nudge me every\": \"15m · up to 4 per app a day\". count is the number of nudges.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsNudgePerVisit": "Counted from opening the app, not across the day",
+  "@settingsNudgePerVisit": {
+    "description": "About the time before a nudge shows."
+  },
+  "settingsNudgeCap": "Most nudges per app, per day",
+  "@settingsNudgeCap": {
+    "description": "Section heading over the choices 2, 4, 6 and 10."
+  },
+  "settingsNudgeCapA11y": "{count, plural, one{{count} nudge per app per day} other{{count} nudges per app per day}}",
+  "@settingsNudgeCapA11y": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Section heading."
+  },
+  "settingsProtectedAppsHint": "Banking & sensitive apps Detoxo completely ignores",
+  "settingsSilence": "Notification silence",
+  "@settingsSilence": {
+    "description": "Feature name: hides the notifications of blocked apps."
+  },
+  "settingsSilenceHint": "Mute apps while they’re blocked",
+  "@settingsSilenceHint": {
+    "description": "Mutes their notifications."
+  },
+  "settingsSilenceMissing": "Nothing is muted until you allow it",
+  "@settingsSilenceMissing": {
+    "description": "Under \"Notification silence\", while an Android permission is missing."
+  },
+  "settingsSecurity": "Security",
+  "@settingsSecurity": {
+    "description": "Section heading."
+  },
+  "settingsPin": "PIN settings",
+  "settingsPinHint": "Type, auto-lock & biometrics",
+  "@settingsPinHint": {
+    "description": "Under \"PIN settings\". Type is the kind of PIN."
+  },
+  "settingsPinOnCustom": "On · Custom PIN",
+  "@settingsPinOnCustom": {
+    "description": "The PIN lock is on, with a PIN the user chose. Little space."
+  },
+  "settingsPinOnDate": "On · Date PIN",
+  "@settingsPinOnDate": {
+    "description": "The PIN lock is on; the PIN is today's date. Little space."
+  },
+  "settingsPinOnTime": "On · Time PIN",
+  "@settingsPinOnTime": {
+    "description": "The PIN lock is on; the PIN is the current time. Little space."
+  },
+  "settingsPinOnUnknown": "On · Unknown PIN",
+  "@settingsPinOnUnknown": {
+    "description": "The PIN lock is on, with a kind of PIN this version does not know."
+  },
+  "settingsGeneral": "General",
+  "@settingsGeneral": {
+    "description": "Section heading."
+  },
+  "settingsAppearanceHint": "Theme and reel counter",
+  "@settingsAppearanceHint": {
+    "description": "Under \"Appearance\"."
+  },
+  "settingsAllowances": "Allowances",
+  "@settingsAllowances": {
+    "description": "Row: how many times a day one app, feed or site may be freed for a few minutes."
+  },
+  "settingsAllowancesTitle": "Allowances a day",
+  "@settingsAllowancesTitle": {
+    "description": "Sheet title."
+  },
+  "settingsAllowancesUnlimited": "Unlimited",
+  "settingsAllowancesADay": "{count, plural, one{{count} a day} other{{count} a day}}",
+  "@settingsAllowancesADay": {
+    "description": "Number of allowances: \"3 a day\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsAllowancesNote": "How often you can free one app, feed or site for a few minutes before tomorrow.",
+  "settingsOffTitle": "Turn off blocking?",
+  "settingsOffMessage": "Reels, apps and sites stay unblocked until you turn it back on.",
+  "settingsOffCancel": "Keep blocking",
+  "@settingsOffCancel": {
+    "description": "Button: do not turn blocking off."
+  },
+  "settingsReset": "Reset app data",
+  "@settingsReset": {
+    "description": "Button."
+  },
+  "settingsResetTitle": "Reset app data?",
+  "settingsResetMessage": "Settings, blocklists, limits and your PIN are erased, and setup starts again.",
+  "settingsResetSlide": "Slide to reset",
+  "@settingsResetSlide": {
+    "description": "On a slider the user drags to confirm."
+  },
+  "settingsResetCancel": "Keep my data",
+  "@settingsResetCancel": {
+    "description": "Button: do not reset."
+  },
+  "settingsUpToDate": "You're on the latest version",
+  "settingsUpdateCheck": "Tap to check for updates",
+  "settingsUpdateVersion": "Version {version} is available",
+  "@settingsUpdateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUpdateNew": "A new version is available",
+  "settingsUpdate": "Update",
+  "@settingsUpdate": {
+    "description": "Button: opens the app store."
+  },
+  "settingsPermissions": "Permissions",
+  "@settingsPermissions": {
+    "description": "Row and sheet title: the Android permissions Detoxo uses."
+  },
+  "settingsPermissionsHint": "Accessibility, overlay, notifications & more",
+  "@settingsPermissionsHint": {
+    "description": "Under \"Permissions\"; the first three are Android permissions."
+  },
+  "settingsPermissionsAll": "All set",
+  "@settingsPermissionsAll": {
+    "description": "Little space: every needed permission is on."
+  },
+  "settingsPermissionsOn": "{count} of {total} on",
+  "@settingsPermissionsOn": {
+    "description": "Little space: permissions that are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsPermissionsNone": "No permissions to manage.",
+  "blockMode": "When a reel is detected",
+  "@blockMode": {
+    "description": "Row and sheet title; the choices under it say what Detoxo does."
+  },
+  "blockModePressBack": "Press back",
+  "@blockModePressBack": {
+    "description": "Detoxo presses Android's Back for the user."
+  },
+  "blockModePressBackHint": "Exits the reel (recommended)",
+  "blockModeScreenHint": "Exits the reel and shows a full-screen wall with a way back",
+  "@blockModeScreenHint": {
+    "description": "The wall is Detoxo's block screen."
+  },
+  "blockModeScreenMissing": "No block screen can appear until you allow it",
+  "@blockModeScreenMissing": {
+    "description": "Shown while an Android permission is missing."
+  },
+  "blockModeClose": "Close the app",
+  "blockModeCloseHint": "Closes the app",
+  "blockModeLock": "Lock app",
+  "@blockModeLock": {
+    "description": "Name of a choice: the app opens only with the PIN."
+  },
+  "blockModeLockHint": "Locks the app behind your PIN, like an app locker",
+  "blockModePinTitle": "Set a PIN first",
+  "blockModePinMessage": "Lock app hides the reel behind your PIN, like an app locker. Set up a PIN to use this mode.",
+  "@blockModePinMessage": {
+    "description": "\"Lock app\" is the name of the choice: word it as in blockModeLock."
+  },
+  "blockModePinAction": "Set up PIN",
+  "@blockModePinAction": {
+    "description": "Button."
+  },
   "todayReelsAllowed": "Reels allowed",
   "@todayReelsAllowed": {
     "description": "Reels may be watched for now, during a break or an unblock."
@@ -1604,7 +4292,7 @@
   "todayCountingOff": "Counting is off",
   "todayToday": "Today",
   "@todayToday": {
-    "description": "Above today's reel time."
+    "description": "Above today's reel time. Also the name of the first tab at the bottom of the screen."
   },
   "todayNoLimit": "No daily limit",
   "todayOverLimit": "{over} over your {limit} limit",
@@ -1683,6 +4371,233 @@
       }
     }
   },
+  "todayOneReelUnblocked": "One reel unblocked",
+  "@todayOneReelUnblocked": {
+    "description": "A short message after picking the One Reel mode."
+  },
+  "todayBlockers": "Blockers",
+  "@todayBlockers": {
+    "description": "Section heading above the App Blocker and the Web Blocker."
+  },
+  "todayProtectionOn": "Protection on",
+  "@todayProtectionOn": {
+    "description": "Little space. No site is listed, but a web protection such as \"Block adult content\" is on."
+  },
+  "overrideTitle": "Lift this rule for a while",
+  "@overrideTitle": {
+    "description": "Row that pauses a locked rule."
+  },
+  "overrideNotBlockingNow": "Not blocking right now",
+  "@overrideNotBlockingNow": {
+    "description": "Under \"Lift this rule for a while\": the rule is not running, so there is nothing to lift."
+  },
+  "overrideNoneLeft": "None left",
+  "@overrideNoneLeft": {
+    "description": "No overrides left. Under \"Lift this rule for a while\"."
+  },
+  "overridesLeftToday": "{count, plural, one{{count} override left today} other{{count} overrides left today}}",
+  "@overridesLeftToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overridesLeftWeek": "{count, plural, one{{count} override left this week} other{{count} overrides left this week}}",
+  "@overridesLeftWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overridesNoneToday": "No overrides left today",
+  "overridesNoneWeek": "No overrides left this week",
+  "overridesYouHaveToday": "{count, plural, one{You have {count} override left today.} other{You have {count} overrides left today.}}",
+  "@overridesYouHaveToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overridesYouHaveWeek": "{count, plural, one{You have {count} override left this week.} other{You have {count} overrides left this week.}}",
+  "@overridesYouHaveWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overrideWhyTitle": "Why do you need {name} now?",
+  "@overrideWhyTitle": {
+    "description": "Title above a list of reasons. name is the rule being lifted.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "overrideReasonSick": "Feeling unwell",
+  "@overrideReasonSick": {
+    "description": "A reason for lifting a locked rule."
+  },
+  "overrideReasonMedical": "Medical appointment",
+  "@overrideReasonMedical": {
+    "description": "A reason for lifting a locked rule."
+  },
+  "overrideReasonFamily": "Family",
+  "@overrideReasonFamily": {
+    "description": "A reason for lifting a locked rule."
+  },
+  "overrideReasonSchedule": "My schedule changed",
+  "@overrideReasonSchedule": {
+    "description": "A reason for lifting a locked rule."
+  },
+  "overrideReasonWrong": "I set this rule up wrong",
+  "@overrideReasonWrong": {
+    "description": "A reason for lifting a locked rule."
+  },
+  "overrideReasonOther": "Something else",
+  "@overrideReasonOther": {
+    "description": "A reason for lifting a locked rule: none of the above."
+  },
+  "overrideLiftTitle": "Lift {name} for a while?",
+  "@overrideLiftTitle": {
+    "description": "name is the rule's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "overrideLiftSlide": "Slide to lift",
+  "@overrideLiftSlide": {
+    "description": "On a slider the user drags to confirm: pauses a locked rule."
+  },
+  "overrideLiftCancel": "Keep it locked",
+  "@overrideLiftCancel": {
+    "description": "Button: do not lift the rule."
+  },
+  "overrideLifted": "{name} lifted for {minutes} min",
+  "@overrideLifted": {
+    "description": "Toast. name is the rule's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockTitle": "Unblock {name}?",
+  "@unblockTitle": {
+    "description": "name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockTitleFeed": "Unblock this feed?",
+  "@unblockTitleFeed": {
+    "description": "A feed is one app's short-video section, such as Instagram Reels."
+  },
+  "unblockTitleApp": "Unblock this app?",
+  "unblockMessage": "It gets blocked again when the time is up.",
+  "unblockCancel": "Keep it blocked",
+  "@unblockCancel": {
+    "description": "Button: do not unblock."
+  },
+  "unblockAllowancesLeft": "{count, plural, one{{count} allowance left in this period.} other{{count} allowances left in this period.}}",
+  "@unblockAllowancesLeft": {
+    "description": "An allowance is one use of \"unblock for a few minutes\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockedFor": "Unblocked for {minutes} min",
+  "@unblockedFor": {
+    "description": "Toast.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockedNameFor": "{name} unblocked for {minutes} min",
+  "@unblockedNameFor": {
+    "description": "Toast. name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unblockedName": "{name} unblocked",
+  "@unblockedName": {
+    "description": "Toast: no longer blocked. name is an app, a website or a reel feed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unblockBlockNow": "Block now",
+  "@unblockBlockNow": {
+    "description": "Button: end the unblock at once."
+  },
+  "unblockBlockNameNow": "Block {name} now",
+  "@unblockBlockNameNow": {
+    "description": "Read aloud by the screen reader for the button \"Block now\". name is an app, a website or a reel feed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsBlockName": "Block {name}",
+  "@limitsBlockName": {
+    "description": "Read aloud by the screen reader for a button or a switch. name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsAllowName": "Allow {name} for a while",
+  "@limitsAllowName": {
+    "description": "Read aloud by the screen reader for a button. name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsRemoveName": "Remove {name}",
+  "@limitsRemoveName": {
+    "description": "Read aloud by the screen reader for a button: take it off the list. name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "limitsRemovedName": "{name} removed",
+  "@limitsRemovedName": {
+    "description": "Toast: taken off the list. name is an app or a website.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "webDomainInvalid": "Enter a valid domain like youtube.com",
   "webDomainDuplicate": "{site} is already blocked",
   "@webDomainDuplicate": {
@@ -1693,5 +4608,182 @@
       }
     }
   },
-  "webLoadFailed": "Couldn't open your blocklist"
+  "webLoadFailed": "Couldn't open your blocklist",
+  "webInfo": "Detoxo reads the address bar and backs you out of blocked sites. Tap a popular site, add your own, or open Protection.",
+  "@webInfo": {
+    "description": "Help text behind the info button. Protection is a screen of the Web Blocker (see webProtection)."
+  },
+  "webPopular": "Popular sites",
+  "@webPopular": {
+    "description": "Section heading."
+  },
+  "webBlocklist": "Your blocklist",
+  "@webBlocklist": {
+    "description": "Section heading: the websites the user blocks."
+  },
+  "webAddTitle": "Block a website",
+  "@webAddTitle": {
+    "description": "Title of a sheet."
+  },
+  "webEditTitle": "Edit website",
+  "@webEditTitle": {
+    "description": "Title of a sheet."
+  },
+  "webBlocked": "Blocked {site}",
+  "@webBlocked": {
+    "description": "Toast: this website is now blocked.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webUpdated": "Updated to {site}",
+  "@webUpdated": {
+    "description": "Toast: the entry was changed to this website.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webStatToday": "Blocked today",
+  "@webStatToday": {
+    "description": "Above a number, little space: visits to blocked websites stopped today."
+  },
+  "webStatTotal": "Total blocked",
+  "@webStatTotal": {
+    "description": "Above a number, little space: visits to blocked websites stopped so far."
+  },
+  "webStatFocus": "Focus saved",
+  "@webStatFocus": {
+    "description": "Above a time, little space: time not spent on blocked websites."
+  },
+  "webMostBlocked": "Most blocked:",
+  "@webMostBlocked": {
+    "description": "Followed by a website: \"Most blocked: youtube.com\"."
+  },
+  "webNotCovered": "Not covered: {browsers}",
+  "@webNotCovered": {
+    "description": "browsers is a list of browser names the Web Blocker does not work in.",
+    "placeholders": {
+      "browsers": {
+        "type": "String"
+      }
+    }
+  },
+  "webNotCoveredBodyOne": "Detoxo can’t read the address bar in this browser, so your blocklist and the 18+ filter don’t apply there.",
+  "webNotCoveredBodyMany": "Detoxo can’t read the address bar in these browsers, so your blocklist and the 18+ filter don’t apply there.",
+  "webProtection": "Protection",
+  "@webProtection": {
+    "description": "Row and screen title: switches that each block a whole category of websites."
+  },
+  "webProtectionCount": "{count} of {total} on",
+  "@webProtectionCount": {
+    "description": "\"1 of 2 on\": how many of the switches are on.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "webLoadFailedBody": "Your saved sites are still blocked. Try again, or reopen this screen.",
+  "webTryAgain": "Try again",
+  "@webTryAgain": {
+    "description": "Button."
+  },
+  "webEmptyTitle": "No sites blocked yet",
+  "webEmptyBody": "Tap a popular site above or add your own.",
+  "webSearch": "Search blocked sites",
+  "@webSearch": {
+    "description": "Hint in a search field."
+  },
+  "webResume": "Resume",
+  "@webResume": {
+    "description": "Button with little space: block the website again now."
+  },
+  "webResumeName": "Resume blocking {site}",
+  "@webResumeName": {
+    "description": "Read aloud by the screen reader for the button \"Resume\".",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webAllow": "Allow",
+  "@webAllow": {
+    "description": "Button with little space: allow the website for a few minutes."
+  },
+  "webEdit": "Edit",
+  "@webEdit": {
+    "description": "Button with little space."
+  },
+  "webEditName": "Edit {site}",
+  "@webEditName": {
+    "description": "Read aloud by the screen reader for the button \"Edit\".",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webRowHint": "Opens allow, edit and delete actions",
+  "@webRowHint": {
+    "description": "Read aloud by the screen reader: what tapping the row does."
+  },
+  "webDomainHint": "e.g. {site}",
+  "@webDomainHint": {
+    "description": "Example inside an empty text field: \"e.g. youtube.com\".",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webSave": "Save",
+  "@webSave": {
+    "description": "Button."
+  },
+  "webBlockButton": "Block website",
+  "@webBlockButton": {
+    "description": "Button."
+  },
+  "webProtectionInfo": "Each switch blocks a whole category of sites in every supported browser, on top of your blocklist.",
+  "@webProtectionInfo": {
+    "description": "Help text behind the info button."
+  },
+  "webProtectionIntro": "One switch, a whole category of sites.",
+  "webForAppsTitle": "Block websites of blocked apps",
+  "@webForAppsTitle": {
+    "description": "Switch."
+  },
+  "webForAppsBody": "Apps you block stay blocked in the browser",
+  "webForAppsOffTitle": "Unblock sites of blocked apps?",
+  "webForAppsOffBody": "Their websites open again in your browser.",
+  "webForAppsOffCancel": "Keep them blocked",
+  "@webForAppsOffCancel": {
+    "description": "Button: cancel turning it off."
+  },
+  "webForAppsOffDone": "Sites of blocked apps unblocked",
+  "@webForAppsOffDone": {
+    "description": "Toast."
+  },
+  "webAdultTitle": "Block adult content (18+)",
+  "@webAdultTitle": {
+    "description": "Switch."
+  },
+  "webAdultBody": "Blocks 200+ known adult sites and every .xxx, .porn, .sex or .adult address",
+  "@webAdultBody": {
+    "description": "Keep the four address endings as they are."
+  },
+  "webAdultOffTitle": "Turn off the 18+ filter?",
+  "webAdultOffBody": "Adult sites open again in every browser.",
+  "webAdultOffDone": "18+ filter off",
+  "@webAdultOffDone": {
+    "description": "Toast."
+  }
 }

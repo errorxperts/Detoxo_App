@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/presentation/widgets/showcase_tooltip_card.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/showcase_view.dart';
 import 'package:flutter/material.dart';
@@ -84,8 +85,9 @@ void main() {
       step: ShowcaseStep(
         key: GlobalKey(),
         icon: Icons.feedback_outlined,
-        title: 'Feedback button',
-        body: 'Tap it any time to capture the screen, mark it up and send it.',
+        title: (_) => 'Feedback button',
+        body: (_) =>
+            'Tap it any time to capture the screen, mark it up and send it.',
       ),
       index: 0,
       total: 1,
@@ -135,7 +137,7 @@ void main() {
       expect(
         tester.widget<LiquidPill>(find.byType(LiquidPill)).tint,
         want[i].main,
-        reason: featureShowcaseSteps[i].title,
+        reason: featureShowcaseSteps[i].title(englishL10n),
       );
     }
   });

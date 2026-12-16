@@ -1,5 +1,6 @@
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -101,10 +102,10 @@ class LegalPageStatus extends StatelessWidget {
     if (!failed) return const SizedBox.shrink();
     return EmptyState(
       icon: Icons.cloud_off_outlined,
-      title: "Couldn't load this page",
-      subtitle: 'Check your connection and try again.',
+      title: context.l10n.legalLoadFailed,
+      subtitle: context.l10n.legalLoadFailedHint,
       action: PrimaryButton(
-        label: 'Retry',
+        label: context.l10n.commonRetry,
         icon: Icons.refresh,
         flat: true,
         onPressed: onRetry,

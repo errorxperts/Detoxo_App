@@ -281,7 +281,10 @@ class _RouterState extends State<_Router> with WidgetsBindingObserver {
       darkTheme: glassFeedbackTheme(Brightness.dark),
       // It sits above MaterialApp and scopes its own localization, which is
       // also what `context.l10n` reads in the app-wide syncs below it.
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: const [
+        FeedbackOverlayLocalizations.delegate,
+        ...AppLocalizations.localizationsDelegates,
+      ],
       localeOverride: widget.language
           .resolve(WidgetsBinding.instance.platformDispatcher.locales)
           .locale,

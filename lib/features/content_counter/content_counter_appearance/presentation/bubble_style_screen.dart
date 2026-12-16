@@ -25,9 +25,9 @@ class BubbleStyleScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // GlassScaffold applies the SafeArea itself.
-    return const GlassScaffold(
-      appBar: GlassAppBar(title: Text('Bubble style')),
-      body: _Body(),
+    return GlassScaffold(
+      appBar: GlassAppBar(title: Text(context.l10n.bubbleTitle)),
+      body: const _Body(),
     );
   }
 }
@@ -178,9 +178,9 @@ class _BodyState extends State<_Body> {
             padding: AppInsets.screen,
             child: _CountRow(count: _count, onReplay: _replay),
           ),
-          const Padding(
+          Padding(
             padding: AppInsets.screen,
-            child: SectionHeader('Style'),
+            child: SectionHeader(context.l10n.bubbleStyles),
           ),
           _Rail(count: _count, onPick: (i) => unawaited(_goTo(i))),
           const Padding(padding: AppInsets.screen, child: _Customize()),
@@ -298,7 +298,7 @@ class _StageCard extends StatelessWidget {
             left: 12,
             bottom: 12,
             child: Text(
-              'Tap the bubble for the timer',
+              context.l10n.bubbleTapHint,
               style: Theme.of(
                 context,
               ).textTheme.bodySmall?.copyWith(color: context.tokens.ink2),
@@ -332,12 +332,16 @@ class _Caption extends StatelessWidget {
       (CounterAppearanceCubit c) => c.state.bubble.variant,
     );
     final text = Theme.of(context).textTheme.bodyMedium;
+    final l10n = context.l10n;
+    final muted = TextStyle(color: context.tokens.ink2);
     return ValueListenableBuilder(
       valueListenable: count,
       builder: (context, n, _) {
         final line = variant == BubbleVariant.mascot
-            ? BubbleModel.mascotLine(context.l10n, BubbleModel.tier(n))
-            : BubbleModel.nextLine(context.l10n, n);
+            ? BubbleModel.mascotLine(l10n, BubbleModel.tier(n))
+            : BubbleModel.nextLine(l10n, n);
+        // Split where the name goes, so only it is bold.
+        final around = l10n.bubbleCaption('\n', line).split('\n');
         return AnimatedSwitcher(
           duration: context.motion(const Duration(milliseconds: 220)),
           child: Text.rich(
@@ -345,14 +349,12 @@ class _Caption extends StatelessWidget {
             key: ValueKey(variant),
             TextSpan(
               children: [
+                TextSpan(text: around.first, style: muted),
                 TextSpan(
-                  text: variant.label,
+                  text: variant.label(l10n),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
-                TextSpan(
-                  text: ' · $line',
-                  style: TextStyle(color: context.tokens.ink2),
-                ),
+                TextSpan(text: around.last, style: muted),
               ],
             ),
             textAlign: TextAlign.center,
@@ -371,14 +373,13 @@ class _CountRow extends StatelessWidget {
   final ValueNotifier<int> count;
   final VoidCallback onReplay;
 
-  static String _reels(double v) => '${v.round()} reels';
-
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme.bodySmall?.copyWith(
       color: context.tokens.ink2,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
+    final l10n = context.l10n;
     return ValueListenableBuilder(
       valueListenable: count,
       builder: (context, n, _) => Row(
@@ -388,24 +389,24 @@ class _CountRow extends StatelessWidget {
           SizedBox(
             width: MediaQuery.textScalerOf(context).scale(64),
             child: ExcludeSemantics(
-              child: Text(_reels(n.toDouble()), style: text),
+              child: Text(l10n.countReels(n), style: text),
             ),
           ),
           Expanded(
             child: Semantics(
-              label: 'Preview count',
+              label: l10n.bubbleCountA11y,
               child: Slider(
                 value: n.toDouble(),
                 max: 500,
                 divisions: 50,
-                semanticFormatterCallback: _reels,
+                semanticFormatterCallback: (v) => l10n.countReels(v.round()),
                 onChanged: (v) => count.value = v.round(),
               ),
             ),
           ),
           IconButton(
             onPressed: onReplay,
-            tooltip: 'Replay appear',
+            tooltip: l10n.bubbleReplay,
             color: context.tokens.ink2,
             icon: const Icon(Icons.replay),
           ),
@@ -435,7 +436,7 @@ class _Rail extends StatelessWidget {
         options: [
           for (final (i, v) in _variants.indexed)
             VariantOption(
-              label: v.label,
+              label: v.label(context.l10n),
               selected: v == style.variant,
               onTap: () => onPick(i),
               preview: RailThumb(
@@ -464,14 +465,15 @@ class _Customize extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = _style(context);
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Customize'),
+        SectionHeader(l10n.bubbleCustomize),
         PanelGroup(
           children: [
             _SliderRow(
-              label: 'Size',
+              label: l10n.counterSize,
               value: style.size,
               min: BubbleStyle.sizeMin,
               max: BubbleStyle.sizeMax,
@@ -480,7 +482,7 @@ class _Customize extends StatelessWidget {
               onChanged: (v) => _setStyle(context, style.copyWith(size: v)),
             ),
             _SliderRow(
-              label: 'Opacity',
+              label: l10n.bubbleOpacity,
               value: style.opacity,
               min: BubbleStyle.opacityMin,
               max: BubbleStyle.opacityMax,

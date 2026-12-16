@@ -1,24 +1,39 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:equatable/equatable.dart';
 
 /// What kind of sensitive data a protected app holds. Shown as the subtitle of
 /// the app's row; never crosses the platform channel.
 enum ProtectedAppCategory {
-  banking('banking', 'Banking'),
-  payments('payments', 'Payments'),
-  government('government', 'Government'),
-  identity('identity', 'Identity'),
-  passwordManager('password_manager', 'Password manager'),
-  authentication('authentication', 'Authentication'),
-  healthcare('healthcare', 'Healthcare'),
-  insurance('insurance', 'Insurance'),
-  investment('investment', 'Investment'),
-  personalData('personal_data', 'Personal data'),
-  other('other', 'Other');
+  banking('banking'),
+  payments('payments'),
+  government('government'),
+  identity('identity'),
+  passwordManager('password_manager'),
+  authentication('authentication'),
+  healthcare('healthcare'),
+  insurance('insurance'),
+  investment('investment'),
+  personalData('personal_data'),
+  other('other');
 
-  const ProtectedAppCategory(this.wire, this.label);
+  const ProtectedAppCategory(this.wire);
 
   final String wire;
-  final String label;
+
+  String label(AppLocalizations l10n) => switch (this) {
+    ProtectedAppCategory.banking => l10n.protectedCategoryBanking,
+    ProtectedAppCategory.payments => l10n.protectedCategoryPayments,
+    ProtectedAppCategory.government => l10n.protectedCategoryGovernment,
+    ProtectedAppCategory.identity => l10n.protectedCategoryIdentity,
+    ProtectedAppCategory.passwordManager =>
+      l10n.protectedCategoryPasswordManager,
+    ProtectedAppCategory.authentication => l10n.protectedCategoryAuthentication,
+    ProtectedAppCategory.healthcare => l10n.protectedCategoryHealthcare,
+    ProtectedAppCategory.insurance => l10n.protectedCategoryInsurance,
+    ProtectedAppCategory.investment => l10n.protectedCategoryInvestment,
+    ProtectedAppCategory.personalData => l10n.protectedCategoryPersonalData,
+    ProtectedAppCategory.other => l10n.commonOther,
+  };
 
   static ProtectedAppCategory fromWire(String? wire) => values.firstWhere(
     (c) => c.wire == wire,

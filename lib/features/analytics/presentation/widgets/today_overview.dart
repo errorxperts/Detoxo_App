@@ -36,10 +36,11 @@ class TodayOverview extends StatelessWidget {
           (c.state.hasData ? c.state.stats : null, c.state.yesterdayScreenTime),
     );
 
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Today'),
+        SectionHeader(l10n.todayToday),
         GlassCard(
           flat: true,
           // The tiles keep their own `sm` padding, so their text sits 16 dp in
@@ -52,17 +53,19 @@ class TodayOverview extends StatelessWidget {
                 StatCard(
                   compact: true,
                   contained: false,
-                  label: 'Reels',
+                  label: l10n.commonReels,
                   value: reels,
                   icon: Icons.movie_filter_rounded,
                   // The same zero rule as the tile beside it: no history, no
                   // reference.
-                  caption: reelsTotal > 0 ? 'All time: $reelsTotal' : null,
+                  caption: reelsTotal > 0
+                      ? l10n.insightsAllTime(reelsTotal)
+                      : null,
                 ),
                 StatCard(
                   compact: true,
                   contained: false,
-                  label: 'Blocked',
+                  label: l10n.insightsBlocked,
                   value: blocks,
                   icon: Icons.block,
                   // Yesterday only once a day before this one holds blocks:
@@ -70,9 +73,9 @@ class TodayOverview extends StatelessWidget {
                   // one `total > 0` would print the "Yesterday: 0" it means
                   // to avoid.
                   caption: blocksTotal > blocks
-                      ? 'Yesterday: $blocksYesterday'
+                      ? l10n.insightsYesterday('$blocksYesterday')
                       : blocksTotal > 0
-                      ? 'All time: $blocksTotal'
+                      ? l10n.insightsAllTime(blocksTotal)
                       : null,
                 ),
               ),
@@ -87,8 +90,8 @@ class TodayOverview extends StatelessWidget {
                   StatCard(
                     compact: true,
                     contained: false,
-                    label: 'Screen time',
-                    text: formatHm(context.l10n, stats.screenTime),
+                    label: l10n.insightsScreenTime,
+                    text: formatHm(l10n, stats.screenTime),
                     icon: Icons.schedule_rounded,
                     // A plain reference, not a percentage: today is still
                     // running, so any ratio against a whole yesterday would
@@ -96,19 +99,20 @@ class TodayOverview extends StatelessWidget {
                     // night.
                     caption: yesterday == null
                         ? null
-                        : 'Yesterday: ${formatHm(context.l10n, yesterday)}',
+                        : l10n.insightsYesterday(formatHm(l10n, yesterday)),
                   ),
                   StatCard(
                     compact: true,
                     contained: false,
-                    label: 'Pickups',
+                    label: l10n.insightsPickups,
                     value: stats.pickupCount,
                     icon: Icons.wb_twilight_rounded,
                     // The device's clock form: "First 7 AM", "First 07:30".
                     caption: switch (stats.firstPickup) {
                       null => null,
-                      final at =>
-                        'First ${formatLocalTime(context, at.hour * 60 + at.minute)}',
+                      final at => l10n.insightsFirstPickup(
+                        formatLocalTime(context, at.hour * 60 + at.minute),
+                      ),
                     },
                   ),
                 ),

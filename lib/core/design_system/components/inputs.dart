@@ -2,6 +2,7 @@ import 'package:detoxo/core/design_system/foundations/glass_container.dart';
 import 'package:detoxo/core/design_system/foundations/motion.dart';
 import 'package:detoxo/core/design_system/tokens/app_spacing.dart';
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 
 /// The search field, an OPTION pill: the quiet fill, a leading ink-2
@@ -11,13 +12,15 @@ import 'package:flutter/material.dart';
 class AppSearchField extends StatefulWidget {
   const AppSearchField({
     this.controller,
-    this.hintText = 'Search',
+    this.hintText,
     this.onChanged,
     super.key,
   });
 
   final TextEditingController? controller;
-  final String hintText;
+
+  /// Null shows "Search".
+  final String? hintText;
   final ValueChanged<String>? onChanged;
 
   @override
@@ -79,7 +82,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
                     textInputAction: TextInputAction.search,
                     style: style,
                     decoration: InputDecoration.collapsed(
-                      hintText: widget.hintText,
+                      hintText: widget.hintText ?? context.l10n.coreSearch,
                       hintStyle: style.copyWith(color: t.ink2),
                     ),
                   ),
@@ -87,7 +90,7 @@ class _AppSearchFieldState extends State<AppSearchField> {
                 if (_controller.text.isNotEmpty)
                   AppPressable(
                     onTap: _clear,
-                    semanticLabel: 'Clear search',
+                    semanticLabel: context.l10n.coreClearSearch,
                     radius: AppRadius.brPill,
                     minTapTarget: AppSizes.minTapTargetSquare,
                     child: Icon(Icons.close, size: 18, color: t.ink2),

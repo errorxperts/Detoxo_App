@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/widgets.dart';
 
@@ -39,8 +40,8 @@ class ShowcaseStep {
   final AccentPalette Function(AppTokens t)? palette;
 
   /// Short feature name, e.g. "Block All".
-  final String title;
+  final L10nText title;
 
   /// One- or two-sentence explanation of the feature.
-  final String body;
+  final L10nText body;
 }

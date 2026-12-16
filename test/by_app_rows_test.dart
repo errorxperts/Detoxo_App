@@ -98,19 +98,19 @@ void main() {
 
   test('the empty copy names a switched-off counter', () {
     expect(
-      ByAppSection.emptyCopy(ByAppSegment.reels, counting: false),
+      ByAppSection.emptyCopy(englishL10n, ByAppSegment.reels, counting: false),
       'Counting is off. Turn it on under Appearance.',
     );
     expect(
-      ByAppSection.emptyCopy(ByAppSegment.reels, counting: true),
+      ByAppSection.emptyCopy(englishL10n, ByAppSegment.reels, counting: true),
       'No reels counted yet.',
     );
     expect(
-      ByAppSection.emptyCopy(ByAppSegment.blocks, counting: true),
+      ByAppSection.emptyCopy(englishL10n, ByAppSegment.blocks, counting: true),
       'No blocks yet today.',
     );
     expect(
-      ByAppSection.emptyCopy(ByAppSegment.time, counting: true),
+      ByAppSection.emptyCopy(englishL10n, ByAppSegment.time, counting: true),
       'Nothing yet today.',
     );
   });

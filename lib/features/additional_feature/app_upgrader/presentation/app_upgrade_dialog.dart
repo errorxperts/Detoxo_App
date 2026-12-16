@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_upgrader/domain/entities/upgrade_status.dart';
 import 'package:flutter/material.dart';
 
@@ -20,14 +21,15 @@ abstract final class AppUpgradeDialog {
     VoidCallback? onLater,
     VoidCallback? onSkip,
   }) {
+    final l10n = context.l10n;
     final canDismiss = status.canDismiss;
     return AppDialog.show<void>(
       context: context,
       // A forced update must not be dismissible.
       dismissible: canDismiss,
       icon: Icons.system_update,
-      title: canDismiss ? 'Update available' : 'Update required',
-      message: _message(status),
+      title: canDismiss ? l10n.upgradeAvailable : l10n.upgradeRequired,
+      message: _message(l10n, status),
       content: _Body(
         status: status,
         // Skip is a "don't ask again for this version" action — only offered for
@@ -42,14 +44,14 @@ abstract final class AppUpgradeDialog {
       actions: [
         if (canDismiss)
           SecondaryButton(
-            label: 'Later',
+            label: l10n.upgradeLater,
             onPressed: () {
               Navigator.of(context).pop();
               onLater?.call();
             },
           ),
         PrimaryButton(
-          label: 'Update now',
+          label: l10n.upgradeNow,
           icon: Icons.system_update,
           expand: true,
           onPressed: () {
@@ -63,15 +65,15 @@ abstract final class AppUpgradeDialog {
     );
   }
 
-  static String _message(UpgradeStatus status) {
+  static String _message(AppLocalizations l10n, UpgradeStatus status) {
     final version = status.storeVersion;
     final headline = version != null
-        ? 'Detoxo $version is available.'
-        : 'A new version of Detoxo is available.';
+        ? l10n.upgradeVersionReady(version)
+        : l10n.upgradeNewVersionReady;
     final tail = status.isBlocking
-        ? ' This update is required to keep using Detoxo.'
-        : ' Update now to get the latest features and fixes.';
-    return '$headline$tail';
+        ? l10n.upgradeMustUpdate
+        : l10n.upgradeOptional;
+    return '$headline $tail';
   }
 }
 
@@ -98,7 +100,7 @@ class _Body extends StatelessWidget {
       children: [
         if (hasNotes) ...[
           Text(
-            "What's new".toUpperCase(),
+            context.l10n.upgradeWhatsNew.toUpperCase(),
             style: AppTypography.eyebrow.copyWith(color: t.ink2),
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -121,7 +123,7 @@ class _Body extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           Center(
             child: SecondaryButton(
-              label: 'Skip this version',
+              label: context.l10n.upgradeSkipVersion,
               onPressed: onSkip,
             ),
           ),

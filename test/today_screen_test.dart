@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/showcase_view.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/blocking/plans/domain/entities/conscious_state.dart';
@@ -395,7 +396,7 @@ void main() {
   testWidgets('the mode options are tour steps 0-4', (tester) async {
     await _pump(tester);
     for (var i = 0; i < _labels.length; i++) {
-      expect(featureShowcaseSteps[i].title, _labels[i]);
+      expect(featureShowcaseSteps[i].title(englishL10n), _labels[i]);
       final step = find.descendant(
         of: find.byType(ModeCard),
         matching: find.byWidgetPredicate(

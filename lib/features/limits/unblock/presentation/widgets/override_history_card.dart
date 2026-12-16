@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/bypass_config.dart';
 import 'package:detoxo/features/limits/unblock/domain/usecases/unblock_quota.dart';
 import 'package:detoxo/features/limits/unblock/presentation/unblock_cubit.dart';
@@ -26,14 +27,9 @@ class OverrideHistoryCard extends StatelessWidget {
           DateTime.now().millisecondsSinceEpoch,
         ).count;
         if (spent == 0) return const SizedBox.shrink();
-        final left = switch (state.overridesLeft) {
-          0 => 'No overrides',
-          1 => '1 override',
-          final n => '$n overrides',
-        };
-        final period = state.config.overridePeriod == BypassPeriod.day
-            ? 'today'
-            : 'this week';
+        final l10n = context.l10n;
+        final left = state.overridesLeft;
+        final daily = state.config.overridePeriod == BypassPeriod.day;
         return Padding(
           // The section gap rides with the row, so it goes when the row does.
           padding: const EdgeInsets.only(top: AppSpacing.section),
@@ -43,7 +39,11 @@ class OverrideHistoryCard extends StatelessWidget {
               size: 24,
               color: context.tokens.ink2,
             ),
-            title: '$left left $period',
+            title: left == 0
+                ? (daily ? l10n.overridesNoneToday : l10n.overridesNoneWeek)
+                : daily
+                ? l10n.overridesLeftToday(left)
+                : l10n.overridesLeftWeek(left),
           ),
         );
       },
