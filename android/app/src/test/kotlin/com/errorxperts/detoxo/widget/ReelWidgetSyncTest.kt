@@ -2,6 +2,7 @@ package com.errorxperts.detoxo.widget
 
 import com.errorxperts.detoxo.engine.ContentCounterStore
 import com.errorxperts.detoxo.engine.RuleEngine
+import com.errorxperts.detoxo.l10n.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -138,7 +139,7 @@ class ReelWidgetSyncTest {
     fun aChangeInThePlanAloneIsWhatOnlyAPlanWidgetShows() {
         val p = WidgetPayload.demo(120, "system", false, now)
         fun key(payload: WidgetPayload = p, plan: PlanState = PlanState.DEMO) =
-            WidgetPayload.visibleKey(payload, now, 0, false, false, plan = plan)
+            WidgetPayload.visibleKey(EnglishStrings, payload, now, 0, false, false, plan = plan)
         val paused = PlanState.DEMO.copy(pauseUntil = now + 4 * 60_000L)
         assertTrue(ReelWidgetSync.onlyPlanDiffers(key(), key(plan = paused)))
         assertTrue(ReelWidgetSync.onlyPlanDiffers(key(), key(plan = PlanState.DEMO.copy(blockingOn = false))))

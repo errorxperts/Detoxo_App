@@ -18,7 +18,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.errorxperts.detoxo.R
 import com.errorxperts.detoxo.engine.ConfigStore
-import com.errorxperts.detoxo.engine.UsageQuery
+import com.errorxperts.detoxo.l10n.appStrings
+import com.errorxperts.detoxo.l10n.formatHm
+import com.errorxperts.detoxo.l10n.inAppLanguage
 import com.errorxperts.detoxo.widget.Manrope
 import com.errorxperts.detoxo.widget.WidgetBitmapRenderer
 import kotlin.math.roundToInt
@@ -92,7 +94,7 @@ object NudgeOverlay {
         detach() // never stack two cards
 
         this.onDismissed = onDismissed
-        val card = buildCard(context, label, elapsedMs, onLeave)
+        val card = buildCard(context.inAppLanguage(), label, elapsedMs, onLeave)
         val lp = WindowManager.LayoutParams(
             cardWidth(context),
             WindowManager.LayoutParams.WRAP_CONTENT,
@@ -199,7 +201,7 @@ object NudgeOverlay {
         // The compact title: "Instagram · 15m", the app's own duration form.
         lines.addView(
             TextView(context).apply {
-                text = context.getString(R.string.nudge_title, label, UsageQuery.formatHm(elapsedMs))
+                text = context.getString(R.string.nudge_title, label, formatHm(context.appStrings(), elapsedMs))
                 setTextColor(theme.ink)
                 typeface = Manrope.bold(context)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, DxTokens.LABEL_SIZE)

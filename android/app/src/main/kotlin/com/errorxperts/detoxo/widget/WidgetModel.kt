@@ -1,15 +1,18 @@
 package com.errorxperts.detoxo.widget
 
+import com.errorxperts.detoxo.R
 import com.errorxperts.detoxo.channels.CommandHandler
-import com.errorxperts.detoxo.engine.UsageQuery
-import com.errorxperts.detoxo.overlay.planLabel
+import com.errorxperts.detoxo.l10n.Strings
+import com.errorxperts.detoxo.l10n.clockLabel
+import com.errorxperts.detoxo.l10n.formatHm
+import com.errorxperts.detoxo.l10n.planLabel
 import kotlin.math.abs
 import kotlin.math.ceil
 
 /**
  * The seven widget families (DS-10): six about today's reels, and PLAN (EVO-073) about the blocking plan.
  * [wire] is the token on the channel, the tap intent and analytics; launcher names are
- * `res/values/strings.xml` `widget_label_*`.
+ * the `widget_label_*` strings.
  */
 enum class WidgetFamily {
     COUNT,
@@ -69,6 +72,7 @@ enum class WidgetSize(val designWidth: Float, val designHeight: Float) {
  * payload's day and "Updated" clock stay its own (defaults to [zoneOffsetMin]).
  */
 class WidgetModel(
+    private val strings: Strings,
     val payload: WidgetPayload,
     nowMs: Long,
     zoneOffsetMin: Int,
@@ -110,27 +114,28 @@ class WidgetModel(
 
     /** The first hour holding the most watch time; −1 before any. */
     val peakHour: Int = (hourlySeconds.maxOrNull() ?: 0).let { if (it > 0) hourlySeconds.indexOf(it) else -1 }
-    val peakLabel: String = if (peakHour < 0) "No peak yet" else "Peak ${hourLabel(peakHour)}"
-    val peakValue: String = if (peakHour < 0) "0m" else "${hourlySeconds[peakHour] / 60}m"
+    val peakLabel: String = if (peakHour < 0) strings.get(R.string.widget_no_peak) else strings.get(R.string.widget_peak, hourLabel(peakHour))
+    private val peakMinutes = if (peakHour < 0) 0 else hourlySeconds[peakHour] / 60
+    val peakValue: String = strings.get(R.string.duration_minutes, peakMinutes)
 
-    val tierChip: String = if (tier == 0) "Empty" else "Tier $tier"
+    val tierChip: String = if (tier == 0) strings.get(R.string.widget_tier_empty) else strings.get(R.string.widget_tier, tier)
     val reelsChip: String = reels(count)
-    val todayShort: String = if (empty) "No reels" else "Today"
-    val todayLong: String = if (empty) "No reels yet" else "Reels today"
+    val todayShort: String = if (empty) strings.get(R.string.widget_no_reels) else strings.get(R.string.widget_today)
+    val todayLong: String = if (empty) strings.get(R.string.widget_no_reels_yet) else strings.get(R.string.widget_reels_today)
     val nextShort: String = when {
-        empty -> "No reels yet"
-        final -> "Final colour"
-        else -> "$toNext to next"
+        empty -> strings.get(R.string.widget_no_reels_yet)
+        final -> strings.get(R.string.widget_final_colour)
+        else -> strings.get(R.string.widget_to_next, toNext)
     }
     val nextLong: String = when {
-        empty -> "No reels yet"
-        final -> "Final colour reached"
-        else -> "${reels(toNext)} to next colour"
+        empty -> strings.get(R.string.widget_no_reels_yet)
+        final -> strings.get(R.string.widget_final_reached)
+        else -> strings.get(R.string.widget_reels_to_next, reels(toNext))
     }
     val nextLabel: String = when {
-        empty -> "First reel starts tier 1"
-        final -> "Final colour reached"
-        else -> "Next colour in"
+        empty -> strings.get(R.string.widget_first_reel)
+        final -> strings.get(R.string.widget_final_reached)
+        else -> strings.get(R.string.widget_next_in)
     }
     val nextValue: String = reels(if (final) count else toNext)
 
@@ -143,32 +148,34 @@ class WidgetModel(
         else -> gap
     }
     val limitLabel: String = when {
-        !hasLimit -> "No daily limit"
-        over -> "Over $limitText"
-        else -> "Left of $limitText"
+        !hasLimit -> strings.get(R.string.widget_no_limit)
+        over -> strings.get(R.string.widget_over, limitText)
+        else -> strings.get(R.string.widget_left_of, limitText)
     }
 
-    val bonsaiStage: String = STAGES[tier]
+    val bonsaiStage: String = strings.get(STAGES[tier])
     val bonsaiHealth: Int = HEALTH[tier]
-    val stageHealth: String = "$bonsaiStage · $bonsaiHealth%"
+    val stageHealth: String = strings.get(R.string.widget_stage_health, bonsaiStage, bonsaiHealth)
 
     val bentoNextLabel: String = when {
-        empty -> "Starts at"
-        final -> "Final colour"
-        else -> "Next colour"
+        empty -> strings.get(R.string.widget_starts_at)
+        final -> strings.get(R.string.widget_final_colour)
+        else -> strings.get(R.string.widget_next_colour)
     }
     val bentoNextValue: String = when {
-        empty -> "1 reel"
+        empty -> reels(1)
         final -> countText
         else -> reels(toNext)
     }
 
-    private val updatedClock = clockLabel(payload.updatedAt, updatedZoneOffsetMin)
+    val timeSpent: String = strings.get(R.string.widget_time_spent)
+
+    private val updatedClock = clockAt(payload.updatedAt, updatedZoneOffsetMin)
 
     /** DS-08: replaces the band label — tracking off beats stale; null in the normal states. */
     val note: String? = when {
-        trackingOff -> "Turn on tracking"
-        stale -> "Updated $updatedClock"
+        trackingOff -> strings.get(R.string.widget_turn_on_tracking)
+        stale -> strings.get(R.string.widget_updated, updatedClock)
         else -> null
     }
 
@@ -192,46 +199,50 @@ class WidgetModel(
     private val pauseMinutes =
         if (planKind == PlanKind.PAUSED) ((plan.pauseUntil - nowMs) / MINUTE_MS).toInt().coerceAtLeast(1) else 0
     private val pauseLeft = hm(pauseMinutes * 60)
-    private val until = clockLabel(plan.pauseUntil, zoneOffsetMin)
-    private val reelsLeftOf = "$reelsLeft of $allowance"
+    private val until = clockAt(plan.pauseUntil, zoneOffsetMin)
+    private val reelsLeftOf = strings.get(R.string.widget_left_of_total, reelsLeft, allowance)
     private val counting = planKind == PlanKind.UNBLOCK && !reelsSpent
 
     /** The hero: the plan's name, "Paused" or "Off". */
     val planTitle: String = when (planKind) {
-        PlanKind.SERVICE_OFF, PlanKind.BLOCKING_OFF -> "Off"
-        PlanKind.PAUSED -> "Paused"
-        PlanKind.BLOCK_ALL -> "Block All"
+        PlanKind.SERVICE_OFF, PlanKind.BLOCKING_OFF -> strings.get(R.string.widget_off)
+        PlanKind.PAUSED -> strings.get(R.string.plan_paused)
+        PlanKind.BLOCK_ALL -> strings.get(R.string.plan_block_all)
         // The one wire → label mapping: CURIOUS reads "Conscious"; ONE_REEL is One Reel / Unblock by allowance.
-        PlanKind.CONSCIOUS, PlanKind.ONE_REEL, PlanKind.UNBLOCK -> planLabel(plan.plan, allowance)
+        PlanKind.CONSCIOUS, PlanKind.ONE_REEL, PlanKind.UNBLOCK -> planLabel(strings, plan.plan, allowance)
     }
 
     /** The band label on Small. */
     val planLabelShort: String = when (planKind) {
-        PlanKind.SERVICE_OFF -> "Turn on blocking"
-        PlanKind.BLOCKING_OFF -> "Blocking off"
-        PlanKind.PAUSED -> "Reels allowed"
-        PlanKind.CONSCIOUS -> "Earn reel time"
-        PlanKind.BLOCK_ALL -> "Reels blocked"
-        PlanKind.ONE_REEL -> if (reelsSpent) "Reels blocked" else "1 reel allowed"
-        PlanKind.UNBLOCK -> if (reelsSpent) "Reels blocked" else "Reels left"
+        PlanKind.SERVICE_OFF -> strings.get(R.string.widget_plan_turn_on)
+        PlanKind.BLOCKING_OFF -> strings.get(R.string.widget_plan_blocking_off)
+        PlanKind.PAUSED -> strings.get(R.string.widget_plan_reels_allowed)
+        PlanKind.CONSCIOUS -> strings.get(R.string.widget_plan_earn)
+        PlanKind.BLOCK_ALL -> strings.get(R.string.widget_plan_reels_blocked)
+        PlanKind.ONE_REEL -> strings.get(if (reelsSpent) R.string.widget_plan_reels_blocked else R.string.widget_plan_one_allowed)
+        PlanKind.UNBLOCK -> strings.get(if (reelsSpent) R.string.widget_plan_reels_blocked else R.string.widget_plan_reels_left)
     }
 
     /** The band label on Medium and Large. */
     val planLabelLong: String = when (planKind) {
-        PlanKind.SERVICE_OFF -> "Turn on Accessibility to block"
-        PlanKind.BLOCKING_OFF -> "Blocking is switched off"
-        PlanKind.PAUSED -> "Back on at $until"
-        PlanKind.CONSCIOUS -> "Earn reel time by staying off"
-        PlanKind.BLOCK_ALL -> "Every reel is blocked"
-        PlanKind.ONE_REEL -> if (reelsSpent) "Used, reels blocked again" else "1 reel allowed, then blocked"
-        PlanKind.UNBLOCK -> if (reelsSpent) "Used, reels blocked again" else "Reels left, then blocked"
+        PlanKind.SERVICE_OFF -> strings.get(R.string.widget_plan_turn_on_accessibility)
+        PlanKind.BLOCKING_OFF -> strings.get(R.string.widget_plan_switched_off)
+        PlanKind.PAUSED -> strings.get(R.string.widget_plan_back_on_at, until)
+        PlanKind.CONSCIOUS -> strings.get(R.string.widget_plan_earn_by_staying_off)
+        PlanKind.BLOCK_ALL -> strings.get(R.string.widget_plan_every_reel)
+        PlanKind.ONE_REEL -> strings.get(if (reelsSpent) R.string.widget_plan_used else R.string.widget_plan_one_then_blocked)
+        PlanKind.UNBLOCK -> strings.get(if (reelsSpent) R.string.widget_plan_used else R.string.widget_plan_left_then_blocked)
     }
 
     /** The band value on Small: a Pause's minutes left, or Unblock's "3 of 5"; else none. */
     val planValueShort: String = if (planKind == PlanKind.PAUSED) pauseLeft else if (counting) reelsLeftOf else ""
 
     /** The band value on Medium and Large: "4m left" after the clock, or "3 of 5". */
-    val planValueLong: String = if (planKind == PlanKind.PAUSED) "$pauseLeft left" else if (counting) reelsLeftOf else ""
+    val planValueLong: String = when {
+        planKind == PlanKind.PAUSED -> strings.get(R.string.widget_time_left, pauseLeft)
+        counting -> reelsLeftOf
+        else -> ""
+    }
 
     /** The value is a countdown: Medium and Large lead it with the clock. */
     val planClock: Boolean = planKind == PlanKind.PAUSED
@@ -245,23 +256,23 @@ class WidgetModel(
 
     /** Large's ring hole. */
     val planRingText: String = when (planKind) {
-        PlanKind.BLOCK_ALL, PlanKind.CONSCIOUS -> "On"
-        PlanKind.SERVICE_OFF, PlanKind.BLOCKING_OFF -> "Off"
+        PlanKind.BLOCK_ALL, PlanKind.CONSCIOUS -> strings.get(R.string.widget_on)
+        PlanKind.SERVICE_OFF, PlanKind.BLOCKING_OFF -> strings.get(R.string.widget_off)
         PlanKind.PAUSED -> pauseLeft
         PlanKind.ONE_REEL, PlanKind.UNBLOCK -> "$reelsLeft"
     }
 
     /** The Plan widget's TalkBack line, any size (DS-05). */
     val planDescription: String = when (planKind) {
-        PlanKind.SERVICE_OFF -> "Blocking is off, turn on Accessibility for Detoxo"
-        PlanKind.BLOCKING_OFF -> "Blocking is switched off"
-        PlanKind.PAUSED -> "Paused, reels allowed for ${minutes(pauseMinutes)}, blocking returns at $until"
-        PlanKind.CONSCIOUS -> "$planTitle is on, earn reel time by staying off"
-        PlanKind.BLOCK_ALL -> "$planTitle is on, every reel is blocked"
+        PlanKind.SERVICE_OFF -> strings.get(R.string.widget_a11y_service_off)
+        PlanKind.BLOCKING_OFF -> strings.get(R.string.widget_plan_switched_off)
+        PlanKind.PAUSED -> strings.get(R.string.widget_a11y_paused, minutes(pauseMinutes), until)
+        PlanKind.CONSCIOUS -> strings.get(R.string.widget_a11y_conscious, planTitle)
+        PlanKind.BLOCK_ALL -> strings.get(R.string.widget_a11y_block_all, planTitle)
         PlanKind.ONE_REEL, PlanKind.UNBLOCK -> when {
-            reelsSpent -> "$planTitle used, reels are blocked again"
-            planKind == PlanKind.ONE_REEL -> "$planTitle is on, 1 reel allowed, then blocked"
-            else -> "$planTitle is on, $reelsLeftOf reels left"
+            reelsSpent -> strings.get(R.string.widget_a11y_used, planTitle)
+            planKind == PlanKind.ONE_REEL -> strings.get(R.string.widget_a11y_one_reel, planTitle)
+            else -> strings.get(R.string.widget_a11y_unblock, planTitle, reelsLeft, allowance)
         }
     }
 
@@ -275,48 +286,57 @@ class WidgetModel(
 
     /** The TalkBack line for one instance: what it shows, then its state. */
     fun describe(family: WidgetFamily, size: WidgetSize): String {
-        val countLine = "${spoken(count)} today, $time watched"
+        val countLine = strings.get(R.string.widget_a11y_count, spoken(count), time)
         val ringLine = if (final) {
-            "${spoken(count)} today, final colour reached"
+            strings.get(R.string.widget_a11y_final, spoken(count))
         } else {
-            "${spoken(count)} today, ${spoken(toNext)} to the next colour"
+            strings.get(R.string.widget_a11y_to_next, spoken(count), spoken(toNext))
         }
         val base = when (family) {
             WidgetFamily.COUNT -> countLine
             WidgetFamily.NEXT_COLOUR -> ringLine
             WidgetFamily.TIME_LIMIT -> when {
-                !hasLimit -> "$time watched today, no daily limit set"
-                over -> "$time watched, $gap over the $limitText limit"
-                else -> "$time watched, $gap left of the $limitText limit"
+                !hasLimit -> strings.get(R.string.widget_a11y_no_limit, time)
+                over -> strings.get(R.string.widget_a11y_over_limit, time, gap, limitText)
+                else -> strings.get(R.string.widget_a11y_left_of_limit, time, gap, limitText)
             }
             WidgetFamily.RHYTHM -> if (peakHour < 0) {
-                "$time watched today"
+                strings.get(R.string.widget_a11y_watched, time)
             } else {
-                "$time watched today, peak at ${hourLabel(peakHour)} with ${minutes(hourlySeconds[peakHour] / 60)}"
+                strings.get(R.string.widget_a11y_peak, time, hourLabel(peakHour), minutes(peakMinutes))
             }
-            WidgetFamily.BONSAI -> "Bonsai is $bonsaiStage, health $bonsaiHealth%, ${spoken(count)} today"
+            WidgetFamily.BONSAI -> strings.get(R.string.widget_a11y_bonsai, bonsaiStage, bonsaiHealth, spoken(count))
             WidgetFamily.BENTO -> if (size == WidgetSize.SMALL) countLine else ringLine
             WidgetFamily.PLAN -> planDescription
         }
         // The plan is read live at every draw: no tracking or stale note (EVO-073).
         if (family == WidgetFamily.PLAN) return base
         return when {
-            trackingOff -> "$base, tracking is off"
-            stale -> "$base, updated $updatedClock"
+            trackingOff -> strings.get(R.string.widget_a11y_tracking_off, base)
+            stale -> strings.get(R.string.widget_a11y_stale, base, updatedClock)
             else -> base
         }
     }
 
     /** "11 PM", or "23:00" in 24 h mode. */
-    private fun hourLabel(h: Int): String = if (use24h) "${two(h)}:00" else "${h12(h)} ${meridiem(h)}"
+    private fun hourLabel(h: Int): String = clockLabel(strings, h, 0, use24h)
 
     /** "9:40 PM", or "21:40" in 24 h mode, of [ms] in local time. */
-    private fun clockLabel(ms: Long, zoneOffsetMin: Int): String {
+    private fun clockAt(ms: Long, zoneOffsetMin: Int): String {
         val minute = (ms + zoneOffsetMin * MINUTE_MS).floorDiv(MINUTE_MS).mod(MINUTES_PER_DAY).toInt()
-        val h = minute / 60
-        val mm = two(minute % 60)
-        return if (use24h) "${two(h)}:$mm" else "${h12(h)}:$mm ${meridiem(h)}"
+        return clockLabel(strings, minute / 60, minute % 60, use24h, keepZeroMinutes = true)
     }
+
+    /** "1 reel" / "152 reels" on the widget, capped. */
+    private fun reels(n: Int): String = strings.plural(R.plurals.reels_count, n, n, capped(n))
+
+    /** The same for TalkBack, with the real number. */
+    private fun spoken(n: Int): String = strings.plural(R.plurals.reels_count, n, n, n)
+
+    private fun minutes(m: Int): String = strings.plural(R.plurals.minutes_spoken, m, m)
+
+    /** DS-09 time: "48m" / "1h 12m" / "2h", never seconds — Dart `formatHm` too. */
+    private fun hm(seconds: Int): String = formatHm(strings, seconds * 1000L)
 
     /** What the Plan face shows, highest first (EVO-073). */
     private enum class PlanKind { SERVICE_OFF, BLOCKING_OFF, PAUSED, CONSCIOUS, ONE_REEL, UNBLOCK, BLOCK_ALL }
@@ -331,7 +351,10 @@ class WidgetModel(
         private const val DAY_MS = 86_400_000L
         private const val STALE_MS = WidgetTokens.STALE_MINUTES * MINUTE_MS
 
-        private val STAGES = listOf("Blooming", "Happy", "Thirsty", "Wilting", "Withering", "Leafless")
+        private val STAGES = listOf(
+            R.string.widget_stage_blooming, R.string.widget_stage_happy, R.string.widget_stage_thirsty,
+            R.string.widget_stage_wilting, R.string.widget_stage_withering, R.string.widget_stage_leafless,
+        )
         private val HEALTH = listOf(100, 90, 70, 50, 25, 0)
 
         /** The local day number of [ms]: a day change compares this, never elapsed time (IM-04). */
@@ -349,24 +372,5 @@ class WidgetModel(
 
         /** DS-09: counts past 999 read "999+". */
         private fun capped(n: Int): String = if (n > 999) "999+" else "$n"
-
-        /** "1 reel" / "152 reels" on the widget, capped. */
-        private fun reels(n: Int): String = if (n == 1) "1 reel" else "${capped(n)} reels"
-
-        /** The same for TalkBack, with the real number. */
-        private fun spoken(n: Int): String = if (n == 1) "1 reel" else "$n reels"
-
-        private fun minutes(m: Int): String = if (m == 1) "1 minute" else "$m minutes"
-
-        /** DS-09 time: "48m" / "1h 12m" / "2h", never seconds — Dart `formatHm` too. */
-        private fun hm(seconds: Int): String = UsageQuery.formatHm(seconds * 1000L)
-
-        // Plain string padding, not String.format: a locale with its own digits
-        // would otherwise render the clock in them.
-        private fun two(n: Int): String = n.toString().padStart(2, '0')
-
-        private fun h12(h: Int): Int = if (h % 12 == 0) 12 else h % 12
-
-        private fun meridiem(h: Int): String = if (h < 12) "AM" else "PM"
     }
 }

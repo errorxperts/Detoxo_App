@@ -30,10 +30,17 @@ android {
     }
 
     androidResources {
-        // The app is English-only — no values-<lang>/, no flutter_localizations,
-        // no .arb files. Without this, resources.arsc carries androidx /
+        // The languages Detoxo ships: one per lib/l10n/app_<lang>.arb (Dart
+        // `AppLanguage`). Without this, resources.arsc carries androidx /
         // play-services / glance translations for ~80 locales nobody can reach.
-        localeFilters += listOf("en")
+        localeFilters += listOf("en", "hi", "bn", "mr", "te", "ta", "gu", "kn", "ml")
+    }
+
+    bundle {
+        // The language is picked in the app, not only taken from the phone. Split
+        // per language, Play would install the phone's alone, and a block screen
+        // set to Hindi on an English phone would find no Hindi strings.
+        language { enableSplit = false }
     }
 
     defaultConfig {

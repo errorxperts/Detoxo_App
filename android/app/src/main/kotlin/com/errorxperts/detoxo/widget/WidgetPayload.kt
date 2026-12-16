@@ -1,5 +1,7 @@
 package com.errorxperts.detoxo.widget
 
+import com.errorxperts.detoxo.R
+import com.errorxperts.detoxo.l10n.Strings
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -137,7 +139,8 @@ data class WidgetPayload(
          * Everything a face can show of [payload] at [nowMs]: the day, the
          * real count (TalkBack reads it uncapped), the tier, the time strings,
          * the segments, the limit, the hourly minutes and peak, the resolved
-         * palette, tracking, the stale note and the 12/24 h clock. Equal keys
+         * palette, tracking, the stale note, the 12/24 h clock and the
+         * language. Equal keys
          * draw the same frame (bars to the minute), so the writer skips the
          * render (IM-03). [updatedZoneOffsetMin] is the UTC offset at
          * `updated_at`, as [WidgetModel] takes it. With [plan], the Plan
@@ -148,6 +151,7 @@ data class WidgetPayload(
          * their own seconds, so minutes alone would leave either one stale.
          */
         fun visibleKey(
+            strings: Strings,
             payload: WidgetPayload,
             nowMs: Long,
             zoneOffsetMin: Int,
@@ -156,11 +160,12 @@ data class WidgetPayload(
             updatedZoneOffsetMin: Int = zoneOffsetMin,
             plan: PlanState = PlanState.DEMO,
         ): String {
-            val m = WidgetModel(payload, nowMs, zoneOffsetMin, use24h, updatedZoneOffsetMin, plan)
+            val m = WidgetModel(strings, payload, nowMs, zoneOffsetMin, use24h, updatedZoneOffsetMin, plan)
             return listOf(
                 WidgetModel.localDay(nowMs, zoneOffsetMin), m.count, m.tier, m.time, m.leftBig,
                 m.segmentsOn, payload.limitMinutes, m.hourlySeconds.joinToString(",") { "${it / 60}" },
                 m.peakHour, payload.isDark(systemDark), payload.trackingEnabled, m.stale, m.note, use24h,
+                strings.get(R.string.language_code),
                 m.planKey,
             ).joinToString("|")
         }

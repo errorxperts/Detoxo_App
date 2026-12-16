@@ -20,6 +20,7 @@ import com.errorxperts.detoxo.accessibility.DetoxoAccessibilityService
 import com.errorxperts.detoxo.engine.ConfigStore
 import com.errorxperts.detoxo.engine.ServiceEventBus
 import com.errorxperts.detoxo.engine.UsageQuery
+import com.errorxperts.detoxo.l10n.inAppLanguage
 import java.util.concurrent.Executors
 import kotlin.math.max
 
@@ -84,6 +85,9 @@ object BlockScreenOverlay {
     private val io by lazy { Executors.newSingleThreadExecutor() }
 
     private var app: Context? = null
+
+    /** [app] in the language picked in Detoxo: what the wall is built with and reads its words from. */
+    private var words: Context? = null
     private var store: ConfigStore? = null
     private var mainView: View? = null
     private val strips = ArrayList<View>(2)
@@ -178,9 +182,10 @@ object BlockScreenOverlay {
         }
         overlayDeniedAtMs = 0L
 
-        val wallQuote = carried ?: QuoteBook.next(ctx)
+        val words = ctx.inAppLanguage().also { words = it }
+        val wallQuote = carried ?: QuoteBook.next(words)
         val view = BlockScreenRenderer.build(
-            ctx, payload, spec, store.appThemeMode, wallQuote, animateIn = carried == null,
+            words, payload, spec, store.appThemeMode, wallQuote, animateIn = carried == null,
         ) { action ->
             onAction(ctx, action)
         }
@@ -243,7 +248,7 @@ object BlockScreenOverlay {
      */
     fun onForeground(pkg: String) = runOnMain {
         if (mainView == null || raisedOver.isEmpty() || pkg == raisedOver) return@runOnMain
-        val dismiss = app?.getString(R.string.wall_dismiss) ?: return@runOnMain
+        val dismiss = words?.getString(R.string.wall_dismiss) ?: return@runOnMain
         if (backLabel == dismiss) return@runOnMain
         backLabel = dismiss
         renderBack()
@@ -304,7 +309,7 @@ object BlockScreenOverlay {
                 // clears the state; relabelled "Dismiss" (the user already left
                 // the app) or a preview → the wall just closes.
                 val home = !preview && p.referenceType == BlockScreenPayload.TYPE_REEL &&
-                    backLabel != context.getString(R.string.wall_dismiss)
+                    backLabel != words?.getString(R.string.wall_dismiss)
                 close()
                 if (home) DetoxoAccessibilityService.instance?.openAppHome(p.packageName, p.referenceId)
             }
@@ -373,7 +378,7 @@ object BlockScreenOverlay {
         b.isEnabled = !locked
         b.alpha = if (locked) 0.55f else 1f
         val text = if (locked) {
-            app?.getString(R.string.wall_countdown, backLabel, countdownLeft) ?: backLabel
+            words?.getString(R.string.wall_countdown, backLabel, countdownLeft) ?: backLabel
         } else {
             backLabel
         }
@@ -398,19 +403,20 @@ object BlockScreenOverlay {
                 }
             }.getOrDefault(-1 to 0L)
             val (opens, timeMs) = stats
-            if (opens >= 0) mainHandler.post { setOpens(ctx, payload, opens, timeMs) }
+            if (opens >= 0) mainHandler.post { setOpens(payload, opens, timeMs) }
         }
     }
 
-    private fun setOpens(ctx: Context, payload: BlockScreenPayload, opens: Int, timeMs: Long) {
+    private fun setOpens(payload: BlockScreenPayload, opens: Int, timeMs: Long) {
         val c = current ?: return
+        val words = words ?: return
         if (!sameWall(payload, c)) return // the wall moved on meanwhile
         current = c.copy(opensToday = opens)
         // EVO-034: the cost sits under the count. Only when there is a real
         // figure — "0m today" beside a block reads as a bug, not a fact.
         val lines = buildList {
-            add(WallCopy.opensLine(ctx, payload.appLabel, opens))
-            if (timeMs >= 60000L) add(WallCopy.timeTodayLine(ctx, payload.appLabel, timeMs))
+            add(WallCopy.opensLine(words, payload.appLabel, opens))
+            if (timeMs >= 60000L) add(WallCopy.timeTodayLine(words, payload.appLabel, timeMs))
         }
         (mainView?.findViewWithTag<View>(BlockScreenRenderer.TAG_WALL) as? QuoteWallView)?.extraStats = lines
     }

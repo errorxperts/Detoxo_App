@@ -1,5 +1,7 @@
 package com.errorxperts.detoxo.engine
 
+import com.errorxperts.detoxo.l10n.EnglishStrings
+import com.errorxperts.detoxo.l10n.formatHm
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -103,22 +105,22 @@ class UsageQueryTest {
 
     @Test
     fun `formatHm renders hours and minutes like the Dart side`() {
-        assertEquals("0m", UsageQuery.formatHm(0L))
-        assertEquals("12m", UsageQuery.formatHm(12L * 60_000L))
-        assertEquals("1h", UsageQuery.formatHm(60L * 60_000L))
-        assertEquals("1h 10m", UsageQuery.formatHm(70L * 60_000L))
-        assertEquals("3h 12m", UsageQuery.formatHm(192L * 60_000L))
+        assertEquals("0m", formatHm(EnglishStrings, 0L))
+        assertEquals("12m", formatHm(EnglishStrings, 12L * 60_000L))
+        assertEquals("1h", formatHm(EnglishStrings, 60L * 60_000L))
+        assertEquals("1h 10m", formatHm(EnglishStrings, 70L * 60_000L))
+        assertEquals("3h 12m", formatHm(EnglishStrings, 192L * 60_000L))
     }
 
     @Test
     fun `formatHm truncates seconds rather than rounding up`() {
         // 59s is not a minute: the wall must never claim time that has not passed.
-        assertEquals("0m", UsageQuery.formatHm(59_000L))
-        assertEquals("1m", UsageQuery.formatHm(119_000L))
+        assertEquals("0m", formatHm(EnglishStrings, 59_000L))
+        assertEquals("1m", formatHm(EnglishStrings, 119_000L))
     }
 
     @Test
     fun `formatHm never renders a negative span`() {
-        assertEquals("0m", UsageQuery.formatHm(-5_000L))
+        assertEquals("0m", formatHm(EnglishStrings, -5_000L))
     }
 }

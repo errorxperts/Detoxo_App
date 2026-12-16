@@ -1,6 +1,5 @@
 package com.errorxperts.detoxo.overlay
 
-import com.errorxperts.detoxo.engine.UsageQuery
 import android.content.Context
 import android.os.Build
 import android.os.SystemClock
@@ -17,6 +16,10 @@ import android.widget.LinearLayout
 import android.widget.Button
 import android.widget.TextView
 import com.errorxperts.detoxo.R
+import com.errorxperts.detoxo.l10n.appStrings
+import com.errorxperts.detoxo.l10n.clockLabel
+import com.errorxperts.detoxo.l10n.formatHm
+import com.errorxperts.detoxo.l10n.twoDigits
 import com.errorxperts.detoxo.widget.WidgetBitmapRenderer
 import org.json.JSONObject
 import java.util.Calendar
@@ -133,20 +136,6 @@ data class BlockScreenStyleSpec(
             }
         }
     }
-}
-
-/**
- * Wire token → the label the user knows. `CURIOUS` is the legacy wire for
- * Conscious and must never reach the screen; `ONE_REEL` is two user-facing
- * plans depending on the armed [allowance] (dashboard: "One Reel" for 1,
- * "Unblock" for 2+). Unknown / blank → "" (no label).
- */
-internal fun planLabel(token: String, allowance: Int): String = when (token) {
-    "CURIOUS" -> "Conscious"
-    "ONE_REEL" -> if (allowance <= 1) "One Reel" else "Unblock"
-    "BLOCK_ALL" -> "Block All"
-    "PAUSED" -> "Paused"
-    else -> ""
 }
 
 /**
@@ -527,16 +516,16 @@ internal data class WallCopy(
         /** "1h 10m today in Instagram" (EVO-034) — what the reach cost. */
         fun timeTodayLine(context: Context, appLabel: String, ms: Long): String =
             context.resources.getString(
-                R.string.wall_time_today, UsageQuery.formatHm(ms), appLabel,
+                R.string.wall_time_today, formatHm(context.appStrings(), ms), appLabel,
             )
 
         /** "Instagram opened 7 times today". */
         fun opensLine(context: Context, appLabel: String, opens: Int): String =
-            context.resources.getQuantityString(R.plurals.wall_opens_today, opens, appLabel, opens)
+            context.resources.getQuantityString(R.plurals.wall_opens_today, opens, opens, appLabel)
 
         private fun mmss(ms: Long): String {
             val total = (ms / 1000L).coerceAtLeast(0L)
-            return "%d:%02d".format(total / 60L, total % 60L)
+            return "${total / 60L}:${twoDigits((total % 60L).toInt())}"
         }
 
         /**
@@ -548,9 +537,11 @@ internal data class WallCopy(
         private fun clockAt(context: Context, ms: Long): String {
             val c = Calendar.getInstance().apply { timeInMillis = ms }
             return clockLabel(
+                context.appStrings(),
                 c.get(Calendar.HOUR_OF_DAY),
                 c.get(Calendar.MINUTE),
-                android.text.format.DateFormat.is24HourFormat(context),
+                // The application's, not this context's: see `Context.inAppLanguage`.
+                android.text.format.DateFormat.is24HourFormat(context.applicationContext),
             )
         }
     }

@@ -2,6 +2,7 @@ package com.errorxperts.detoxo.overlay
 
 import android.content.Context
 import android.util.Log
+import com.errorxperts.detoxo.R
 import kotlin.random.Random
 import org.json.JSONObject
 
@@ -9,9 +10,10 @@ import org.json.JSONObject
 internal data class Quote(val text: String, val writer: String)
 
 /**
- * The Quotes wall's quotes: `assets/content/motivational_quotes.json`, read
- * from the Flutter asset bundle (the `widget/Manrope.kt` pattern) once per
- * process, then one per wall at random — never the same one twice in a row.
+ * The Quotes wall's quotes: `assets/content/motivational_quotes[_<lang>].json`,
+ * read from the Flutter asset bundle (the `widget/Manrope.kt` pattern) once per
+ * process and language, then one per wall at random — never the same one twice
+ * in a row.
  * Main thread only, like the overlay that asks.
  *
  * ponytail: the first Quotes wall pays the ~16 KB read + parse on the main
@@ -21,26 +23,30 @@ internal data class Quote(val text: String, val writer: String)
 internal object QuoteBook {
 
     private const val TAG = "QuoteBook"
-    private const val ASSET = "flutter_assets/assets/content/motivational_quotes.json"
+    private const val ASSET = "flutter_assets/assets/content/motivational_quotes"
 
-    /** When the asset is missing or unreadable — the wall never goes blank. */
-    val FALLBACK = Quote("Stay focused. The feed can wait.", "")
-
-    private var quotes: List<Quote>? = null
+    private var language = ""
+    private var quotes: List<Quote> = emptyList()
     private var last = -1
 
+    /** [context] in the app's language (`Context.inAppLanguage`). */
     fun next(context: Context, random: Random = Random.Default): Quote {
-        val all = quotes ?: load(context).also { quotes = it }
-        if (all.isEmpty()) return FALLBACK
-        val i = pick(all.size, last, random)
+        val wanted = context.getString(R.string.language_code)
+        if (wanted != language) {
+            language = wanted
+            quotes = load(context, if (wanted == "en") "" else "_$wanted").ifEmpty { load(context, "") }
+        }
+        // The asset is missing or unreadable — the wall never goes blank.
+        if (quotes.isEmpty()) return Quote(context.getString(R.string.quote_fallback), "")
+        val i = pick(quotes.size, last, random)
         last = i
-        return all[i]
+        return quotes[i]
     }
 
-    private fun load(context: Context): List<Quote> = try {
-        context.assets.open(ASSET).bufferedReader().use { parse(it.readText()) }
+    private fun load(context: Context, suffix: String): List<Quote> = try {
+        context.assets.open("$ASSET$suffix.json").bufferedReader().use { parse(it.readText()) }
     } catch (t: Throwable) {
-        Log.w(TAG, "quotes unreadable: ${t.message}")
+        Log.w(TAG, "quotes$suffix unreadable: ${t.message}")
         emptyList()
     }
 

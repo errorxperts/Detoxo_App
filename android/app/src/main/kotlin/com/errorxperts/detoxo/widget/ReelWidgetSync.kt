@@ -10,6 +10,7 @@ import com.errorxperts.detoxo.engine.ConfigStore
 import com.errorxperts.detoxo.engine.ContentCounterStore
 import com.errorxperts.detoxo.engine.DateKeys
 import com.errorxperts.detoxo.engine.RuleEngine
+import com.errorxperts.detoxo.l10n.appStrings
 
 /**
  * The one writer of the home-widget payload (IM-01): builds it from the
@@ -167,6 +168,7 @@ object ReelWidgetSync {
         }
         write(app, payload)
         val key = WidgetPayload.visibleKey(
+            app.appStrings(),
             payload,
             now,
             HomeWidgets.zoneOffsetMin(now),

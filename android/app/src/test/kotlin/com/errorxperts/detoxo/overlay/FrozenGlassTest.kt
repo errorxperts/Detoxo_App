@@ -1,5 +1,7 @@
 package com.errorxperts.detoxo.overlay
 
+import com.errorxperts.detoxo.l10n.EnglishStrings
+import com.errorxperts.detoxo.l10n.clockLabel
 import com.errorxperts.detoxo.widget.repoFile
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -55,12 +57,12 @@ class FrozenGlassTest {
 
     @Test
     fun clockLabelsFollowTheDeviceClock() {
-        assertEquals("11 PM", clockLabel(23, 0, false))
-        assertEquals("7:30 AM", clockLabel(7, 30, false))
-        assertEquals("12 AM", clockLabel(0, 0, false))
-        assertEquals("12:05 PM", clockLabel(12, 5, false))
-        assertEquals("23:00", clockLabel(23, 0, true))
-        assertEquals("07:05", clockLabel(7, 5, true))
+        assertEquals("11 PM", clockLabel(EnglishStrings, 23, 0, false))
+        assertEquals("7:30 AM", clockLabel(EnglishStrings, 7, 30, false))
+        assertEquals("12 AM", clockLabel(EnglishStrings, 0, 0, false))
+        assertEquals("12:05 PM", clockLabel(EnglishStrings, 12, 5, false))
+        assertEquals("23:00", clockLabel(EnglishStrings, 23, 0, true))
+        assertEquals("07:05", clockLabel(EnglishStrings, 7, 5, true))
     }
 
     @Test

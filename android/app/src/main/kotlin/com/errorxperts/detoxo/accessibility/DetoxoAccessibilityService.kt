@@ -50,6 +50,7 @@ import com.errorxperts.detoxo.engine.SuppressionDecision
 import com.errorxperts.detoxo.engine.UnblockRegistry
 import com.errorxperts.detoxo.engine.WebBlockEngine
 import com.errorxperts.detoxo.engine.recycleSafe
+import com.errorxperts.detoxo.l10n.inAppLanguage
 import com.errorxperts.detoxo.overlay.BlockScreenOverlay
 import com.errorxperts.detoxo.overlay.BlockScreenPayload
 import com.errorxperts.detoxo.overlay.NudgeOverlay
@@ -58,6 +59,7 @@ import com.errorxperts.detoxo.receivers.WatchdogJobService
 import com.errorxperts.detoxo.widget.ReelWidgetSync
 import com.errorxperts.detoxo.widget.WidgetModel
 import java.util.ArrayDeque
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -340,6 +342,9 @@ class DetoxoAccessibilityService : AccessibilityService() {
     val contentCounter by lazy { ContentCounter(this) }
     // The night-mode bits last seen, so only a real flip redraws the widgets.
     private var nightMode = Configuration.UI_MODE_NIGHT_UNDEFINED
+
+    /** The phone's language at the last config change, to notice the next one. */
+    private var deviceLocale: Locale? = null
     private val lastCountEventByPackage = ConcurrentHashMap<String, Long>()
     // Consecutive counting-pass misses per package, cycling 0..DFS_SKIP: the
     // stage-3 DFS runs only at 0 (see countContent). Main thread only.
@@ -462,6 +467,7 @@ class DetoxoAccessibilityService : AccessibilityService() {
         WatchdogJobService.schedule(this)
         WatchdogJobService.clearAlert(this, store)
         nightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        deviceLocale = resources.configuration.locales[0]
         // The widgets' tracking flag follows the service; "Turn on tracking" clears.
         ReelWidgetSync.push(this, ReelWidgetSync.Reason.SETTINGS)
         ServiceEventBus.post("serviceStatus", mapOf("running" to true))
@@ -476,10 +482,26 @@ class DetoxoAccessibilityService : AccessibilityService() {
      */
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        val locale = newConfig.locales[0]
+        if (locale != deviceLocale) {
+            deviceLocale = locale
+            onLanguageChanged()
+            ReelWidgetSync.push(this, ReelWidgetSync.Reason.PLAN)
+        }
         val night = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
         if (night == nightMode) return
         nightMode = night
         ReelWidgetSync.push(this, ReelWidgetSync.Reason.SETTINGS)
+        contentCounter.onStyleChanged()
+    }
+
+    /**
+     * The words changed, by a pick in Detoxo or by the phone's own language:
+     * re-word what is standing. The wall and the nudge read theirs when shown,
+     * and the caller redraws the widgets ([ReelWidgetSync]).
+     */
+    fun onLanguageChanged() {
+        startAsForeground() // also renames the notification channel
         contentCounter.onStyleChanged()
     }
 
@@ -1240,11 +1262,16 @@ class DetoxoAccessibilityService : AccessibilityService() {
         if (!shown) {
             Toast.makeText(
                 this,
-                if (adult) getString(R.string.toast_blocked_adult) else getString(R.string.toast_blocked, host),
+                blockedToast(if (adult) null else host),
                 Toast.LENGTH_SHORT,
             ).show()
         }
         pressBackWithRateLimit()
+    }
+
+    /** "Instagram is blocked by Detoxo"; a null [name] is an adult site, which is never named (EVO-018). */
+    private fun blockedToast(name: String?): String = inAppLanguage().run {
+        if (name == null) getString(R.string.toast_blocked_adult) else getString(R.string.toast_blocked, name)
     }
 
     // ---- Block execution ---------------------------------------------------
@@ -1290,7 +1317,7 @@ class DetoxoAccessibilityService : AccessibilityService() {
             shown = raiseWall(payload, backStaysOver(pkg), raisedOver = pkg)
             if (!shown) {
                 Toast.makeText(
-                    this, getString(R.string.toast_blocked, payload.displayName), Toast.LENGTH_SHORT,
+                    this, blockedToast(payload.displayName), Toast.LENGTH_SHORT,
                 ).show()
             }
         }
@@ -1685,7 +1712,7 @@ class DetoxoAccessibilityService : AccessibilityService() {
             raisedOver = pkg,
         )
         if (!shown) {
-            Toast.makeText(this, getString(R.string.toast_blocked, label), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, blockedToast(label), Toast.LENGTH_SHORT).show()
         }
         blockVibrate()
         performGlobalAction(GLOBAL_ACTION_HOME)
@@ -1970,20 +1997,21 @@ class DetoxoAccessibilityService : AccessibilityService() {
 
     private fun startAsForeground() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val words = inAppLanguage()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                getString(R.string.fgs_channel_name),
+                words.getString(R.string.fgs_channel_name),
                 NotificationManager.IMPORTANCE_LOW,
             ).apply {
                 setShowBadge(false)
-                description = getString(R.string.fgs_channel_description)
+                description = words.getString(R.string.fgs_channel_description)
             }
             nm.createNotificationChannel(channel)
         }
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(getString(R.string.fgs_title))
-            .setContentText(getString(R.string.fgs_text))
+            .setContentTitle(words.getString(R.string.fgs_title))
+            .setContentText(words.getString(R.string.fgs_text))
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)

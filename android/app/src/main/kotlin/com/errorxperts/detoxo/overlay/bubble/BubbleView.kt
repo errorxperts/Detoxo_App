@@ -14,6 +14,8 @@ import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
+import com.errorxperts.detoxo.R
+import com.errorxperts.detoxo.l10n.appStrings
 import com.errorxperts.detoxo.overlay.bubble.faces.fade
 import kotlin.math.roundToInt
 
@@ -64,7 +66,9 @@ internal class BubbleView(
     private var pct = 0
     private var remainingText = ""
     private var clock = BubbleModel.clock(0)
-    private var shortTime = BubbleModel.shortTime(0)
+    private val strings = context.appStrings()
+    private val leftCaption = strings.get(R.string.bubble_left)
+    private var shortTime = BubbleModel.shortTime(strings, 0)
 
     // ── Animated values ──
     private var blend = 1f
@@ -153,7 +157,7 @@ internal class BubbleView(
         val oldWidth = timerWidthPx()
         watchSeconds = seconds
         clock = BubbleModel.clock(seconds)
-        shortTime = BubbleModel.shortTime(seconds)
+        shortTime = BubbleModel.shortTime(strings, seconds)
         updateLabel()
         if (expand > 0f && timerWidthPx() != oldWidth) envelopeChanged() else invalidate()
     }
@@ -359,9 +363,9 @@ internal class BubbleView(
         if (count < 0) return
         val rem = remaining
         contentDescription = when {
-            open -> BubbleModel.openLabel(watchSeconds)
-            rem != null -> BubbleModel.remainingLabel(rem)
-            else -> BubbleModel.collapsedLabel(count, watchSeconds, spec.variant)
+            open -> BubbleModel.openLabel(strings, watchSeconds)
+            rem != null -> BubbleModel.remainingLabel(strings, rem)
+            else -> BubbleModel.collapsedLabel(strings, count, watchSeconds, spec.variant)
         }
     }
 
@@ -401,7 +405,7 @@ internal class BubbleView(
                 scale = countScale, letterSpacing = f.u(-0.6f), alpha = countAlpha,
                 glowPx = glow, glowColor = glowColor,
             )
-            paints.text(c, "left", f.x(34f), f.y(52f), f.u(11f), ink, extraBold = false, alpha = countAlpha)
+            paints.text(c, leftCaption, f.x(34f), f.y(52f), f.u(11f), ink, extraBold = false, alpha = countAlpha)
         } else if (face.shellCount) {
             paints.text(
                 c, countText, f.x(34f), f.y(34f), f.u(face.countSize), face.countColor(f),

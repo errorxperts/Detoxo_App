@@ -17,6 +17,7 @@ import android.util.Log
 import android.widget.RemoteViews
 import com.errorxperts.detoxo.MainActivity
 import com.errorxperts.detoxo.R
+import com.errorxperts.detoxo.l10n.appStrings
 import java.util.TimeZone
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
@@ -154,7 +155,7 @@ object HomeWidgets {
 
     /**
      * Worker only. Android 15+ shows each family's real demo face in the
-     * widget picker; published once per versionCode, since the system
+     * widget picker; published once per versionCode and language, since the system
      * rate-limits it. A refused family is retried on the next refresh.
      * Older launchers show each family's checked-in picture instead
      * (`android:previewImage`, EVO-071).
@@ -164,8 +165,9 @@ object HomeWidgets {
         val version = ctx.packageManager
             .getPackageInfo(ctx.packageName, PackageManager.PackageInfoFlags.of(0L))
             .longVersionCode
+        val wanted = "$version|${ctx.appStrings().get(R.string.language_code)}"
         val prefs = ReelWidgetSync.prefs(ctx)
-        if (prefs.getLong(KEY_PREVIEWS_VERSION, -1L) == version) return
+        if (prefs.getString(KEY_PREVIEWS, null) == wanted) return
         val mgr = AppWidgetManager.getInstance(ctx) ?: return
         // Every family is tried, so one refusal doesn't hold back the rest.
         val published = WidgetFamily.entries.map {
@@ -175,7 +177,7 @@ object HomeWidgets {
                 previewViews(ctx, it),
             )
         }.all { it }
-        if (published) prefs.edit().putLong(KEY_PREVIEWS_VERSION, version).apply()
+        if (published) prefs.edit().putString(KEY_PREVIEWS, wanted).apply()
     }
 
     /** [family]'s Small face on the board's demo day, for the pin dialog and the picker. */
@@ -213,6 +215,7 @@ object HomeWidgets {
     internal fun model(ctx: Context, payload: WidgetPayload, plan: PlanState = ReelWidgetSync.plan(ctx)): WidgetModel {
         val now = System.currentTimeMillis()
         return WidgetModel(
+            ctx.appStrings(),
             payload,
             now,
             zoneOffsetMin(now),
@@ -258,7 +261,7 @@ object HomeWidgets {
     /** The picker / pin previews' limit. */
     private const val PREVIEW_LIMIT_MINUTES = 120
     private const val TABLET_DP = 600
-    private const val KEY_PREVIEWS_VERSION = "widget_previews_version"
+    private const val KEY_PREVIEWS = "widget_previews"
 }
 
 /** IM-08: where a widget tap leads, decided at tap time. The wire is the name (Dart `WidgetTapTarget`). */

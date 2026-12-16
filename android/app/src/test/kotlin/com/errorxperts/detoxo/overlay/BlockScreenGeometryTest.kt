@@ -1,5 +1,7 @@
 package com.errorxperts.detoxo.overlay
 
+import com.errorxperts.detoxo.l10n.EnglishStrings
+import com.errorxperts.detoxo.l10n.planLabel
 import com.errorxperts.detoxo.widget.withAlpha
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -69,20 +71,20 @@ class BlockScreenGeometryTest {
 
     @Test
     fun planLabelsAreTheUserFacingNames() {
-        assertEquals("Conscious", planLabel("CURIOUS", 1))
-        assertEquals("One Reel", planLabel("ONE_REEL", 1))
-        assertEquals("Unblock", planLabel("ONE_REEL", 5))
-        assertEquals("Block All", planLabel("BLOCK_ALL", 1))
-        assertEquals("Paused", planLabel("PAUSED", 1))
-        assertEquals("", planLabel("", 1))
-        assertEquals("", planLabel("weird", 1))
+        assertEquals("Conscious", planLabel(EnglishStrings, "CURIOUS", 1))
+        assertEquals("One Reel", planLabel(EnglishStrings, "ONE_REEL", 1))
+        assertEquals("Unblock", planLabel(EnglishStrings, "ONE_REEL", 5))
+        assertEquals("Block All", planLabel(EnglishStrings, "BLOCK_ALL", 1))
+        assertEquals("Paused", planLabel(EnglishStrings, "PAUSED", 1))
+        assertEquals("", planLabel(EnglishStrings, "", 1))
+        assertEquals("", planLabel(EnglishStrings, "weird", 1))
     }
 
     @Test
     fun theWireTokenNeverReachesALabel() {
         for (token in listOf("CURIOUS", "ONE_REEL", "BLOCK_ALL", "PAUSED", "")) {
             for (allowance in listOf(1, 5)) {
-                assertFalse(planLabel(token, allowance).contains("curious", ignoreCase = true))
+                assertFalse(planLabel(EnglishStrings, token, allowance).contains("curious", ignoreCase = true))
             }
         }
     }

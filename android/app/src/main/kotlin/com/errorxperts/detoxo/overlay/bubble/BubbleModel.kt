@@ -1,5 +1,8 @@
 package com.errorxperts.detoxo.overlay.bubble
 
+import com.errorxperts.detoxo.R
+import com.errorxperts.detoxo.l10n.Strings
+import com.errorxperts.detoxo.l10n.formatHm
 import com.errorxperts.detoxo.widget.WidgetPayload
 import com.errorxperts.detoxo.widget.WidgetTokens
 import java.util.Locale
@@ -17,20 +20,13 @@ internal object BubbleModel {
     private const val MAX = WidgetTokens.MAX_TIER
 
     private val MASCOT_LINES = listOf(
-        "Glass · happy to see you",
-        "Green · big smile",
-        "Lime · surprised, that many already?",
-        "Amber · worried",
-        "Orange-red · upset",
-        "Deep red · palm up: stop",
+        R.string.bubble_mascot_glass, R.string.bubble_mascot_green, R.string.bubble_mascot_lime,
+        R.string.bubble_mascot_amber, R.string.bubble_mascot_orange, R.string.bubble_mascot_red,
     )
 
     enum class TierChange { NONE, DOWN, UP }
 
     private fun nonNeg(v: Int) = if (v < 0) 0 else v
-
-    /** `n reel` / `n reels`: singular only for exactly 1. */
-    private fun reels(n: Int) = if (n == 1) "reel" else "reels"
 
     /** 0 for no reels, then one tier per hundred, capped at the final tier. */
     fun tier(count: Int): Int = WidgetPayload.tierOf(count)
@@ -44,12 +40,7 @@ internal object BubbleModel {
     }
 
     /** `21m`, `1h 12m`, `2h`. */
-    fun shortTime(seconds: Int): String {
-        val s = nonNeg(seconds)
-        if (s < 3600) return "${s / 60}m"
-        val m = s % 3600 / 60
-        return if (m == 0) "${s / 3600}h" else "${s / 3600}h ${m}m"
-    }
+    fun shortTime(strings: Strings, seconds: Int): String = formatHm(strings, seconds * 1000L)
 
     /** `21:56`, `1:12:08`. */
     fun clock(seconds: Int): String {
@@ -72,11 +63,11 @@ internal object BubbleModel {
         return (n / STEP + 1) * STEP - n
     }
 
-    fun nextLine(count: Int): String {
+    fun nextLine(strings: Strings, count: Int): String {
         val n = nonNeg(count)
-        if (n == 0) return "First reel turns it green."
-        if (tier(n) == MAX) return "Final colour reached."
-        return "${toNext(n)} ${reels(toNext(n))} to the next colour."
+        if (n == 0) return strings.get(R.string.bubble_first_reel)
+        if (tier(n) == MAX) return strings.get(R.string.bubble_final_reached)
+        return strings.plural(R.plurals.bubble_to_next, toNext(n), toNext(n))
     }
 
     fun isDial(variant: String): Boolean = variant in DIALS
@@ -89,20 +80,25 @@ internal object BubbleModel {
     }
 
     /** Spoken label of the collapsed bubble. */
-    fun collapsedLabel(count: Int, seconds: Int, variant: String): String {
+    fun collapsedLabel(strings: Strings, count: Int, seconds: Int, variant: String): String {
         val tail = when {
-            !isDial(variant) -> "${shortTime(seconds)} watched"
-            tier(count) == MAX -> "final colour"
-            else -> "${toNext(count)} to the next colour"
+            !isDial(variant) -> strings.get(R.string.bubble_a11y_watched, shortTime(strings, seconds))
+            tier(count) == MAX -> strings.get(R.string.bubble_a11y_final)
+            else -> strings.get(R.string.bubble_a11y_to_next, toNext(count))
         }
-        return "${countText(count)} ${reels(count)} today, $tail. Tap to show the timer."
+        val n = nonNeg(count)
+        val reels = strings.plural(R.plurals.reels_count, n, n, countText(n))
+        return tapForTimer(strings, strings.get(R.string.bubble_a11y, reels, tail))
     }
 
-    fun openLabel(seconds: Int): String =
-        "Watch time today ${clock(seconds)}. Tap to show the reel count."
+    private fun tapForTimer(strings: Strings, line: String) = "$line ${strings.get(R.string.bubble_a11y_tap_timer)}"
+
+    fun openLabel(strings: Strings, seconds: Int): String =
+        strings.get(R.string.bubble_a11y_open, clock(seconds))
 
     /** Spoken label of the collapsed One Reel "N left" badge. */
-    fun remainingLabel(n: Int): String = "$n ${reels(n)} left. Tap to show the timer."
+    fun remainingLabel(strings: Strings, n: Int): String =
+        tapForTimer(strings, strings.plural(R.plurals.bubble_a11y_left, n, n))
 
     fun bezelLit(count: Int): Int = if (tier(count) == MAX) 10 else pct(count) / 10
 
@@ -110,7 +106,7 @@ internal object BubbleModel {
 
     fun sandBottom(pct: Int): Float = 53f - pct * 0.22f
 
-    fun mascotLine(tier: Int): String = MASCOT_LINES[tier.coerceIn(0, MAX)]
+    fun mascotLine(strings: Strings, tier: Int): String = strings.get(MASCOT_LINES[tier.coerceIn(0, MAX)])
 
     fun transition(oldTier: Int, newTier: Int): TierChange = when {
         newTier > oldTier -> TierChange.UP

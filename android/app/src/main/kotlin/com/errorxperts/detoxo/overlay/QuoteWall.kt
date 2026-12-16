@@ -9,6 +9,7 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
 import android.text.Layout
@@ -321,6 +322,8 @@ internal class QuoteWallView(
             .setLineSpacing(sp(lineSp) - paint.fontSpacing, 1f)
             .setMaxLines(maxLines)
             .setEllipsize(TextUtils.TruncateAt.END)
+            // Hindi, Tamil… draw in a system font taller than Manrope: give them its line.
+            .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) setUseLineSpacingFromFallbacks(true) }
             .build()
 
     private fun dp(v: Float): Float = v * density

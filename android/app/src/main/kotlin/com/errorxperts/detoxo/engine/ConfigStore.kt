@@ -335,6 +335,15 @@ class ConfigStore(context: Context) {
         get() = prefs.getString(KEY_APP_THEME_MODE, "") ?: ""
         set(value) = prefs.edit().putString(KEY_APP_THEME_MODE, value).apply()
 
+    /**
+     * The language picked in Detoxo: an ISO 639-1 code, or [LANGUAGE_SYSTEM]
+     * to follow the device (Dart `AppLanguage.wire`), pushed with the settings.
+     * Every native string resolves through it (`Context.inAppLanguage`).
+     */
+    var appLanguage: String
+        get() = prefs.getString(KEY_APP_LANGUAGE, null) ?: LANGUAGE_SYSTEM
+        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
+
     // ── Rules (schedules / daily limits) ────────────────────────────────────
 
     /**
@@ -504,6 +513,8 @@ class ConfigStore(context: Context) {
         private const val KEY_WEB_BLOCK_TOTAL = "web_block_total"
         private const val KEY_BLOCK_SCREEN_STYLE = "block_screen_style"
         private const val KEY_APP_THEME_MODE = "app_theme_mode"
+        private const val KEY_APP_LANGUAGE = "app_language"
+        const val LANGUAGE_SYSTEM = "SYSTEM"
         private const val KEY_RULES = "rules_json"
         private const val KEY_NEXT_BOUNDARY = "next_boundary_ms"
         private const val KEY_NUDGE_ENABLED = "nudge_enabled"

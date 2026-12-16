@@ -121,18 +121,6 @@ internal fun hueRotateSaturate(degrees: Double, saturate: Double): FloatArray {
 internal fun accentIconMatrix(main: Int, saturate: Float = DxTokens.ICON_SATURATE_ON): FloatArray =
     hueRotateSaturate(hueOf(main) - DxTokens.ICON_BASE_HUE, saturate.toDouble())
 
-/**
- * A wall-clock label: "23:00" / "07:05" on a 24-hour clock ([is24]), else
- * "11 PM", "7:30 AM", "12 AM" — a zero minute dropped, as Dart's
- * `formatLocalTime` does, so a rule picked as "5:30 PM" reads back the same.
- */
-internal fun clockLabel(hour: Int, minute: Int, is24: Boolean): String {
-    if (is24) return "%02d:%02d".format(hour, minute)
-    val h = if (hour % 12 == 0) 12 else hour % 12
-    val suffix = if (hour < 12) "AM" else "PM"
-    return if (minute == 0) "$h $suffix" else "$h:%02d $suffix".format(minute)
-}
-
 /** The four mode icons: the only ones the accent tints. */
 internal val MODE_ICONS = setOf("icon-block-all", "icon-conscious", "icon-one-reel", "icon-pause")
 

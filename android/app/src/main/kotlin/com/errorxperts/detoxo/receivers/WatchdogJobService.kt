@@ -20,6 +20,7 @@ import com.errorxperts.detoxo.engine.AccessibilityCheck
 import com.errorxperts.detoxo.engine.ConfigStore
 import com.errorxperts.detoxo.engine.ServiceEventBus
 import com.errorxperts.detoxo.engine.UsageQuery
+import com.errorxperts.detoxo.l10n.inAppLanguage
 import com.errorxperts.detoxo.widget.ReelWidgetSync
 
 /**
@@ -203,15 +204,16 @@ class WatchdogJobService : JobService() {
                 val nm = context.getSystemService(NotificationManager::class.java)
                     ?: return false
                 if (!nm.areNotificationsEnabled()) return false
+                val words = context.inAppLanguage()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     nm.createNotificationChannel(
                         NotificationChannel(
                             CHANNEL_ID,
-                            context.getString(R.string.watchdog_channel_name),
+                            words.getString(R.string.watchdog_channel_name),
                             NotificationManager.IMPORTANCE_DEFAULT,
                         ).apply {
                             description =
-                                context.getString(R.string.watchdog_channel_description)
+                                words.getString(R.string.watchdog_channel_description)
                         },
                     )
                     // A user-blocked channel drops the notification as
@@ -231,8 +233,8 @@ class WatchdogJobService : JobService() {
                 nm.notify(
                     NOTIF_ID,
                     NotificationCompat.Builder(context, CHANNEL_ID)
-                        .setContentTitle(context.getString(R.string.watchdog_title))
-                        .setContentText(context.getString(R.string.watchdog_text))
+                        .setContentTitle(words.getString(R.string.watchdog_title))
+                        .setContentText(words.getString(R.string.watchdog_text))
                         .setSmallIcon(R.mipmap.ic_launcher)
                         .setContentIntent(tap)
                         .setAutoCancel(true)

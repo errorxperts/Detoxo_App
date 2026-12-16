@@ -1,6 +1,7 @@
 package com.errorxperts.detoxo.widget
 
 import com.errorxperts.detoxo.channels.CommandHandler
+import com.errorxperts.detoxo.l10n.EnglishStrings
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -23,6 +24,7 @@ class WidgetModelTest {
             val c = cases.getJSONObject(i)
             val name = c.getString("name")
             val model = WidgetModel(
+                EnglishStrings,
                 WidgetPayload.parse(c.getJSONObject("payload").toString()),
                 c.getLong("nowMs"),
                 c.getInt("zoneOffsetMin"),
@@ -44,7 +46,7 @@ class WidgetModelTest {
     @Test
     fun aLimitBuiltInCodePastADayReadsAsTheDayNotWrapped() {
         // Int.MAX_VALUE × 60 wraps negative in Int: no limit at all.
-        val model = WidgetModel(WidgetPayload.EMPTY.copy(limitMinutes = Int.MAX_VALUE), 0L, 0, false)
+        val model = WidgetModel(EnglishStrings, WidgetPayload.EMPTY.copy(limitMinutes = Int.MAX_VALUE), 0L, 0, false)
         assertTrue(model.hasLimit)
         assertEquals("Left of 24h", model.limitLabel)
     }
@@ -58,6 +60,7 @@ class WidgetModelTest {
             val name = c.getString("name")
             val s = c.getJSONObject("state")
             val model = WidgetModel(
+                EnglishStrings,
                 WidgetPayload.EMPTY,
                 c.getLong("nowMs"),
                 c.getInt("zoneOffsetMin"),
@@ -81,7 +84,7 @@ class WidgetModelTest {
 
     @Test
     fun thePlanLineTakesNoTrackingOrStaleNote() {
-        val model = WidgetModel(WidgetPayload.EMPTY.copy(updatedAt = 1L, trackingEnabled = false), 36_000_000L, 0, false)
+        val model = WidgetModel(EnglishStrings, WidgetPayload.EMPTY.copy(updatedAt = 1L, trackingEnabled = false), 36_000_000L, 0, false)
         assertEquals("Turn on tracking", model.note)
         assertEquals("Block All is on, every reel is blocked", model.describe(WidgetFamily.PLAN, WidgetSize.LARGE))
     }
@@ -90,6 +93,7 @@ class WidgetModelTest {
     fun theConsciousPlanReadsConsciousNeverItsWireToken() {
         // CURIOUS is the wire token only; every Plan string a user sees or hears says "Conscious".
         val model = WidgetModel(
+            EnglishStrings,
             WidgetPayload.EMPTY,
             0L,
             0,

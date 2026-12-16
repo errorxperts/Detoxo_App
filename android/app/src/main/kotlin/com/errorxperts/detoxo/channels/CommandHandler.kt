@@ -74,6 +74,9 @@ class CommandHandler(
 
         /** Dart `AppThemeMode` wire values — the block screen's Auto theme reads it. */
         val THEME_MODES = setOf("SYSTEM", "LIGHT", "DARK")
+
+        /** The shape of Dart `AppLanguage.code`; one Detoxo has no strings for reads as English. */
+        private val LANGUAGE_CODE = Regex("[a-z]{2,3}")
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -111,6 +114,14 @@ class CommandHandler(
                 call.argument<String>("themeMode")
                     ?.takeIf { it in THEME_MODES }
                     ?.let { store.appThemeMode = it }
+                call.argument<String>("language")
+                    ?.takeIf { it == ConfigStore.LANGUAGE_SYSTEM || LANGUAGE_CODE.matches(it) }
+                    ?.let {
+                        if (it != store.appLanguage) {
+                            store.appLanguage = it
+                            DetoxoAccessibilityService.instance?.onLanguageChanged()
+                        }
+                    }
                 call.argument<Boolean>("vibration")?.let { store.vibrationEnabled = it }
                 call.argument<Boolean>("masterEnabled")?.let { store.masterEnabled = it }
                 call.argument<Number>("pauseUntil")?.let { store.pauseUntil = it.toLong() }
@@ -144,7 +155,8 @@ class CommandHandler(
                     }
                 }
                 DetoxoAccessibilityService.instance?.reload()
-                // EVO-073: the plan, pause or switch the Plan widget shows may have changed.
+                // EVO-073: the plan, pause or switch the Plan widget shows may have changed,
+                // or the language every widget is worded in.
                 ReelWidgetSync.push(context, ReelWidgetSync.Reason.PLAN)
                 result.success(true)
             }

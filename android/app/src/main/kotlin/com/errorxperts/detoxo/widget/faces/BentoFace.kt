@@ -28,7 +28,6 @@ internal object BentoFace : WidgetFace {
 
     // Medium's time: 28 / 800, line height 1, −0.6 (L441).
     private val TIME = TextStyle(28f, 28f, -0.6f, extraBold = true)
-    private const val TIME_SPENT = "Time spent"
 
     override fun draw(p: WidgetPainter, size: WidgetSize, m: WidgetModel) {
         val count = Ink.tier(m.tier, p.dark, p.brand)
@@ -61,7 +60,7 @@ internal object BentoFace : WidgetFace {
         // (label 16, time 28, status 16): the DS-08 note takes its label.
         p.rect(202f, 8f, p.w - 8f, b, 28f, mod.band)
         val room = p.w - 242f
-        p.text(m.note ?: TIME_SPENT, 218f, 24f, LBL_S, mod.muted, maxWidth = room)
+        p.text(m.note ?: m.timeSpent, 218f, 24f, LBL_S, mod.muted, maxWidth = room)
         p.text(m.time, 218f, 40f + (p.h - 108f) / 2f, TIME, mod.ink, maxWidth = room)
         p.circle(222f, p.h - 32f, 4f, mod.fill) // the 8-unit dot, then gap 6
         p.text(m.nextShort, 232f, p.h - 40f, LBL_S, mod.muted, maxWidth = room - 14f)
@@ -80,7 +79,7 @@ internal object BentoFace : WidgetFace {
         val room = mw - 42f
         // Time module, radii 28 28 28 66: the DS-08 note takes its label.
         p.fill(p.shape(10f, top, 10f + mw, p.h - 10f, 28f, 28f, 28f, 66f), mod.band)
-        p.text(m.note ?: TIME_SPENT, 34f, top + 18f, LBL_S, mod.muted, maxWidth = room)
+        p.text(m.note ?: m.timeSpent, 34f, top + 18f, LBL_S, mod.muted, maxWidth = room)
         p.text(m.time, 34f, p.h - 28f - VAL.lineHeight, VAL, mod.ink, maxWidth = room)
         // Next module, radii 28 28 66 28: the label at 18 / 18, the 44-unit mini ring at right 18 / top 12.
         val next = p.w - 10f - mw

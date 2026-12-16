@@ -1,5 +1,6 @@
 package com.errorxperts.detoxo.widget
 
+import com.errorxperts.detoxo.l10n.EnglishStrings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,7 +84,7 @@ class WidgetPayloadTest {
         val now = 1_791_668_400_000L // 21:40 UTC
         val base = WidgetPayload.demo(120, "system", false, now)
         fun key(p: WidgetPayload = base, at: Long = now, use24h: Boolean = false, systemDark: Boolean = false) =
-            WidgetPayload.visibleKey(p, at, 0, use24h, systemDark)
+            WidgetPayload.visibleKey(EnglishStrings, p, at, 0, use24h, systemDark)
         val k = key()
 
         // Invisible: seconds inside the same minute, a newer build, the motion
@@ -120,16 +121,16 @@ class WidgetPayloadTest {
         val updated = 1_774_740_600_000L
         val p = WidgetPayload.demo(120, "system", false, updated)
         val now = updated + 100 * MIN
-        val atNowOffset = WidgetPayload.visibleKey(p, now, 60, false, false)
-        assertEquals(atNowOffset, WidgetPayload.visibleKey(p, now, 60, false, false, updatedZoneOffsetMin = 60))
-        assertNotEquals(atNowOffset, WidgetPayload.visibleKey(p, now, 60, false, false, updatedZoneOffsetMin = 0))
+        val atNowOffset = WidgetPayload.visibleKey(EnglishStrings, p, now, 60, false, false)
+        assertEquals(atNowOffset, WidgetPayload.visibleKey(EnglishStrings, p, now, 60, false, false, updatedZoneOffsetMin = 60))
+        assertNotEquals(atNowOffset, WidgetPayload.visibleKey(EnglishStrings, p, now, 60, false, false, updatedZoneOffsetMin = 0))
     }
 
     @Test
     fun visibleKeyFollowsWhatThePlanFaceShows() {
         val now = 1_791_000_000_000L
         val p = WidgetPayload.demo(120, "system", false, now)
-        fun key(plan: PlanState, at: Long = now) = WidgetPayload.visibleKey(p, at, 0, false, false, plan = plan)
+        fun key(plan: PlanState, at: Long = now) = WidgetPayload.visibleKey(EnglishStrings, p, at, 0, false, false, plan = plan)
         val paused = PlanState.DEMO.copy(pauseUntil = now + 4 * MIN)
         // Block All draws no count: the count alone changes nothing.
         assertEquals(key(PlanState.DEMO), key(PlanState.DEMO.copy(reelsConsumed = 3)))

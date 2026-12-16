@@ -158,18 +158,6 @@ object UsageQuery {
             ?.coerceAtLeast(0L)
             ?: 0L
 
-    /** "1h 10m" / "12m" — the wall's spoken form, mirroring Dart `formatHm`. */
-    internal fun formatHm(ms: Long): String {
-        val totalMinutes = (ms / 60000L).coerceAtLeast(0L)
-        val h = totalMinutes / 60L
-        val m = totalMinutes % 60L
-        return when {
-            h == 0L -> "${m}m"
-            m == 0L -> "${h}h"
-            else -> "${h}h ${m}m"
-        }
-    }
-
     private fun usageStats(context: Context): UsageStatsManager =
         context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
 }
