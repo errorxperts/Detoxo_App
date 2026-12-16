@@ -90,7 +90,6 @@ class _ProtectedAppsViewState extends State<_ProtectedAppsView> {
           child: EmptyState(
             icon: Icons.error_outline,
             title: l10n.protectedLoadFailed,
-            subtitle: state.error,
             action: SecondaryButton(
               label: l10n.commonRetry,
               onPressed: () => context.read<ProtectedAppsCubit>().load(),

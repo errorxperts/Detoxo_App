@@ -402,7 +402,6 @@ class _AppBlockViewState extends State<_AppBlockView> {
         EmptyState(
           icon: Icons.error_outline,
           title: l10n.appBlockLoadFailed,
-          subtitle: state.error,
           action: SecondaryButton(
             label: l10n.commonRetry,
             onPressed: () => context.read<TargetsCubit>().load(),

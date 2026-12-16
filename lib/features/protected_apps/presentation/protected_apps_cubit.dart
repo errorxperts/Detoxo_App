@@ -1,3 +1,4 @@
+import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/core/utils/package_name.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/protected_apps/domain/entities/protected_app.dart';
@@ -49,7 +50,8 @@ class ProtectedAppsCubit extends Cubit<ProtectedAppsState> {
       // Re-sync native on entry so it matches whatever is persisted (cheap:
       // native skips an unchanged set entirely).
       await _push();
-    } on Object catch (e) {
+    } on Object catch (e, s) {
+      AppLogger.e('protected apps load failed', e, s);
       emit(
         ProtectedAppsState(
           isLoading: false,

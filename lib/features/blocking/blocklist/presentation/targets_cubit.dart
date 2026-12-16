@@ -1,4 +1,5 @@
 import 'package:detoxo/core/services/firebase/performance/performance_service.dart';
+import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/block_target.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:equatable/equatable.dart';
@@ -22,7 +23,8 @@ class TargetsCubit extends Cubit<TargetsState> {
     try {
       final targets = await _traced('load_block_targets', _loadTargets);
       emit(TargetsState(targets: targets));
-    } on Exception catch (e) {
+    } on Exception catch (e, s) {
+      AppLogger.e('block targets load failed', e, s);
       emit(TargetsState(error: e.toString()));
     }
   }
