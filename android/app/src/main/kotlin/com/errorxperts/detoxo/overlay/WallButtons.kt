@@ -166,9 +166,14 @@ internal class WallButtons(
             addState(intArrayOf(), scaleTo(1f))
         }
 
-        /** `AppCurves.press`: cubic-bezier(.34, 1.56, .64, 1), which overshoots on the way. */
+        /**
+         * `AppCurves.press`: cubic-bezier(.34, 1.56, .64, 1), which overshoots on the way.
+         *
+         * The null target needs its type: a bare `null` resolves to the inherited
+         * `ValueAnimator` overload, which reads it as a first value and throws.
+         */
         fun scaleTo(s: Float): Animator = ObjectAnimator.ofPropertyValuesHolder(
-            null,
+            null as Any?,
             PropertyValuesHolder.ofFloat(View.SCALE_X, s),
             PropertyValuesHolder.ofFloat(View.SCALE_Y, s),
         ).setDuration(PRESS_MS).apply { interpolator = PathInterpolator(0.34f, 1.56f, 0.64f, 1f) }
