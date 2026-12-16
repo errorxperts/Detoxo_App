@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
@@ -69,7 +70,11 @@ class _WebBlockView extends StatelessWidget {
         child: BlocConsumer<WebBlockCubit, WebBlockState>(
           listenWhen: (p, c) => p.error != c.error && c.error != null,
           listener: (context, state) {
-            GlassToast.show(context, state.error!, tone: AppTone.danger);
+            GlassToast.show(
+              context,
+              state.error!(context.l10n),
+              tone: AppTone.danger,
+            );
             context.read<WebBlockCubit>().clearError();
           },
           // No buildWhen: stats events are rare while this screen is visible
@@ -191,7 +196,10 @@ class _StatsSection extends StatelessWidget {
               Expanded(
                 child: StatCard(
                   label: 'Focus saved',
-                  text: formatHm(Duration(minutes: stats.focusMinutesSaved)),
+                  text: formatHm(
+                    context.l10n,
+                    Duration(minutes: stats.focusMinutesSaved),
+                  ),
                   icon: Icons.timer_outlined,
                 ),
               ),
@@ -664,7 +672,7 @@ class _SiteSheetState extends State<_SiteSheet> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.entry?.pattern ?? '',
   );
-  String? _error;
+  L10nText? _error;
 
   bool get _isEdit => widget.entry != null;
 
@@ -716,7 +724,7 @@ class _SiteSheetState extends State<_SiteSheet> {
           },
           decoration: InputDecoration(
             hintText: 'e.g. youtube.com',
-            errorText: _error,
+            errorText: _error?.call(context.l10n),
             prefixIcon: const Icon(Icons.public),
           ),
         ),

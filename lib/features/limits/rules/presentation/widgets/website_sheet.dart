@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/rules/presentation/widgets/removable_chips.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/entities/popular_site.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/utils/domain_validator.dart';
@@ -27,7 +28,7 @@ class WebsiteSheet extends StatefulWidget {
 class _WebsiteSheetState extends State<WebsiteSheet> {
   late final List<String> _hosts = [...widget.initial];
   final _controller = TextEditingController();
-  String? _error;
+  L10nText? _error;
 
   @override
   void dispose() {
@@ -97,7 +98,7 @@ class _WebsiteSheetState extends State<WebsiteSheet> {
           },
           decoration: InputDecoration(
             hintText: 'e.g. news.example.com',
-            errorText: _error,
+            errorText: _error?.call(context.l10n),
             prefixIcon: const Icon(Icons.public),
             suffixIcon: IconButton(
               icon: const Icon(Icons.add),

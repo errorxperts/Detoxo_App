@@ -1,0 +1,13 @@
+# UI text. The template is English; `flutter gen-l10n` (also run by every
+# `flutter pub get` / build) writes the typed accessors. How to add a string or
+# a language: docs/code_docs/32-localization.md.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/generated/l10n
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+format: true
+# First = the fallback for a device language we do not ship. Without it the
+# list is alphabetical and an unsupported device would open in Bengali.
+preferred-supported-locales: [en]

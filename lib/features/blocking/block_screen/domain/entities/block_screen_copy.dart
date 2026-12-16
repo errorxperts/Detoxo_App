@@ -1,6 +1,7 @@
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_payload.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_style.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
+import 'package:detoxo/generated/l10n/app_localizations.dart';
 
 /// One action button on the wall, in display order.
 class BlockScreenButton {
@@ -27,11 +28,10 @@ class BlockScreenButton {
   final bool icon;
 }
 
-/// MIRROR CONTRACT: every string here reproduces the native wall's copy
-/// (`res/values/strings.xml` + `WallCopy` in `overlay/BlockScreenRenderer.kt`),
-/// so the Flutter preview reads exactly like the real thing. Edit the Kotlin
-/// and the resources first, then mirror here — `block_screen_test.dart` pins
-/// the reasons, the buttons and that the wire token `curious` never surfaces.
+/// The wall's copy, from the same keys the native wall reads (`WallCopy` in
+/// `overlay/BlockScreenRenderer.kt`): the wording cannot drift, only which
+/// line is picked when. `block_screen_test.dart` pins the reasons, the buttons
+/// and that the wire token `curious` never surfaces.
 class BlockScreenCopy {
   const BlockScreenCopy({
     required this.headline,
@@ -39,79 +39,88 @@ class BlockScreenCopy {
     required this.stats,
     required this.buttons,
     required this.name,
+    required this.line,
   });
 
-  factory BlockScreenCopy.from(BlockScreenPayload p, BlockScreenStyle style) {
-    final name = p.displayName.isEmpty ? 'This app' : p.displayName;
+  factory BlockScreenCopy.from(
+    AppLocalizations l10n,
+    BlockScreenPayload p,
+    BlockScreenStyle style,
+  ) {
+    final name = p.displayName.isEmpty ? l10n.wallThisApp : p.displayName;
     final headline = p.isAdult
-        ? 'Adult site blocked by Detoxo'
-        : '$name is blocked by Detoxo';
+        ? l10n.toastBlockedAdult
+        : l10n.toastBlocked(name);
     final reason = switch (p.blockReason) {
       BlockReason.plan => switch (p.plan) {
-        BlockingPlan.curious => 'Your Conscious time bank is empty',
+        BlockingPlan.curious => l10n.wallReasonConscious,
         BlockingPlan.oneReel =>
           p.allowance <= 1
-              ? 'You’ve watched your reel'
-              : 'You’ve watched your ${p.allowance} reels',
-        _ => 'Block All is on',
+              ? l10n.wallReasonOneReel
+              : l10n.wallReasonUnblock(p.allowance),
+        _ => l10n.wallReasonBlockAll,
       },
-      BlockReason.appBlock => 'Locked in your App Blocker',
-      BlockReason.webRule => 'On your Web Blocker list',
-      BlockReason.adult => 'Adult content (18+)',
-      BlockReason.dailyLimit => 'Your daily limit is used up',
-      BlockReason.schedule => 'Blocked by a schedule',
+      BlockReason.appBlock => l10n.wallReasonAppBlock,
+      BlockReason.webRule => l10n.wallReasonWebRule,
+      BlockReason.adult => l10n.wallReasonAdult,
+      BlockReason.dailyLimit => l10n.wallReasonDailyLimit,
+      BlockReason.schedule => l10n.wallReasonSchedule,
     };
     final stats = <String>[
       if (style.showCount &&
           p.todayCount >= 0 &&
           p.referenceType == BlockReferenceType.reel)
-        _plural(p.todayCount, 'reel today', 'reels today'),
+        l10n.wallCountToday(p.todayCount),
       if (p.bankMs >= 0)
-        '${_mmss(p.bankMs)} left in your bank'
+        l10n.wallBank(_mmss(p.bankMs))
       else if (p.allowanceLeft >= 0)
-        _plural(p.allowanceLeft, 'reel left', 'reels left'),
+        l10n.wallAllowanceLeft(p.allowanceLeft),
       if (style.showOpens && p.opensToday >= 0 && p.appLabel.isNotEmpty)
-        '${p.appLabel} opened ${_plural(p.opensToday, 'time today', 'times today')}',
+        l10n.wallOpensToday(p.opensToday, p.appLabel),
     ];
     final backTo = p.appLabel.isNotEmpty
         ? p.appLabel
         : p.displayName.isNotEmpty
         ? p.displayName
-        : 'This app';
+        : l10n.wallThisApp;
     // The way back counts down before it unlocks (EVO-025): the preview
     // shows it as the wall first appears, "Back to Instagram · 5", dimmed.
     final delay = style.backDelaySec;
     // Home as an icon beside Open Detoxo (the accent pill), then the text
     // exits. An app wall has no way back in.
     final buttons = <BlockScreenButton>[
-      const BlockScreenButton('Go home', 'GO_HOME', icon: true),
+      BlockScreenButton(l10n.wallGoHome, 'GO_HOME', icon: true),
       if (p.offersOpenApp)
-        const BlockScreenButton('Open Detoxo', 'OPEN_APP', primary: true),
+        BlockScreenButton(l10n.wallOpenApp, 'OPEN_APP', primary: true),
       if (p.referenceType != BlockReferenceType.app)
         BlockScreenButton(
-          delay > 0 ? 'Back to $backTo · $delay' : 'Back to $backTo',
+          delay > 0
+              ? l10n.wallCountdown(l10n.wallBackTo(backTo), delay)
+              : l10n.wallBackTo(backTo),
           'DISMISS',
           ghost: true,
           locked: delay > 0,
         ),
       if (p.offersUnblock)
-        const BlockScreenButton('Allow for a while', 'UNBLOCK', ghost: true),
+        BlockScreenButton(l10n.wallUnblock, 'UNBLOCK', ghost: true),
     ];
     // Who the lines name: the app for reel and app walls, the host for a
     // website — and the browser for an adult hit, which is never named.
-    final subject = p.isAdult
+    final picked = p.isAdult
         ? p.appLabel
         : p.referenceType == BlockReferenceType.website
         ? p.displayName
         : p.appLabel.isNotEmpty
         ? p.appLabel
         : p.displayName;
+    final subject = picked.isEmpty ? l10n.wallThisApp : picked;
     return BlockScreenCopy(
       headline: headline,
       reason: reason,
       stats: stats,
       buttons: buttons,
-      name: subject.isEmpty ? 'This app' : subject,
+      name: subject,
+      line: l10n.wallLine(subject),
     );
   }
 
@@ -124,7 +133,7 @@ class BlockScreenCopy {
   final String name;
 
   /// The line under the quote panel (`wall_line`).
-  String get line => '$name can wait. Your peace can’t.';
+  final String line;
 
   /// The reason and every stat as one muted line, under the sub-line.
   String get meta => [reason, ...stats].where((s) => s.isNotEmpty).join(' · ');
@@ -136,9 +145,6 @@ class BlockScreenCopy {
     ...stats,
     ...buttons.map((b) => b.label),
   ].where((s) => s.isNotEmpty).join('. ');
-
-  static String _plural(int n, String one, String other) =>
-      '$n ${n == 1 ? one : other}';
 
   static String _mmss(int ms) {
     final total = ms ~/ 1000;

@@ -1,5 +1,7 @@
+import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/content_counter/content_counter_core/domain/entities/counter_style_enums.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/widget_rules.g.dart';
+import 'package:detoxo/generated/l10n/app_localizations.dart';
 
 /// How the tier moved between two reel counts.
 enum TierChange { none, down, up }
@@ -11,8 +13,6 @@ enum TierChange { none, down, up }
 /// change the other and the fixture.
 abstract final class BubbleModel {
   static int _n(int v) => v < 0 ? 0 : v;
-
-  static String _reels(int n) => n == 1 ? 'reel' : 'reels';
 
   /// 0 for no reels, then one tier per hundred, capped at the final tier.
   static int tier(int count) {
@@ -33,12 +33,8 @@ abstract final class BubbleModel {
   }
 
   /// `21m`, `1h 12m`, `2h`.
-  static String shortTime(int seconds) {
-    final s = _n(seconds);
-    if (s < 3600) return '${s ~/ 60}m';
-    final m = s % 3600 ~/ 60;
-    return m == 0 ? '${s ~/ 3600}h' : '${s ~/ 3600}h ${m}m';
-  }
+  static String shortTime(AppLocalizations l10n, int seconds) =>
+      formatHm(l10n, Duration(seconds: seconds));
 
   /// `21:56`, `1:12:08`.
   static String clock(int seconds) {
@@ -61,11 +57,11 @@ abstract final class BubbleModel {
     return (n ~/ WidgetRules.tierStep + 1) * WidgetRules.tierStep - n;
   }
 
-  static String nextLine(int count) {
+  static String nextLine(AppLocalizations l10n, int count) {
     final n = _n(count);
-    if (n == 0) return 'First reel turns it green.';
-    if (tier(n) == WidgetRules.maxTier) return 'Final colour reached.';
-    return '${toNext(n)} ${_reels(toNext(n))} to the next colour.';
+    if (n == 0) return l10n.bubbleFirstReel;
+    if (tier(n) == WidgetRules.maxTier) return l10n.bubbleFinalReached;
+    return l10n.bubbleToNext(toNext(n));
   }
 
   static bool isDial(BubbleVariant v) => switch (v) {
@@ -89,25 +85,24 @@ abstract final class BubbleModel {
   /// Spoken label of the collapsed bubble; [tapHint] false drops the closing
   /// "Tap to show the timer." for a bubble that cannot be tapped.
   static String collapsedLabel(
+    AppLocalizations l10n,
     int count,
     int seconds,
     BubbleVariant v, {
     bool tapHint = true,
   }) {
-    final String tail;
-    if (isDial(v)) {
-      tail = tier(count) == WidgetRules.maxTier
-          ? 'final colour'
-          : '${toNext(count)} to the next colour';
-    } else {
-      tail = '${shortTime(seconds)} watched';
-    }
-    final label = '${countText(count)} ${_reels(count)} today, $tail.';
-    return tapHint ? '$label Tap to show the timer.' : label;
+    final detail = !isDial(v)
+        ? l10n.bubbleA11yWatched(shortTime(l10n, seconds))
+        : tier(count) == WidgetRules.maxTier
+        ? l10n.bubbleA11yFinal
+        : l10n.bubbleA11yToNext(toNext(count));
+    final reels = l10n.reelsCount(_n(count), countText(count));
+    final label = l10n.bubbleA11y(reels, detail);
+    return tapHint ? '$label ${l10n.bubbleA11yTapTimer}' : label;
   }
 
-  static String openLabel(int seconds) =>
-      'Watch time today ${clock(seconds)}. Tap to show the reel count.';
+  static String openLabel(AppLocalizations l10n, int seconds) =>
+      l10n.bubbleA11yOpen(clock(seconds));
 
   static int bezelLit(int count) =>
       tier(count) == WidgetRules.maxTier ? 10 : pct(count) ~/ 10;
@@ -116,14 +111,15 @@ abstract final class BubbleModel {
 
   static double sandBottom(int pct) => 53 - pct * 0.22;
 
-  static String mascotLine(int tier) => const [
-    'Glass · happy to see you',
-    'Green · big smile',
-    'Lime · surprised, that many already?',
-    'Amber · worried',
-    'Orange-red · upset',
-    'Deep red · palm up: stop',
-  ][tier.clamp(0, WidgetRules.maxTier)];
+  static String mascotLine(AppLocalizations l10n, int tier) =>
+      switch (tier.clamp(0, WidgetRules.maxTier)) {
+        0 => l10n.bubbleMascotGlass,
+        1 => l10n.bubbleMascotGreen,
+        2 => l10n.bubbleMascotLime,
+        3 => l10n.bubbleMascotAmber,
+        4 => l10n.bubbleMascotOrange,
+        _ => l10n.bubbleMascotRed,
+      };
 
   static TierChange transition(int oldTier, int newTier) => newTier > oldTier
       ? TierChange.up

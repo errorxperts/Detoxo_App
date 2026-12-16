@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/analytics/insights/presentation/insights_cubit.dart';
@@ -87,7 +88,7 @@ class TodayOverview extends StatelessWidget {
                     compact: true,
                     contained: false,
                     label: 'Screen time',
-                    text: formatHm(stats.screenTime),
+                    text: formatHm(context.l10n, stats.screenTime),
                     icon: Icons.schedule_rounded,
                     // A plain reference, not a percentage: today is still
                     // running, so any ratio against a whole yesterday would
@@ -95,7 +96,7 @@ class TodayOverview extends StatelessWidget {
                     // night.
                     caption: yesterday == null
                         ? null
-                        : 'Yesterday: ${formatHm(yesterday)}',
+                        : 'Yesterday: ${formatHm(context.l10n, yesterday)}',
                   ),
                   StatCard(
                     compact: true,

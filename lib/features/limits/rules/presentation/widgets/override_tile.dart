@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/features/limits/rules/domain/entities/rule.dart';
 import 'package:detoxo/features/limits/rules/domain/usecases/rule_summary.dart';
@@ -41,8 +42,14 @@ class OverrideTile extends StatelessWidget {
     if (live != null) {
       return GlassListTile(
         leading: lockOpen,
-        title:
-            'Lifted until ${RuleSummary.clock(live.untilMs, DateTime.now(), time: time)}',
+        title: context.l10n.overrideLiftedUntil(
+          RuleSummary.clock(
+            context.l10n,
+            live.untilMs,
+            DateTime.now(),
+            time: time,
+          ),
+        ),
         subtitle: live.reason?.label,
         trailing: StatusDot(color: t.statusPaused),
       );
@@ -57,7 +64,14 @@ class OverrideTile extends StatelessWidget {
           : left > 0
           ? _leftLine(state)
           : resets > 0
-          ? 'None left. Back ${RuleSummary.clock(resets, DateTime.now(), time: time)}'
+          ? context.l10n.overrideNoneLeftBack(
+              RuleSummary.clock(
+                context.l10n,
+                resets,
+                DateTime.now(),
+                time: time,
+              ),
+            )
           : 'None left',
       // Never lead the user into a sheet that will refuse: no tap, no chevron.
       onTap: left > 0 && enforcing
@@ -126,7 +140,8 @@ Future<void> showOverrideSheet(BuildContext context, Rule rule) async {
   if (!context.mounted) return;
   GlassToast.show(
     context,
-    refused ?? '${rule.name} lifted for ${window.inMinutes} min',
+    refused?.call(context.l10n) ??
+        '${rule.name} lifted for ${window.inMinutes} min',
     tone: refused == null ? AppTone.success : AppTone.warning,
   );
 }

@@ -1,0 +1,1697 @@
+{
+  "@@locale": "en",
+  "durationHours": "{hours}h",
+  "@durationHours": {
+    "description": "A span of whole hours, compact: \"3h\". Use the language's usual short form.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "durationMinutes": "{minutes}m",
+  "@durationMinutes": {
+    "description": "A span of minutes, compact: \"12m\".",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "durationHoursMinutes": "{hours}h {minutes}m",
+  "@durationHoursMinutes": {
+    "description": "Compact: \"3h 12m\".",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "clockAm": "{time} AM",
+  "@clockAm": {
+    "description": "A 12-hour clock time before noon: \"7:30 AM\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "clockPm": "{time} PM",
+  "@clockPm": {
+    "description": "A 12-hour clock time after noon: \"11 PM\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "minutesSpoken": "{count, plural, one{{count} minute} other{{count} minutes}}",
+  "@minutesSpoken": {
+    "description": "Read aloud by the screen reader.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "planBlockAll": "Block All",
+  "@planBlockAll": {
+    "description": "Name of the default mode: every reel is blocked.",
+    "x-android": true
+  },
+  "planConscious": "Conscious",
+  "@planConscious": {
+    "description": "Name of the mode where reel time is earned by staying off reels.",
+    "x-android": true
+  },
+  "planOneReel": "One Reel",
+  "@planOneReel": {
+    "description": "Name of the mode that allows a single reel, then blocks.",
+    "x-android": true
+  },
+  "planUnblock": "Unblock",
+  "@planUnblock": {
+    "description": "Name of the mode that allows N reels, then blocks.",
+    "x-android": true
+  },
+  "planPaused": "Paused",
+  "@planPaused": {
+    "description": "Shown while a timed break is running.",
+    "x-android": true
+  },
+  "reelsCount": "{count, plural, one{{shown} reel} other{{shown} reels}}",
+  "@reelsCount": {
+    "description": "\"152 reels\". shown is count as displayed and may read \"999+\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "toastBlocked": "{name} is blocked by Detoxo",
+  "@toastBlocked": {
+    "description": "name is an app, feed or website. Also the block screen's headline.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "toastBlockedAdult": "Adult site blocked by Detoxo",
+  "@toastBlockedAdult": {
+    "description": "The site is deliberately not named.",
+    "x-android": true
+  },
+  "nudgeTitle": "{app} · {time}",
+  "@nudgeTitle": {
+    "description": "\"Instagram · 15m\".",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "nudgeBody": "Good time to put it down?",
+  "@nudgeBody": {
+    "description": "A gentle question, never accusing.",
+    "x-android": true
+  },
+  "nudgeDismiss": "Dismiss",
+  "@nudgeDismiss": {
+    "x-android": true
+  },
+  "nudgeLeave": "Leave",
+  "@nudgeLeave": {
+    "description": "Button: leave the app being scrolled.",
+    "x-android": true
+  },
+  "nudgeCardA11y": "{app} for {minutes} minutes. Tap to dismiss.",
+  "@nudgeCardA11y": {
+    "description": "Read aloud by the screen reader.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallThisApp": "This app",
+  "@wallThisApp": {
+    "description": "Stands in when the app's name is unknown.",
+    "x-android": true
+  },
+  "wallReasonBlockAll": "Block All is on",
+  "@wallReasonBlockAll": {
+    "description": "Block All is the mode name.",
+    "x-android": true
+  },
+  "wallReasonConscious": "Your Conscious time bank is empty",
+  "@wallReasonConscious": {
+    "description": "Conscious is the mode name. The bank is the earned reel time.",
+    "x-android": true
+  },
+  "wallReasonOneReel": "You’ve watched your reel",
+  "@wallReasonOneReel": {
+    "x-android": true
+  },
+  "wallReasonUnblock": "You’ve watched your {count} reels",
+  "@wallReasonUnblock": {
+    "description": "count is always 2 or more.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallReasonAppBlock": "Locked in your App Blocker",
+  "@wallReasonAppBlock": {
+    "description": "App Blocker is a feature name.",
+    "x-android": true
+  },
+  "wallReasonWebRule": "On your Web Blocker list",
+  "@wallReasonWebRule": {
+    "description": "Web Blocker is a feature name.",
+    "x-android": true
+  },
+  "wallReasonAdult": "Adult content (18+)",
+  "@wallReasonAdult": {
+    "x-android": true
+  },
+  "wallReasonDailyLimit": "Your daily limit is used up",
+  "@wallReasonDailyLimit": {
+    "x-android": true
+  },
+  "wallReasonSchedule": "Blocked by a schedule",
+  "@wallReasonSchedule": {
+    "x-android": true
+  },
+  "wallReasonDailyLimitUntil": "Your daily limit is used up · Resets at {time}",
+  "@wallReasonDailyLimitUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallReasonScheduleUntil": "Blocked by a schedule · Unlocks at {time}",
+  "@wallReasonScheduleUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallCountToday": "{count, plural, one{{count} reel today} other{{count} reels today}}",
+  "@wallCountToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallBank": "{time} left in your bank",
+  "@wallBank": {
+    "description": "time is a countdown such as \"4:32\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallAllowanceLeft": "{count, plural, one{{count} reel left} other{{count} reels left}}",
+  "@wallAllowanceLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallGoHome": "Go home",
+  "@wallGoHome": {
+    "description": "Button: go to the phone's home screen.",
+    "x-android": true
+  },
+  "wallOpenApp": "Open Detoxo",
+  "@wallOpenApp": {
+    "x-android": true
+  },
+  "wallBackTo": "Back to {app}",
+  "@wallBackTo": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallCountdown": "{label} · {seconds}",
+  "@wallCountdown": {
+    "description": "A button label followed by the seconds left until it unlocks.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallDismiss": "Dismiss",
+  "@wallDismiss": {
+    "x-android": true
+  },
+  "wallUnblock": "Allow for a while",
+  "@wallUnblock": {
+    "description": "Button: allow this app or site for a few minutes.",
+    "x-android": true
+  },
+  "wallUnblockMinutes": "{minutes} min",
+  "@wallUnblockMinutes": {
+    "description": "A duration chip.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallSlideUnblock": "Slide to unblock",
+  "@wallSlideUnblock": {
+    "description": "On a slider the user drags to confirm.",
+    "x-android": true
+  },
+  "wallBreath": "Take a breath…",
+  "@wallBreath": {
+    "description": "Shown on the slider during a 5 second wait.",
+    "x-android": true
+  },
+  "wallRelease": "Release to confirm",
+  "@wallRelease": {
+    "description": "The slider is all the way over; letting go confirms.",
+    "x-android": true
+  },
+  "wallConfirmed": "Confirmed",
+  "@wallConfirmed": {
+    "x-android": true
+  },
+  "wallSlideAll": "Slide all the way →",
+  "@wallSlideAll": {
+    "description": "The user let go of the slider too early.",
+    "x-android": true
+  },
+  "wallSlideWait": "{action}, available in {seconds, plural, one{{seconds} second} other{{seconds} seconds}}",
+  "@wallSlideWait": {
+    "description": "Read aloud: \"Slide to unblock, available in 4 seconds\".",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "wallOpensToday": "{count, plural, one{{app} opened {count} time today} other{{app} opened {count} times today}}",
+  "@wallOpensToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "app": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallTimeToday": "{time} today in {app}",
+  "@wallTimeToday": {
+    "description": "\"1h 10m today in Instagram\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "wallLine": "{app} can wait. Your peace can’t.",
+  "@wallLine": {
+    "description": "The line under the quote on the block screen.",
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "quoteFallback": "Stay focused. The feed can wait.",
+  "@quoteFallback": {
+    "description": "Shown when no quote can be loaded.",
+    "x-android": true
+  },
+  "accessibilityServiceDescription": "Detoxo uses the Accessibility Service to detect short-form video (reels, shorts) in your apps and block it so you can stay focused. It reads on-screen content only to find and block distracting feeds; it does not collect or transmit your screen content.",
+  "@accessibilityServiceDescription": {
+    "description": "Shown by Android in the Accessibility settings. A policy disclosure: translate exactly, add or drop nothing.",
+    "x-android": true
+  },
+  "accessibilityServiceSummary": "Detect and block reels, shorts and infinite feeds.",
+  "@accessibilityServiceSummary": {
+    "x-android": true
+  },
+  "notificationListenerLabel": "Detoxo Notification Silence",
+  "@notificationListenerLabel": {
+    "description": "Detoxo's name in Android's Notification access list.",
+    "x-android": true
+  },
+  "deviceAdminLabel": "Detoxo Uninstall Protection",
+  "@deviceAdminLabel": {
+    "x-android": true
+  },
+  "deviceAdminDescription": "Prevents the app from being removed while protection is active.",
+  "@deviceAdminDescription": {
+    "x-android": true
+  },
+  "fgsChannelName": "Detoxo Service Status",
+  "@fgsChannelName": {
+    "x-android": true
+  },
+  "fgsChannelDescription": "Focus protection active",
+  "@fgsChannelDescription": {
+    "x-android": true
+  },
+  "fgsTitle": "Detoxo is active",
+  "@fgsTitle": {
+    "x-android": true
+  },
+  "fgsText": "Monitoring and blocking short-form video.",
+  "@fgsText": {
+    "x-android": true
+  },
+  "watchdogChannelName": "Protection alerts",
+  "@watchdogChannelName": {
+    "x-android": true
+  },
+  "watchdogChannelDescription": "Alerts when protection stops",
+  "@watchdogChannelDescription": {
+    "x-android": true
+  },
+  "watchdogTitle": "Protection stopped",
+  "@watchdogTitle": {
+    "x-android": true
+  },
+  "watchdogText": "Detoxo is no longer blocking. Tap to re-enable it.",
+  "@watchdogText": {
+    "x-android": true
+  },
+  "widgetLabelCount": "Count",
+  "@widgetLabelCount": {
+    "description": "Name of a home-screen widget.",
+    "x-android": true
+  },
+  "widgetLabelNextColour": "Next colour",
+  "@widgetLabelNextColour": {
+    "description": "Name of a home-screen widget. Its tile changes colour every 100 reels.",
+    "x-android": true
+  },
+  "widgetLabelTimeLimit": "Time limit",
+  "@widgetLabelTimeLimit": {
+    "description": "Name of a home-screen widget.",
+    "x-android": true
+  },
+  "widgetLabelRhythm": "Rhythm",
+  "@widgetLabelRhythm": {
+    "description": "Name of a home-screen widget showing use hour by hour.",
+    "x-android": true
+  },
+  "widgetLabelBonsai": "Bonsai",
+  "@widgetLabelBonsai": {
+    "description": "Name of a home-screen widget drawing a small tree.",
+    "x-android": true
+  },
+  "widgetLabelBento": "Bento",
+  "@widgetLabelBento": {
+    "description": "Name of a home-screen widget laid out in boxes.",
+    "x-android": true
+  },
+  "widgetLabelPlan": "Plan",
+  "@widgetLabelPlan": {
+    "description": "Name of a home-screen widget showing the current mode.",
+    "x-android": true
+  },
+  "ccWidgetDescription": "Today's reels at a glance",
+  "@ccWidgetDescription": {
+    "x-android": true
+  },
+  "planWidgetDescription": "Whether blocking is on right now",
+  "@planWidgetDescription": {
+    "x-android": true
+  },
+  "widgetNoPeak": "No peak yet",
+  "@widgetNoPeak": {
+    "description": "Very little space. No busiest hour today.",
+    "x-android": true
+  },
+  "widgetPeak": "Peak {time}",
+  "@widgetPeak": {
+    "description": "Very little space. The busiest hour today: \"Peak 11 PM\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetTierEmpty": "Empty",
+  "@widgetTierEmpty": {
+    "description": "Very little space. No reels counted today.",
+    "x-android": true
+  },
+  "widgetTier": "Tier {tier}",
+  "@widgetTier": {
+    "description": "Very little space. Level 1 to 5 by reels watched.",
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "widgetNoReels": "No reels",
+  "@widgetNoReels": {
+    "description": "Very little space.",
+    "x-android": true
+  },
+  "widgetToday": "Today",
+  "@widgetToday": {
+    "description": "Very little space.",
+    "x-android": true
+  },
+  "widgetNoReelsYet": "No reels yet",
+  "@widgetNoReelsYet": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetReelsToday": "Reels today",
+  "@widgetReelsToday": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetToNext": "{count} to next",
+  "@widgetToNext": {
+    "description": "Very little space. Reels left until the tile's next colour.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "widgetFinalColour": "Final colour",
+  "@widgetFinalColour": {
+    "description": "Very little space.",
+    "x-android": true
+  },
+  "widgetFinalReached": "Final colour reached",
+  "@widgetFinalReached": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetReelsToNext": "{reels} to next colour",
+  "@widgetReelsToNext": {
+    "description": "Little space. reels reads \"48 reels\".",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetFirstReel": "First reel starts tier 1",
+  "@widgetFirstReel": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetNextIn": "Next colour in",
+  "@widgetNextIn": {
+    "description": "Little space. Followed on the next line by \"48 reels\".",
+    "x-android": true
+  },
+  "widgetNoLimit": "No daily limit",
+  "@widgetNoLimit": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetOver": "Over {limit}",
+  "@widgetOver": {
+    "description": "Very little space. \"Over 2h\": past the daily limit of 2h.",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetLeftOf": "Left of {limit}",
+  "@widgetLeftOf": {
+    "description": "Very little space. Under a time left: \"Left of 2h\".",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetStageBlooming": "Blooming",
+  "@widgetStageBlooming": {
+    "description": "State of a bonsai tree, best to worst: Blooming, Happy, Thirsty, Wilting, Withering, Leafless.",
+    "x-android": true
+  },
+  "widgetStageHappy": "Happy",
+  "@widgetStageHappy": {
+    "description": "State of a bonsai tree.",
+    "x-android": true
+  },
+  "widgetStageThirsty": "Thirsty",
+  "@widgetStageThirsty": {
+    "description": "State of a bonsai tree.",
+    "x-android": true
+  },
+  "widgetStageWilting": "Wilting",
+  "@widgetStageWilting": {
+    "description": "State of a bonsai tree.",
+    "x-android": true
+  },
+  "widgetStageWithering": "Withering",
+  "@widgetStageWithering": {
+    "description": "State of a bonsai tree.",
+    "x-android": true
+  },
+  "widgetStageLeafless": "Leafless",
+  "@widgetStageLeafless": {
+    "description": "State of a bonsai tree.",
+    "x-android": true
+  },
+  "widgetStageHealth": "{stage} · {percent}%",
+  "@widgetStageHealth": {
+    "description": "\"Happy · 90%\".",
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "widgetStartsAt": "Starts at",
+  "@widgetStartsAt": {
+    "description": "Little space. Followed by \"1 reel\".",
+    "x-android": true
+  },
+  "widgetNextColour": "Next colour",
+  "@widgetNextColour": {
+    "description": "Little space. Followed by \"48 reels\".",
+    "x-android": true
+  },
+  "widgetTimeSpent": "Time spent",
+  "@widgetTimeSpent": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetTurnOnTracking": "Turn on tracking",
+  "@widgetTurnOnTracking": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetUpdated": "Updated {time}",
+  "@widgetUpdated": {
+    "description": "Little space. \"Updated 9:40 PM\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetOff": "Off",
+  "@widgetOff": {
+    "description": "Very little space. Blocking is off.",
+    "x-android": true
+  },
+  "widgetOn": "On",
+  "@widgetOn": {
+    "description": "Very little space. Blocking is on.",
+    "x-android": true
+  },
+  "widgetLeftOfTotal": "{left} of {total}",
+  "@widgetLeftOfTotal": {
+    "description": "Very little space. \"3 of 5\" reels left.",
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "widgetTimeLeft": "{time} left",
+  "@widgetTimeLeft": {
+    "description": "Very little space. \"4m left\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetPlanTurnOn": "Turn on blocking",
+  "@widgetPlanTurnOn": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanBlockingOff": "Blocking off",
+  "@widgetPlanBlockingOff": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanReelsAllowed": "Reels allowed",
+  "@widgetPlanReelsAllowed": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanEarn": "Earn reel time",
+  "@widgetPlanEarn": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanReelsBlocked": "Reels blocked",
+  "@widgetPlanReelsBlocked": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanOneAllowed": "1 reel allowed",
+  "@widgetPlanOneAllowed": {
+    "description": "Little space.",
+    "x-android": true
+  },
+  "widgetPlanReelsLeft": "Reels left",
+  "@widgetPlanReelsLeft": {
+    "description": "Little space. Followed by \"3 of 5\".",
+    "x-android": true
+  },
+  "widgetPlanTurnOnAccessibility": "Turn on Accessibility to block",
+  "@widgetPlanTurnOnAccessibility": {
+    "x-android": true
+  },
+  "widgetPlanSwitchedOff": "Blocking is switched off",
+  "@widgetPlanSwitchedOff": {
+    "x-android": true
+  },
+  "widgetPlanBackOnAt": "Back on at {time}",
+  "@widgetPlanBackOnAt": {
+    "description": "Blocking resumes at this time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetPlanEarnByStayingOff": "Earn reel time by staying off",
+  "@widgetPlanEarnByStayingOff": {
+    "x-android": true
+  },
+  "widgetPlanEveryReel": "Every reel is blocked",
+  "@widgetPlanEveryReel": {
+    "x-android": true
+  },
+  "widgetPlanUsed": "Used, reels blocked again",
+  "@widgetPlanUsed": {
+    "x-android": true
+  },
+  "widgetPlanOneThenBlocked": "1 reel allowed, then blocked",
+  "@widgetPlanOneThenBlocked": {
+    "x-android": true
+  },
+  "widgetPlanLeftThenBlocked": "Reels left, then blocked",
+  "@widgetPlanLeftThenBlocked": {
+    "description": "Followed by \"3 of 5\".",
+    "x-android": true
+  },
+  "widgetA11yServiceOff": "Blocking is off, turn on Accessibility for Detoxo",
+  "@widgetA11yServiceOff": {
+    "description": "Read aloud.",
+    "x-android": true
+  },
+  "widgetA11yPaused": "Paused, reels allowed for {minutes}, blocking returns at {time}",
+  "@widgetA11yPaused": {
+    "description": "Read aloud. minutes reads \"4 minutes\".",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yConscious": "{plan} is on, earn reel time by staying off",
+  "@widgetA11yConscious": {
+    "description": "Read aloud. plan is the mode name.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yBlockAll": "{plan} is on, every reel is blocked",
+  "@widgetA11yBlockAll": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yUsed": "{plan} used, reels are blocked again",
+  "@widgetA11yUsed": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yOneReel": "{plan} is on, 1 reel allowed, then blocked",
+  "@widgetA11yOneReel": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yUnblock": "{plan} is on, {left} of {total} reels left",
+  "@widgetA11yUnblock": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "left": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yCount": "{reels} today, {time} watched",
+  "@widgetA11yCount": {
+    "description": "Read aloud. reels reads \"152 reels\".",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yFinal": "{reels} today, final colour reached",
+  "@widgetA11yFinal": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yToNext": "{reels} today, {left} to the next colour",
+  "@widgetA11yToNext": {
+    "description": "Read aloud. left reads \"48 reels\".",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yNoLimit": "{time} watched today, no daily limit set",
+  "@widgetA11yNoLimit": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yOverLimit": "{time} watched, {over} over the {limit} limit",
+  "@widgetA11yOverLimit": {
+    "description": "Read aloud. All three are durations.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "over": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yLeftOfLimit": "{time} watched, {left} left of the {limit} limit",
+  "@widgetA11yLeftOfLimit": {
+    "description": "Read aloud. All three are durations.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yWatched": "{time} watched today",
+  "@widgetA11yWatched": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yPeak": "{time} watched today, peak at {hour} with {minutes}",
+  "@widgetA11yPeak": {
+    "description": "Read aloud. hour reads \"11 PM\", minutes \"24 minutes\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "hour": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yBonsai": "Bonsai is {stage}, health {percent}%, {reels} today",
+  "@widgetA11yBonsai": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "reels": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yTrackingOff": "{description}, tracking is off",
+  "@widgetA11yTrackingOff": {
+    "description": "Read aloud, after the widget's description.",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "widgetA11yStale": "{description}, updated {time}",
+  "@widgetA11yStale": {
+    "description": "Read aloud, after the widget's description.",
+    "placeholders": {
+      "description": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleFirstReel": "First reel turns it green.",
+  "@bubbleFirstReel": {
+    "x-android": true
+  },
+  "bubbleFinalReached": "Final colour reached.",
+  "@bubbleFinalReached": {
+    "x-android": true
+  },
+  "bubbleToNext": "{count, plural, one{{count} reel to the next colour.} other{{count} reels to the next colour.}}",
+  "@bubbleToNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleLeft": "left",
+  "@bubbleLeft": {
+    "description": "Tiny space: drawn under a number inside a small circle. \"3 / left\" = 3 reels left.",
+    "x-android": true
+  },
+  "bubbleA11y": "{reels} today, {detail}.",
+  "@bubbleA11y": {
+    "description": "Read aloud. reels reads \"152 reels\"; detail is one of the next three.",
+    "placeholders": {
+      "reels": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleA11yFinal": "final colour",
+  "@bubbleA11yFinal": {
+    "description": "Read aloud, as the detail of \"152 reels today, …\".",
+    "x-android": true
+  },
+  "bubbleA11yToNext": "{count} to the next colour",
+  "@bubbleA11yToNext": {
+    "description": "Read aloud, as the detail of \"152 reels today, …\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleA11yWatched": "{time} watched",
+  "@bubbleA11yWatched": {
+    "description": "Read aloud, as the detail of \"152 reels today, …\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleA11yLeft": "{count, plural, one{{count} reel left.} other{{count} reels left.}}",
+  "@bubbleA11yLeft": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleA11yTapTimer": "Tap to show the timer.",
+  "@bubbleA11yTapTimer": {
+    "description": "Read aloud.",
+    "x-android": true
+  },
+  "bubbleA11yOpen": "Watch time today {time}. Tap to show the reel count.",
+  "@bubbleA11yOpen": {
+    "description": "Read aloud.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-android": true
+  },
+  "bubbleMascotGlass": "Glass · happy to see you",
+  "@bubbleMascotGlass": {
+    "description": "The bubble mascot's colour and mood, calmest first.",
+    "x-android": true
+  },
+  "bubbleMascotGreen": "Green · big smile",
+  "@bubbleMascotGreen": {
+    "description": "The bubble mascot's colour and mood.",
+    "x-android": true
+  },
+  "bubbleMascotLime": "Lime · surprised, that many already?",
+  "@bubbleMascotLime": {
+    "description": "The bubble mascot's colour and mood.",
+    "x-android": true
+  },
+  "bubbleMascotAmber": "Amber · worried",
+  "@bubbleMascotAmber": {
+    "description": "The bubble mascot's colour and mood.",
+    "x-android": true
+  },
+  "bubbleMascotOrange": "Orange-red · upset",
+  "@bubbleMascotOrange": {
+    "description": "The bubble mascot's colour and mood.",
+    "x-android": true
+  },
+  "bubbleMascotRed": "Deep red · palm up: stop",
+  "@bubbleMascotRed": {
+    "description": "The bubble mascot's colour and mood, the last and strongest.",
+    "x-android": true
+  },
+  "commonTapToSetUp": "Tap to set up",
+  "commonSaveFailed": "Couldn't save — try again",
+  "commonOff": "Off",
+  "@commonOff": {
+    "description": "A feature or rule that is switched off."
+  },
+  "commonTimeADay": "{time} a day",
+  "@commonTimeADay": {
+    "description": "\"30m a day\": a daily time budget.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "commonTimeOfTotal": "{used} of {total}",
+  "@commonTimeOfTotal": {
+    "description": "\"22m of 30m\" used today.",
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "commonDayTime": "{day} {time}",
+  "@commonDayTime": {
+    "description": "\"Mon 09:00\".",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "countApps": "{count, plural, one{{count} app} other{{count} apps}}",
+  "@countApps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countCategories": "{count, plural, one{{count} category} other{{count} categories}}",
+  "@countCategories": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countSites": "{count, plural, one{{count} site} other{{count} sites}}",
+  "@countSites": {
+    "description": "Websites.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countReelFeeds": "{count, plural, one{{count} reel feed} other{{count} reel feeds}}",
+  "@countReelFeeds": {
+    "description": "A reel feed is one app's short-video section, such as Instagram Reels.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countOpensADay": "{count, plural, one{{count} open a day} other{{count} opens a day}}",
+  "@countOpensADay": {
+    "description": "How many times an app may be opened per day.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayMon": "Mon",
+  "@dayMon": {
+    "description": "Short weekday name."
+  },
+  "dayTue": "Tue",
+  "@dayTue": {
+    "description": "Short weekday name."
+  },
+  "dayWed": "Wed",
+  "@dayWed": {
+    "description": "Short weekday name."
+  },
+  "dayThu": "Thu",
+  "@dayThu": {
+    "description": "Short weekday name."
+  },
+  "dayFri": "Fri",
+  "@dayFri": {
+    "description": "Short weekday name."
+  },
+  "daySat": "Sat",
+  "@daySat": {
+    "description": "Short weekday name."
+  },
+  "daySun": "Sun",
+  "@daySun": {
+    "description": "Short weekday name."
+  },
+  "daysEvery": "Every day",
+  "daysWeekdays": "Weekdays",
+  "@daysWeekdays": {
+    "description": "Monday to Friday."
+  },
+  "daysWeekends": "Weekends",
+  "@daysWeekends": {
+    "description": "Saturday and Sunday."
+  },
+  "ruleAppsSelected": "{count, plural, one{{count} app selected} other{{count} apps selected}}",
+  "@ruleAppsSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleFeedsSelected": "{count, plural, one{{count} feed selected} other{{count} feeds selected}}",
+  "@ruleFeedsSelected": {
+    "description": "A feed is one app's short-video section, such as Instagram Reels.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleSitesSelected": "{count, plural, one{{count} site selected} other{{count} sites selected}}",
+  "@ruleSitesSelected": {
+    "description": "Websites.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countReels": "{count, plural, one{{count} reel} other{{count} reels}}",
+  "@countReels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countBlocks": "{count, plural, one{{count} block} other{{count} blocks}}",
+  "@countBlocks": {
+    "description": "Number of times something was blocked.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleKindSchedule": "Schedule",
+  "@ruleKindSchedule": {
+    "description": "A kind of blocking rule: blocks between set hours."
+  },
+  "ruleKindTimeLimit": "Daily time limit",
+  "@ruleKindTimeLimit": {
+    "description": "A kind of blocking rule."
+  },
+  "ruleKindOpenLimit": "Open limit",
+  "@ruleKindOpenLimit": {
+    "description": "A kind of blocking rule: how many times a day an app may be opened."
+  },
+  "rulePresetWorkHours": "Work hours",
+  "@rulePresetWorkHours": {
+    "description": "Name of a ready-made rule."
+  },
+  "rulePresetSleep": "Sleep",
+  "@rulePresetSleep": {
+    "description": "Name of a ready-made rule."
+  },
+  "rulePresetDinner": "Dinner",
+  "@rulePresetDinner": {
+    "description": "Name of a ready-made rule."
+  },
+  "rulePresetReelBudget": "Reel budget",
+  "@rulePresetReelBudget": {
+    "description": "Name of a ready-made rule: a daily time budget for reels."
+  },
+  "rulePresetScopeReels": "reels",
+  "@rulePresetScopeReels": {
+    "description": "What a ready-made rule blocks; used inside a sentence."
+  },
+  "rulePresetScopeReelsSocial": "reels and social",
+  "@rulePresetScopeReelsSocial": {
+    "description": "What a ready-made rule blocks; used inside a sentence. social = social media apps."
+  },
+  "rulePresetScopeReelsSocialStreaming": "reels, social and streaming",
+  "@rulePresetScopeReelsSocialStreaming": {
+    "description": "What a ready-made rule blocks; used inside a sentence."
+  },
+  "rulePresetBudget": "{time} of {scope} a day, then blocked until midnight",
+  "@rulePresetBudget": {
+    "description": "\"30m of reels a day, …\".",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "rulePresetSchedule": "{days} {start}–{end} · {scope}",
+  "@rulePresetSchedule": {
+    "description": "\"Weekdays 9 AM–5 PM · reels and social\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleProblemNoDay": "Pick at least one day.",
+  "ruleProblemSameTime": "Start and end cannot be the same time.",
+  "ruleProblemNoBudget": "Pick a daily budget.",
+  "ruleProblemNoOpens": "Pick how many opens a day.",
+  "ruleProblemNoTarget": "Pick at least one app, category, site or reel feed.",
+  "ruleNoTime": "No time set",
+  "ruleWindow": "{days} · {start}–{end}",
+  "@ruleWindow": {
+    "description": "\"Weekdays · 09:00–17:00\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWindowOvernight": "{days} · {start}–{end} (next day)",
+  "@ruleWindowOvernight": {
+    "description": "\"Every day · 22:00–07:00 (next day)\".",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLocked": "Locked",
+  "@ruleLocked": {
+    "description": "A rule that cannot be loosened while it runs."
+  },
+  "ruleEveryDistracting": "every distracting app",
+  "@ruleEveryDistracting": {
+    "description": "Follows \"Locked\" in a list: what the lock covers."
+  },
+  "ruleStrict": "Strict",
+  "@ruleStrict": {
+    "description": "A rule that cannot be overridden while it runs."
+  },
+  "ruleNoTargets": "No targets",
+  "@ruleNoTargets": {
+    "description": "The rule has no apps or sites yet."
+  },
+  "ruleLiftedTo": "Lifted to {time}",
+  "@ruleLiftedTo": {
+    "description": "The rule is paused until this time. Little space.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLimitReached": "Limit reached",
+  "@ruleLimitReached": {
+    "description": "Little space."
+  },
+  "ruleActiveNow": "Active now",
+  "@ruleActiveNow": {
+    "description": "Little space."
+  },
+  "ruleNext": "Next {time}",
+  "@ruleNext": {
+    "description": "When the rule next starts: \"Next Mon 09:00\". Little space.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNeedsUsage": "Needs usage access",
+  "@ruleNeedsUsage": {
+    "description": "Usage access is an Android permission. Little space."
+  },
+  "ruleOpensOf": "{used} of {total} opens",
+  "@ruleOpensOf": {
+    "description": "\"3 of 5 opens\": times the app was opened today.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleRunning": "{name} on",
+  "@ruleRunning": {
+    "description": "The rule with this name is running.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleRunningUntil": "{name} on until {time}",
+  "@ruleRunningUntil": {
+    "description": "\"Bedtime on until 7 AM\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleRunningUntilDay": "{name} on until {time} on {day}",
+  "@ruleRunningUntilDay": {
+    "description": "\"Bedtime on until 7 AM on Sat\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleSpent": "{name} limit reached",
+  "@ruleSpent": {
+    "description": "\"Insta budget limit reached\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNextToday": "Next: {name} at {time}",
+  "@ruleNextToday": {
+    "description": "\"Next: Bedtime at 11 PM\".",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNextTomorrow": "Next: {name} at {time} tomorrow",
+  "@ruleNextTomorrow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleNextDay": "Next: {name} at {time} on {day}",
+  "@ruleNextDay": {
+    "description": "day is a short weekday name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleAllOff": "All rules off",
+  "ruleDailyLimitOnly": "Daily limit only",
+  "ruleNothingScheduled": "Nothing scheduled",
+  "rulesCapReached": "You can have up to {count} rules",
+  "@rulesCapReached": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rulesLoadFailedEdit": "Your rules didn't load — reopen Detoxo before changing them",
+  "rulesLoadFailed": "Couldn't load your rules",
+  "lockDeleteRefused": "This rule is locked. It can be lifted for a while with an override, but not deleted.",
+  "@lockDeleteRefused": {
+    "description": "An override is a rare, rationed way to pause a locked rule."
+  },
+  "lockDisableRefused": "This rule is locked. Use an override to lift it for a while.",
+  "lockUnlockRefused": "A locked rule stays locked. Use an override to lift it for a while.",
+  "lockNarrowRefused": "A locked rule can be widened, never narrowed.",
+  "@lockNarrowRefused": {
+    "description": "It can cover more apps, never fewer."
+  },
+  "lockScheduleRefused": "A locked rule's hours are fixed. Use an override to get through once.",
+  "lockBudgetRefused": "A locked rule's limit can be tightened, never loosened — and never to nothing.",
+  "lockKindRefused": "A locked rule cannot be turned into a different kind of rule.",
+  "overrideLiftedUntil": "Lifted until {time}",
+  "@overrideLiftedUntil": {
+    "description": "The locked rule is paused until this time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "overrideNoneLeftBack": "None left. Back {time}",
+  "@overrideNoneLeftBack": {
+    "description": "No overrides left; the next one comes back at this time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "overrideNotBlocking": "That rule isn't blocking right now — you don't need an override.",
+  "overrideNoneLeftWeek": "No overrides left this week.",
+  "overrideReasonRequired": "Pick a reason first.",
+  "overrideWindowInverted": "That window ends before it starts.",
+  "overrideWindowTooLong": "That is longer than an override allows.",
+  "unblocksLoadFailed": "Your unblocks didn't load — reopen Detoxo before changing them",
+  "@unblocksLoadFailed": {
+    "description": "An unblock lets one app, site or feed through for a few minutes."
+  },
+  "unblocksNoneLeft": "You've used today's allowances. They come back tomorrow.",
+  "unblockAllowedUntil": "Allowed until {time}",
+  "@unblockAllowedUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayReelsAllowed": "Reels allowed",
+  "@todayReelsAllowed": {
+    "description": "Reels may be watched for now, during a break or an unblock."
+  },
+  "todayOfBreak": "of a {minutes} min break",
+  "@todayOfBreak": {
+    "description": "Under a countdown: \"9:42 / of a 10 min break\".",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "todayOfReels": "of {count, plural, one{{count} reel} other{{count} reels}}",
+  "@todayOfReels": {
+    "description": "Under the number of reels left: \"2 / of 5 reels\".",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTimeLeft": "Time left",
+  "@todayTimeLeft": {
+    "description": "Above the time left of today's limit."
+  },
+  "todayCountingOff": "Counting is off",
+  "todayToday": "Today",
+  "@todayToday": {
+    "description": "Above today's reel time."
+  },
+  "todayNoLimit": "No daily limit",
+  "todayOverLimit": "{over} over your {limit} limit",
+  "@todayOverLimit": {
+    "description": "\"45m over your 3h limit\".",
+    "placeholders": {
+      "over": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "todayUsed": "{used} of {limit} used",
+  "@todayUsed": {
+    "description": "\"45m of 3h used\".",
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "todayBlockingOff": "Blocking is off",
+  "todayBlockingOffHint": "Turn it on in Settings",
+  "todayConsciousMode": "Conscious mode",
+  "@todayConsciousMode": {
+    "description": "Conscious is the mode where reel time is earned by staying off reels."
+  },
+  "todayOneReelLeft": "One reel left",
+  "todayOneReelHint": "Blocked again once it ends",
+  "todayBlockingResumes": "Blocking resumes in {time}",
+  "@todayBlockingResumes": {
+    "description": "time is a countdown such as 9:42.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayReelsLeftThenBlocked": "{count, plural, one{{count} reel left, then blocked again} other{{count} reels left, then blocked again}}",
+  "@todayReelsLeftThenBlocked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayBankSpending": "Spending banked time, {time} left",
+  "@todayBankSpending": {
+    "description": "Conscious mode: earned time is being used. time is a countdown.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayBankReady": "{time} banked to spend",
+  "@todayBankReady": {
+    "description": "Conscious mode: earned time ready to use. time is a countdown.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todayBankEarning": "Earning 1 min for every {minutes} min away",
+  "@todayBankEarning": {
+    "description": "Conscious mode: time earned by staying off reels.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "webDomainInvalid": "Enter a valid domain like youtube.com",
+  "webDomainDuplicate": "{site} is already blocked",
+  "@webDomainDuplicate": {
+    "description": "site is a website such as youtube.com.",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "webLoadFailed": "Couldn't open your blocklist"
+}

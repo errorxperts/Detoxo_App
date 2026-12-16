@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/analytics/insights/domain/entities/daily_stats.dart';
 import 'package:detoxo/features/analytics/insights/presentation/insights_cubit.dart';
@@ -62,6 +63,7 @@ class ByAppSection extends StatefulWidget {
   /// reach them (the `StreakCubit.advance` idiom).
   @visibleForTesting
   static List<ByAppRow> rowsFor(
+    AppLocalizations l10n,
     ByAppSegment segment, {
     required ContentCount count,
     required Map<String, int> blocks,
@@ -76,7 +78,7 @@ class ByAppSection extends StatefulWidget {
             name: a.displayName,
             weight: a.count,
             trailing: '${a.count}',
-            spoken: a.count == 1 ? '1 reel' : '${a.count} reels',
+            spoken: l10n.countReels(a.count),
           ),
       ],
       ByAppSegment.blocks => [
@@ -88,7 +90,7 @@ class ByAppSection extends StatefulWidget {
             name: null,
             weight: e.value,
             trailing: '${e.value}',
-            spoken: e.value == 1 ? '1 block' : '${e.value} blocks',
+            spoken: l10n.countBlocks(e.value),
           ),
       ],
       // `DailyStats` re-sorts `topApps` on read.
@@ -100,7 +102,7 @@ class ByAppSection extends StatefulWidget {
             package: a.package,
             name: null,
             weight: a.foregroundMillis,
-            trailing: formatHm(a.foreground),
+            trailing: formatHm(l10n, a.foreground),
             spoken: null,
           ),
       ],
@@ -165,6 +167,7 @@ class _ByAppSectionState extends State<ByAppSection>
     // The pill and the rows always agree because both derive from [segment].
     final segment = segments.contains(_chosen) ? _chosen : ByAppSegment.reels;
     final rows = ByAppSection.rowsFor(
+      context.l10n,
       segment,
       count: count,
       blocks: blocks,

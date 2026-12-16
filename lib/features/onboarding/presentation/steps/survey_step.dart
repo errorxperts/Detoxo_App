@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/onboarding/domain/entities/onboarding_progress.dart';
@@ -1149,7 +1150,7 @@ String _promise(BuildContext context, MattersMost? m) {
   final s = template.schedule;
   if (s == null) {
     return 'Starts you on '
-        '${formatHm(Duration(milliseconds: template.thresholdMs))} '
+        '${formatHm(context.l10n, Duration(milliseconds: template.thresholdMs))} '
         'of reels a day';
   }
   final from = formatLocalTime(context, s.startMin);

@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/limits/rules/domain/entities/rule.dart';
 import 'package:detoxo/features/limits/rules/domain/usecases/rule_summary.dart';
@@ -13,11 +14,19 @@ import 'package:detoxo/features/limits/rules/domain/usecases/rule_summary.dart';
 /// `createdAtMs` on the way to the editor, so a saved preset is an ordinary
 /// rule with nothing marking where it came from.
 class RulePreset {
-  const RulePreset({required this.scope, required this.template});
+  const RulePreset({
+    required this.name,
+    required this.scope,
+    required this.template,
+  });
+
+  /// Stamped onto the saved rule in the language of that moment; from then on
+  /// it is the user's own text and is never re-translated.
+  final L10nText name;
 
   /// What it blocks, in words ("reels and social"): the template counts
   /// categories, and a preset row should name them.
-  final String scope;
+  final L10nText scope;
 
   final Rule template;
 
@@ -26,22 +35,33 @@ class RulePreset {
   /// reels and social" on a 12-hour device, "Weekdays 09:00–17:00 · …" on a
   /// 24-hour one; a limit reads "30m of reels a day, then blocked until
   /// midnight".
-  String describe(TimeFormat time) {
+  String describe(AppLocalizations l10n, TimeFormat time) {
     final s = template.schedule;
     if (s == null) {
-      final budget = formatHm(Duration(milliseconds: template.thresholdMs));
-      return '$budget of $scope a day, then blocked until midnight';
+      final budget = formatHm(
+        l10n,
+        Duration(milliseconds: template.thresholdMs),
+      );
+      return l10n.rulePresetBudget(budget, scope(l10n));
     }
-    return '${RuleSummary.days(s.days)} '
-        '${time(s.startMin)}–${time(s.endMin)} · $scope';
+    return l10n.rulePresetSchedule(
+      RuleSummary.days(l10n, s.days),
+      time(s.startMin),
+      time(s.endMin),
+      scope(l10n),
+    );
   }
 
   /// The template as a savable rule. `copyWith` deliberately does not expose
   /// `id` / `createdAtMs` — they are a rule's identity, not editable state — so
   /// stamping them is a constructor call.
-  Rule stamp({required String id, required int createdAtMs}) => Rule(
+  Rule stamp(
+    AppLocalizations l10n, {
+    required String id,
+    required int createdAtMs,
+  }) => Rule(
     id: id,
-    name: template.name,
+    name: name(l10n),
     kind: template.kind,
     createdAtMs: createdAtMs,
     selection: template.selection,
@@ -54,7 +74,8 @@ class RulePreset {
   /// by meaning rather than by index into [all] — reordering the empty-state
   /// list must not silently change which rule a new user gets.
   static const RulePreset workHours = RulePreset(
-    scope: 'reels and social',
+    name: _workHours,
+    scope: _reelsSocial,
     template: Rule(
       id: '',
       name: 'Work hours',
@@ -70,7 +91,8 @@ class RulePreset {
   );
 
   static const RulePreset sleep = RulePreset(
-    scope: 'reels, social and streaming',
+    name: _sleep,
+    scope: _reelsSocialStreaming,
     template: Rule(
       id: '',
       name: 'Sleep',
@@ -88,7 +110,8 @@ class RulePreset {
   );
 
   static const RulePreset dinner = RulePreset(
-    scope: 'reels',
+    name: _dinner,
+    scope: _reels,
     template: Rule(
       id: '',
       name: 'Dinner',
@@ -104,7 +127,8 @@ class RulePreset {
   );
 
   static const RulePreset reelBudget = RulePreset(
-    scope: 'reels',
+    name: _reelBudget,
+    scope: _reels,
     template: Rule(
       id: '',
       name: 'Reel budget',
@@ -116,4 +140,15 @@ class RulePreset {
   );
 
   static const List<RulePreset> all = [workHours, sleep, dinner, reelBudget];
+
+  static String _workHours(AppLocalizations l) => l.rulePresetWorkHours;
+  static String _sleep(AppLocalizations l) => l.rulePresetSleep;
+  static String _dinner(AppLocalizations l) => l.rulePresetDinner;
+  static String _reelBudget(AppLocalizations l) => l.rulePresetReelBudget;
+
+  static String _reels(AppLocalizations l) => l.rulePresetScopeReels;
+  static String _reelsSocial(AppLocalizations l) =>
+      l.rulePresetScopeReelsSocial;
+  static String _reelsSocialStreaming(AppLocalizations l) =>
+      l.rulePresetScopeReelsSocialStreaming;
 }

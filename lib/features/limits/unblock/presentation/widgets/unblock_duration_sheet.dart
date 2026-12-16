@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/bypass_config.dart';
 import 'package:detoxo/features/limits/unblock/presentation/unblock_cubit.dart';
 import 'package:detoxo/gen/assets.gen.dart';
@@ -34,7 +35,11 @@ Future<Duration?> showUnblockDurationSheet(
   int? remaining,
 }) async {
   if (remaining != null && remaining <= 0) {
-    GlassToast.show(context, UnblockCubit.noGrantsLeft, tone: AppTone.warning);
+    GlassToast.show(
+      context,
+      UnblockCubit.noGrantsLeft(context.l10n),
+      tone: AppTone.warning,
+    );
     return null;
   }
   final limit = maxWindow?.inMinutes ?? unblockDurationMinutes.last;

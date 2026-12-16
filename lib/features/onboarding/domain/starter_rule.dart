@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:detoxo/features/onboarding/domain/entities/onboarding_progress.dart';
 
@@ -35,13 +36,17 @@ RulePreset starterPreset(MattersMost? mattersMost) => switch (mattersMost) {
 /// The preset's category selection is replaced by the feeds the user actually
 /// picked — a starter rule must block what they chose, not a default taxonomy.
 ///
+/// [l10n] names it: the name is the user's from then on, so it stays in the
+/// language the app had at that moment.
+///
 /// `lockPeriod: END_OF_DAY` needs no field: `Rule.toJson` already emits it as
 /// the only time-limit lock behaviour M3 shipped.
-Rule starterRule({
+Rule starterRule(
+  AppLocalizations l10n, {
   required MattersMost? mattersMost,
   required Set<String> platforms,
   required String id,
   required int nowMs,
 }) => starterPreset(mattersMost)
-    .stamp(id: id, createdAtMs: nowMs)
+    .stamp(l10n, id: id, createdAtMs: nowMs)
     .copyWith(selection: RuleSelection(platforms: platforms.toList()..sort()));

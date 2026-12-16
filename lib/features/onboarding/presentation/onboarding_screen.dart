@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/services/firebase/firebase.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
@@ -414,7 +415,7 @@ class _CommitmentStep extends StatelessWidget {
       return (
         icon: Icons.hourglass_bottom_rounded,
         title:
-            '${formatHm(Duration(milliseconds: template.thresholdMs))} of feed '
+            '${formatHm(context.l10n, Duration(milliseconds: template.thresholdMs))} of feed '
             'a day',
         detail: 'After that the feeds you picked stop opening until tomorrow.',
       );

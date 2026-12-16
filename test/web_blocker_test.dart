@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:detoxo/core/constants/channel_constants.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/platform_channels/engine_channel.dart';
 import 'package:detoxo/core/storage/local_store.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/app_settings.dart';
@@ -429,7 +430,7 @@ void main() {
       },
       verify: (c) {
         expect(c.state.entries.map((e) => e.pattern), ['one.com', 'three.com']);
-        expect(c.state.error, contains('already blocked'));
+        expect(c.state.error!(englishL10n), contains('already blocked'));
       },
     );
 
@@ -482,7 +483,7 @@ void main() {
       act: (c) => c.addCustom('example.com'),
       verify: (c) {
         expect(c.state.entries, isEmpty);
-        expect(c.state.error, contains("Couldn't save"));
+        expect(c.state.error!(englishL10n), contains("Couldn't save"));
         verifyNever(() => engine.pushWebBlocklist(any()));
       },
     );
@@ -527,7 +528,7 @@ void main() {
       act: (c) => c.setBlockAdult(value: true),
       verify: (c) {
         expect(c.state.blockAdult, isFalse);
-        expect(c.state.error, contains("Couldn't save"));
+        expect(c.state.error!(englishL10n), contains("Couldn't save"));
         verifyNever(() => engine.pushSettings(any()));
       },
     );
@@ -557,7 +558,7 @@ void main() {
       act: (c) => c.setBlockForApps(value: true),
       verify: (c) {
         expect(c.state.blockForApps, isFalse);
-        expect(c.state.error, contains("Couldn't save"));
+        expect(c.state.error!(englishL10n), contains("Couldn't save"));
         verifyNever(() => engine.pushSettings(any()));
         verifyNever(() => engine.pushWebBlocklist(any()));
       },

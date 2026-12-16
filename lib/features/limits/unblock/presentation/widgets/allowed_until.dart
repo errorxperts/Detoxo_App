@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/features/limits/rules/domain/usecases/rule_summary.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/temporary_unblock.dart';
@@ -21,6 +22,7 @@ class AllowedUntil extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final until = RuleSummary.clock(
+      context.l10n,
       grant.endMs,
       DateTime.now(),
       time: (m) => formatLocalTime(context, m),
@@ -32,7 +34,7 @@ class AllowedUntil extends StatelessWidget {
         const SizedBox(width: 7),
         Flexible(
           child: Text(
-            'Allowed until $until',
+            context.l10n.unblockAllowedUntil(until),
             style: AppTypography.subhead.copyWith(color: t.ink2),
           ),
         ),

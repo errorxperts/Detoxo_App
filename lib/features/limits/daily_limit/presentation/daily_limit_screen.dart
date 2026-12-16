@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
@@ -86,14 +87,14 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      formatHm(used),
+                      formatHm(context.l10n, used),
                       style: AppTypography.number.copyWith(color: t.ink),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       limit == Duration.zero
                           ? 'No daily limit'
-                          : '${formatHm(used)} of ${formatHm(limit)} used',
+                          : '${formatHm(context.l10n, used)} of ${formatHm(context.l10n, limit)} used',
                       style: AppTypography.subhead.copyWith(color: t.ink2),
                     ),
                     if (limit > Duration.zero) ...[
@@ -111,17 +112,17 @@ class _DailyLimitViewState extends State<_DailyLimitView> {
                     Text(
                       draft == Duration.zero
                           ? 'No daily limit'
-                          : '${formatHm(draft)} a day',
+                          : '${formatHm(context.l10n, draft)} a day',
                       style: AppTypography.headline.copyWith(color: t.ink),
                     ),
                     Slider(
                       value: draft.inMinutes.clamp(0, _maxMinutes).toDouble(),
                       max: _maxMinutes,
                       divisions: _maxMinutes ~/ _stepMinutes,
-                      label: formatHm(draft),
+                      label: formatHm(context.l10n, draft),
                       // TalkBack reads "3h", not the default percentage.
                       semanticFormatterCallback: (v) =>
-                          formatHm(Duration(minutes: v.round())),
+                          formatHm(context.l10n, Duration(minutes: v.round())),
                       onChanged: (v) => setState(() => _draftMinutes = v),
                     ),
                     const SizedBox(height: AppSpacing.xs),

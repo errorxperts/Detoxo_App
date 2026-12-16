@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart'
     show BlockingPlan, planLabel;
@@ -7,6 +8,7 @@ import 'package:detoxo/features/content_counter/content_counter_core/domain/enti
 import 'package:detoxo/features/content_counter/home_content_counter/domain/entities/plan_state.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/entities/widget_payload.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/widget_rules.g.dart';
+import 'package:detoxo/generated/l10n/app_localizations.dart';
 
 /// Everything a widget face shows, derived from one [WidgetPayload]: states,
 /// values and copy (DS-08 / DS-09). Pure, and mirrored by Kotlin
@@ -24,6 +26,7 @@ import 'package:detoxo/features/content_counter/home_content_counter/domain/widg
 /// payload's day and "Updated" clock stay its own.
 class WidgetModel {
   WidgetModel(
+    this._l10n,
     this._payload, {
     required this._nowMs,
     required int zoneOffsetMin,
@@ -38,16 +41,17 @@ class WidgetModel {
   /// Lit segments out of this many on Time limit.
   static const segmentCount = WidgetRules.segmentCount;
 
-  static const _stages = [
-    'Blooming',
-    'Happy',
-    'Thirsty',
-    'Wilting',
-    'Withering',
-    'Leafless',
+  late final List<String> _stages = [
+    _l10n.widgetStageBlooming,
+    _l10n.widgetStageHappy,
+    _l10n.widgetStageThirsty,
+    _l10n.widgetStageWilting,
+    _l10n.widgetStageWithering,
+    _l10n.widgetStageLeafless,
   ];
   static const _health = [100, 90, 70, 50, 25, 0];
 
+  final AppLocalizations _l10n;
   final WidgetPayload _payload;
   final int _nowMs;
   final int _offsetMs;
@@ -123,29 +127,37 @@ class WidgetModel {
       ? -1
       : _hourly.indexOf(_peakSeconds);
   late final String peakLabel = peakHour < 0
-      ? 'No peak yet'
-      : 'Peak ${_hourLabel(peakHour)}';
-  late final String peakValue = peakHour < 0 ? '0m' : '${_peakSeconds ~/ 60}m';
+      ? _l10n.widgetNoPeak
+      : _l10n.widgetPeak(_hourLabel(peakHour));
+  late final String peakValue = _l10n.durationMinutes(
+    peakHour < 0 ? 0 : _peakSeconds ~/ 60,
+  );
 
-  late final String tierChip = tier == 0 ? 'Empty' : 'Tier $tier';
+  late final String tierChip = tier == 0
+      ? _l10n.widgetTierEmpty
+      : _l10n.widgetTier(tier);
   late final String reelsChip = _reelsText(reelCount);
-  late final String todayShort = empty ? 'No reels' : 'Today';
-  late final String todayLong = empty ? 'No reels yet' : 'Reels today';
+  late final String todayShort = empty
+      ? _l10n.widgetNoReels
+      : _l10n.widgetToday;
+  late final String todayLong = empty
+      ? _l10n.widgetNoReelsYet
+      : _l10n.widgetReelsToday;
   late final String nextShort = empty
-      ? 'No reels yet'
+      ? _l10n.widgetNoReelsYet
       : isFinal
-      ? 'Final colour'
-      : '$toNext to next';
+      ? _l10n.widgetFinalColour
+      : _l10n.widgetToNext(toNext);
   late final String nextLong = empty
-      ? 'No reels yet'
+      ? _l10n.widgetNoReelsYet
       : isFinal
-      ? 'Final colour reached'
-      : '${_reelsText(toNext)} to next colour';
+      ? _l10n.widgetFinalReached
+      : _l10n.widgetReelsToNext(_reelsText(toNext));
   late final String nextLabel = empty
-      ? 'First reel starts tier 1'
+      ? _l10n.widgetFirstReel
       : isFinal
-      ? 'Final colour reached'
-      : 'Next colour in';
+      ? _l10n.widgetFinalReached
+      : _l10n.widgetNextIn;
   late final String nextValue = _reelsText(isFinal ? reelCount : toNext);
 
   /// Time left of the limit, the overrun after a `+`, or with no limit the
@@ -156,20 +168,23 @@ class WidgetModel {
       ? '+${_hm(watchSeconds - _limit)}'
       : _hm(_limit - watchSeconds);
   late final String limitLabel = !hasLimit
-      ? 'No daily limit'
+      ? _l10n.widgetNoLimit
       : over
-      ? 'Over ${_hm(_limit)}'
-      : 'Left of ${_hm(_limit)}';
+      ? _l10n.widgetOver(_hm(_limit))
+      : _l10n.widgetLeftOf(_hm(_limit));
   late final String bonsaiStage = _stages[tier];
   late final int bonsaiHealth = _health[tier];
-  late final String stageHealth = '$bonsaiStage · $bonsaiHealth%';
+  late final String stageHealth = _l10n.widgetStageHealth(
+    bonsaiStage,
+    bonsaiHealth,
+  );
   late final String bentoNextLabel = empty
-      ? 'Starts at'
+      ? _l10n.widgetStartsAt
       : isFinal
-      ? 'Final colour'
-      : 'Next colour';
+      ? _l10n.widgetFinalColour
+      : _l10n.widgetNextColour;
   late final String bentoNextValue = empty
-      ? '1 reel'
+      ? _reelsText(1)
       : isFinal
       ? countText
       : _reelsText(toNext);
@@ -177,9 +192,9 @@ class WidgetModel {
   /// Shown in place of the band label, muted (DS-08); tracking off beats
   /// stale. Null when the data is live.
   late final String? note = trackingOff
-      ? 'Turn on tracking'
+      ? _l10n.widgetTurnOnTracking
       : stale
-      ? 'Updated $_updatedClock'
+      ? _l10n.widgetUpdated(_updatedClock)
       : null;
 
   // ── Plan (EVO-073): the engine's plan, read live — not the payload ──────
@@ -216,44 +231,47 @@ class WidgetModel {
       : 0;
   late final String _pauseLeft = _hm(_pauseMinutes * Duration.secondsPerMinute);
   late final String _until = _clock(_plan.pauseUntil + _offsetMs);
-  late final String _reelsLeftOf = '$_reelsLeft of $_allowance';
+  late final String _reelsLeftOf = _l10n.widgetLeftOfTotal(
+    _reelsLeft,
+    _allowance,
+  );
   late final bool _counting = _kind == _PlanKind.unblock && !_reelsSpent;
 
   /// The hero: the plan's name, "Paused" or "Off".
   late final String planTitle = switch (_kind) {
-    _PlanKind.serviceOff || _PlanKind.blockingOff => 'Off',
-    _PlanKind.paused => 'Paused',
-    _PlanKind.blockAll => 'Block All',
+    _PlanKind.serviceOff || _PlanKind.blockingOff => _l10n.widgetOff,
+    _PlanKind.paused => _l10n.planPaused,
+    _PlanKind.blockAll => _l10n.planBlockAll,
     // The one wire → label mapping: `curious` reads "Conscious".
     _PlanKind.conscious ||
     _PlanKind.oneReel ||
-    _PlanKind.unblock => planLabel(_plan.plan, allowance: _allowance),
+    _PlanKind.unblock => planLabel(_l10n, _plan.plan, allowance: _allowance),
   };
 
   /// The band label on Small.
   late final String planLabelShort = switch (_kind) {
-    _PlanKind.serviceOff => 'Turn on blocking',
-    _PlanKind.blockingOff => 'Blocking off',
-    _PlanKind.paused => 'Reels allowed',
-    _PlanKind.conscious => 'Earn reel time',
-    _PlanKind.blockAll => 'Reels blocked',
-    _PlanKind.oneReel => _reelsSpent ? 'Reels blocked' : '1 reel allowed',
-    _PlanKind.unblock => _reelsSpent ? 'Reels blocked' : 'Reels left',
+    _PlanKind.serviceOff => _l10n.widgetPlanTurnOn,
+    _PlanKind.blockingOff => _l10n.widgetPlanBlockingOff,
+    _PlanKind.paused => _l10n.widgetPlanReelsAllowed,
+    _PlanKind.conscious => _l10n.widgetPlanEarn,
+    _PlanKind.blockAll => _l10n.widgetPlanReelsBlocked,
+    _PlanKind.oneReel =>
+      _reelsSpent ? _l10n.widgetPlanReelsBlocked : _l10n.widgetPlanOneAllowed,
+    _PlanKind.unblock =>
+      _reelsSpent ? _l10n.widgetPlanReelsBlocked : _l10n.widgetPlanReelsLeft,
   };
 
   /// The band label on Medium and Large.
   late final String planLabelLong = switch (_kind) {
-    _PlanKind.serviceOff => 'Turn on Accessibility to block',
-    _PlanKind.blockingOff => 'Blocking is switched off',
-    _PlanKind.paused => 'Back on at $_until',
-    _PlanKind.conscious => 'Earn reel time by staying off',
-    _PlanKind.blockAll => 'Every reel is blocked',
+    _PlanKind.serviceOff => _l10n.widgetPlanTurnOnAccessibility,
+    _PlanKind.blockingOff => _l10n.widgetPlanSwitchedOff,
+    _PlanKind.paused => _l10n.widgetPlanBackOnAt(_until),
+    _PlanKind.conscious => _l10n.widgetPlanEarnByStayingOff,
+    _PlanKind.blockAll => _l10n.widgetPlanEveryReel,
     _PlanKind.oneReel =>
-      _reelsSpent
-          ? 'Used, reels blocked again'
-          : '1 reel allowed, then blocked',
+      _reelsSpent ? _l10n.widgetPlanUsed : _l10n.widgetPlanOneThenBlocked,
     _PlanKind.unblock =>
-      _reelsSpent ? 'Used, reels blocked again' : 'Reels left, then blocked',
+      _reelsSpent ? _l10n.widgetPlanUsed : _l10n.widgetPlanLeftThenBlocked,
   };
 
   /// The band value on Small: a Pause's minutes left, or Unblock's
@@ -265,7 +283,7 @@ class WidgetModel {
   /// The band value on Medium and Large: "4m left" after the clock, or
   /// "3 of 5".
   late final String planValueLong = _kind == _PlanKind.paused
-      ? '$_pauseLeft left'
+      ? _l10n.widgetTimeLeft(_pauseLeft)
       : (_counting ? _reelsLeftOf : '');
 
   /// The value is a countdown: Medium and Large lead it with the clock.
@@ -282,60 +300,74 @@ class WidgetModel {
 
   /// Large's ring hole.
   late final String planRingText = switch (_kind) {
-    _PlanKind.blockAll || _PlanKind.conscious => 'On',
-    _PlanKind.serviceOff || _PlanKind.blockingOff => 'Off',
+    _PlanKind.blockAll || _PlanKind.conscious => _l10n.widgetOn,
+    _PlanKind.serviceOff || _PlanKind.blockingOff => _l10n.widgetOff,
     _PlanKind.paused => _pauseLeft,
     _PlanKind.oneReel || _PlanKind.unblock => '$_reelsLeft',
   };
 
   /// The Plan widget's TalkBack line, any size (DS-05).
   late final String planDescription = switch (_kind) {
-    _PlanKind.serviceOff => 'Blocking is off, turn on Accessibility for Detoxo',
-    _PlanKind.blockingOff => 'Blocking is switched off',
-    _PlanKind.paused =>
-      'Paused, reels allowed for ${_spokenMinutes(_pauseMinutes)}, '
-          'blocking returns at $_until',
-    _PlanKind.conscious => '$planTitle is on, earn reel time by staying off',
-    _PlanKind.blockAll => '$planTitle is on, every reel is blocked',
-    _PlanKind.oneReel || _PlanKind.unblock when _reelsSpent =>
-      '$planTitle used, reels are blocked again',
-    _PlanKind.oneReel => '$planTitle is on, 1 reel allowed, then blocked',
-    _PlanKind.unblock => '$planTitle is on, $_reelsLeftOf reels left',
+    _PlanKind.serviceOff => _l10n.widgetA11yServiceOff,
+    _PlanKind.blockingOff => _l10n.widgetPlanSwitchedOff,
+    _PlanKind.paused => _l10n.widgetA11yPaused(
+      _l10n.minutesSpoken(_pauseMinutes),
+      _until,
+    ),
+    _PlanKind.conscious => _l10n.widgetA11yConscious(planTitle),
+    _PlanKind.blockAll => _l10n.widgetA11yBlockAll(planTitle),
+    _PlanKind.oneReel ||
+    _PlanKind.unblock when _reelsSpent => _l10n.widgetA11yUsed(planTitle),
+    _PlanKind.oneReel => _l10n.widgetA11yOneReel(planTitle),
+    _PlanKind.unblock => _l10n.widgetA11yUnblock(
+      planTitle,
+      _reelsLeft,
+      _allowance,
+    ),
   };
 
   /// The TalkBack line for [family] drawn at [size] (DS-05), with the real
   /// count and the tracking-off / stale state. Bento speaks like Count when
   /// Small and like Next colour otherwise.
   String describe(WidgetFamily family, WidgetSize size) {
-    final reels = '${_spokenReels(reelCount)} today';
-    final count = '$reels, $time watched';
+    final reels = _spokenReels(reelCount);
+    final count = _l10n.widgetA11yCount(reels, time);
+    final limit = _hm(_limit);
     final base = switch (family) {
       WidgetFamily.count => count,
       WidgetFamily.bento when size == WidgetSize.small => count,
       WidgetFamily.nextColour || WidgetFamily.bento =>
         isFinal
-            ? '$reels, final colour reached'
-            : '$reels, ${_spokenReels(toNext)} to the next colour',
-      WidgetFamily.timeLimit when !hasLimit =>
-        '$time watched today, no daily limit set',
-      WidgetFamily.timeLimit when over =>
-        '$time watched, ${_hm(watchSeconds - _limit)} over the '
-            '${_hm(_limit)} limit',
-      WidgetFamily.timeLimit =>
-        '$time watched, ${_hm(_limit - watchSeconds)} left of the '
-            '${_hm(_limit)} limit',
-      WidgetFamily.rhythm when peakHour < 0 => '$time watched today',
-      WidgetFamily.rhythm =>
-        '$time watched today, peak at ${_hourLabel(peakHour)} with '
-            '${_spokenMinutes(_peakSeconds ~/ 60)}',
-      WidgetFamily.bonsai =>
-        'Bonsai is $bonsaiStage, health $bonsaiHealth%, $reels',
+            ? _l10n.widgetA11yFinal(reels)
+            : _l10n.widgetA11yToNext(reels, _spokenReels(toNext)),
+      WidgetFamily.timeLimit when !hasLimit => _l10n.widgetA11yNoLimit(time),
+      WidgetFamily.timeLimit when over => _l10n.widgetA11yOverLimit(
+        time,
+        _hm(watchSeconds - _limit),
+        limit,
+      ),
+      WidgetFamily.timeLimit => _l10n.widgetA11yLeftOfLimit(
+        time,
+        _hm(_limit - watchSeconds),
+        limit,
+      ),
+      WidgetFamily.rhythm when peakHour < 0 => _l10n.widgetA11yWatched(time),
+      WidgetFamily.rhythm => _l10n.widgetA11yPeak(
+        time,
+        _hourLabel(peakHour),
+        _l10n.minutesSpoken(_peakSeconds ~/ 60),
+      ),
+      WidgetFamily.bonsai => _l10n.widgetA11yBonsai(
+        bonsaiStage,
+        bonsaiHealth,
+        reels,
+      ),
       WidgetFamily.plan => planDescription,
     };
     // The plan is read live at every draw: no tracking or stale note (EVO-073).
     if (family == WidgetFamily.plan) return base;
-    if (trackingOff) return '$base, tracking is off';
-    return stale ? '$base, updated $_updatedClock' : base;
+    if (trackingOff) return _l10n.widgetA11yTrackingOff(base);
+    return stale ? _l10n.widgetA11yStale(base, _updatedClock) : base;
   }
 
   /// The day number of local epoch ms. Floor division, as the reference
@@ -343,39 +375,28 @@ class WidgetModel {
   int _localDay(int localMs) => _floorDiv(localMs, Duration.millisecondsPerDay);
 
   /// `9:40 PM`, or `21:40` with the device's 24-hour clock, of local epoch ms.
-  String _clock(int localMs) {
-    final minute =
-        _floorDiv(localMs, Duration.millisecondsPerMinute) %
-        Duration.minutesPerDay;
-    final h = minute ~/ 60;
-    final mm = '${minute % 60}'.padLeft(2, '0');
-    return _use24h ? '${_two(h)}:$mm' : '${_h12(h)}:$mm ${_amPm(h)}';
-  }
+  String _clock(int localMs) => formatClock(
+    _l10n,
+    _floorDiv(localMs, Duration.millisecondsPerMinute) % Duration.minutesPerDay,
+    use24h: _use24h,
+    keepZeroMinutes: true,
+  );
 
   /// `11 PM`, or `23:00` with the device's 24-hour clock.
-  String _hourLabel(int h) =>
-      _use24h ? '${_two(h)}:00' : '${_h12(h)} ${_amPm(h)}';
+  String _hourLabel(int h) => formatClock(_l10n, h * 60, use24h: _use24h);
+
+  String _hm(int seconds) => formatHm(_l10n, Duration(seconds: seconds));
+
+  /// As drawn: the count capped like [_countText].
+  String _reelsText(int n) => _l10n.reelsCount(n, _countText(n));
+
+  /// As spoken: the real count.
+  String _spokenReels(int n) => _l10n.reelsCount(n, '$n');
 }
 
 int _floorDiv(int a, int b) => (a - a % b) ~/ b;
 
-String _hm(int seconds) => formatHm(Duration(seconds: seconds));
-
 String _countText(int n) => n > 999 ? '999+' : '$n';
-
-/// As drawn: the count capped like [_countText].
-String _reelsText(int n) => n == 1 ? '1 reel' : '${_countText(n)} reels';
-
-/// As spoken: the real count.
-String _spokenReels(int n) => n == 1 ? '1 reel' : '$n reels';
-
-String _spokenMinutes(int m) => m == 1 ? '1 minute' : '$m minutes';
-
-String _two(int h) => '$h'.padLeft(2, '0');
-
-int _h12(int h) => h % 12 == 0 ? 12 : h % 12;
-
-String _amPm(int h) => h < 12 ? 'AM' : 'PM';
 
 /// What the Plan face shows, highest first (EVO-073).
 enum _PlanKind {

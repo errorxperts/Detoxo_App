@@ -6,6 +6,7 @@ import 'package:detoxo/app/live_accent.dart';
 import 'package:detoxo/app/starter_rule_sync.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/app_router.dart';
 import 'package:detoxo/core/services/firebase/firebase.dart';
@@ -199,10 +200,18 @@ class DetoxoApp extends StatelessWidget {
             listenWhen: (a, b) => a.limit != b.limit,
             listener: (context, _) =>
                 unawaited(context.read<RulesCubit>().resync()),
-            child: BlocSelector<SettingsCubit, AppSettings, AppThemeMode>(
-              selector: (s) => s.themeMode,
-              builder: (_, mode) => _Router(themeMode: _flutterThemeMode(mode)),
-            ),
+            child:
+                BlocSelector<
+                  SettingsCubit,
+                  AppSettings,
+                  (AppThemeMode, AppLanguage)
+                >(
+                  selector: (s) => (s.themeMode, s.language),
+                  builder: (_, look) => _Router(
+                    themeMode: _flutterThemeMode(look.$1),
+                    language: look.$2,
+                  ),
+                ),
           ),
         ),
       ),
@@ -227,20 +236,22 @@ ThemeMode _flutterThemeMode(AppThemeMode mode) => switch (mode) {
 };
 
 class _Router extends StatefulWidget {
-  const _Router({required this.themeMode});
+  const _Router({required this.themeMode, required this.language});
 
   final ThemeMode themeMode;
+  final AppLanguage language;
 
   @override
   State<_Router> createState() => _RouterState();
 }
 
-class _RouterState extends State<_Router> {
+class _RouterState extends State<_Router> with WidgetsBindingObserver {
   final _router = buildRouter();
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // The bubble and the home widgets paint the static spec brand of their
     // own brightness; one push at start keeps native in step with it.
     unawaited(
@@ -252,11 +263,28 @@ class _RouterState extends State<_Router> {
   }
 
   @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// The phone's language changed while Detoxo was open. `MaterialApp` follows
+  /// by itself; [BetterFeedback] only re-reads it on a rebuild.
+  @override
+  void didChangeLocales(List<Locale>? locales) => setState(() {});
+
+  @override
   Widget build(BuildContext context) {
     return BetterFeedback(
       themeMode: widget.themeMode,
       theme: glassFeedbackTheme(Brightness.light),
       darkTheme: glassFeedbackTheme(Brightness.dark),
+      // It sits above MaterialApp and scopes its own localization, which is
+      // also what `context.l10n` reads in the app-wide syncs below it.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localeOverride: widget.language
+          .resolve(WidgetsBinding.instance.platformDispatcher.locales)
+          .locale,
       // The form sits above MaterialApp, so it gets the app theme here.
       feedbackBuilder: (context, onSubmit, scrollController) => Theme(
         data: _darkFor(widget.themeMode) ? AppTheme.dark() : AppTheme.light(),
@@ -278,6 +306,9 @@ class _RouterState extends State<_Router> {
               theme: AppTheme.light(),
               darkTheme: AppTheme.dark(),
               themeMode: widget.themeMode,
+              locale: widget.language.locale,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               // Snap a theme change, as `context.tokens` does.
               themeAnimationDuration: Duration.zero,
               routerConfig: _router,

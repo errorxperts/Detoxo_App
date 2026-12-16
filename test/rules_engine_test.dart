@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/catalog/catalog.dart';
 import 'package:detoxo/features/limits/limits.dart';
@@ -466,6 +467,7 @@ void main() {
   test('every preset is savable and actually resolves to an entry', () {
     for (final preset in RulePreset.all) {
       final rule = preset.stamp(
+        englishL10n,
         id: 'p-${preset.template.name}',
         createdAtMs: 1,
       );
@@ -737,9 +739,13 @@ void main() {
   });
 
   test('RuleSummary copy', () {
-    expect(RuleSummary.describe(_schedule()), 'Weekdays · 09:00–17:00 · 1 app');
+    expect(
+      RuleSummary.describe(englishL10n, _schedule()),
+      'Weekdays · 09:00–17:00 · 1 app',
+    );
     expect(
       RuleSummary.describe(
+        englishL10n,
         _schedule(
           schedule: const RuleSchedule(
             days: {5, 6},
@@ -754,19 +760,29 @@ void main() {
       ),
       'Fri, Sat · 22:00–06:00 (next day) · 1 category, 2 sites',
     );
-    expect(RuleSummary.describe(_timeLimit()), '30m a day · 1 app');
     expect(
-      RuleSummary.describe(_openLimit(maxOpens: 1)),
+      RuleSummary.describe(englishL10n, _timeLimit()),
+      '30m a day · 1 app',
+    );
+    expect(
+      RuleSummary.describe(englishL10n, _openLimit(maxOpens: 1)),
       '1 open a day · 1 app',
     );
-    expect(RuleSummary.days(RuleSchedule.everyDay), 'Every day');
-    expect(RuleSummary.days(const {6, 7}), 'Weekends');
+    expect(RuleSummary.days(englishL10n, RuleSchedule.everyDay), 'Every day');
+    expect(RuleSummary.days(englishL10n, const {6, 7}), 'Weekends');
 
     const active = RuleStatus(activeNow: true, nextChangeMs: 1756800000000);
-    expect(RuleSummary.status(_schedule(), active, _now), 'Active now');
-    expect(RuleSummary.status(_schedule(enabled: false), active, _now), 'Off');
+    expect(
+      RuleSummary.status(englishL10n, _schedule(), active, _now),
+      'Active now',
+    );
+    expect(
+      RuleSummary.status(englishL10n, _schedule(enabled: false), active, _now),
+      'Off',
+    );
     expect(
       RuleSummary.status(
+        englishL10n,
         _timeLimit(),
         const RuleStatus(usedMs: 22 * 60000),
         _now,
@@ -775,6 +791,7 @@ void main() {
     );
     expect(
       RuleSummary.status(
+        englishL10n,
         _openLimit(),
         const RuleStatus(usageKnown: false),
         _now,
@@ -783,6 +800,7 @@ void main() {
     );
     expect(
       RuleSummary.status(
+        englishL10n,
         _timeLimit(),
         const RuleStatus(spent: true, activeNow: true),
         _now,
@@ -797,26 +815,26 @@ void main() {
     }
 
     expect(
-      RulePreset.workHours.describe(twelve),
+      RulePreset.workHours.describe(englishL10n, twelve),
       'Weekdays 9 AM–5 PM · reels and social',
     );
     expect(
-      RulePreset.workHours.describe(RuleSchedule.formatHHmm),
+      RulePreset.workHours.describe(englishL10n, RuleSchedule.formatHHmm),
       'Weekdays 09:00–17:00 · reels and social',
     );
     expect(
-      RulePreset.sleep.describe(twelve),
+      RulePreset.sleep.describe(englishL10n, twelve),
       'Every day 10 PM–7 AM · reels, social and streaming',
     );
     expect(
-      RulePreset.reelBudget.describe(twelve),
+      RulePreset.reelBudget.describe(englishL10n, twelve),
       '30m of reels a day, then blocked until midnight',
     );
     expect(RulePreset.reelBudget.template.name, 'Reel budget');
 
     // The Blocker rules row. `_now` is Wed 2 Sep 2026, 10:00.
     String next(List<Rule> rules, Map<String, RuleStatus> statuses) =>
-        RuleSummary.nextEvent(rules, statuses, _now);
+        RuleSummary.nextEvent(englishL10n, rules, statuses, _now);
     int at(int day, int hour) =>
         DateTime(2026, 9, day, hour).millisecondsSinceEpoch;
     expect(
@@ -971,7 +989,7 @@ void main() {
       expect(status.activeNow, isFalse);
       expect(status.isLifted, isTrue);
       expect(
-        RuleSummary.status(_schedule(locked: true), status, _now),
+        RuleSummary.status(englishL10n, _schedule(locked: true), status, _now),
         startsWith('Lifted to'),
       );
     });
@@ -1294,7 +1312,7 @@ void main() {
       final c = cubit(repo);
       await c.load();
       expect(await c.save(_timeLimit()), isFalse);
-      expect(c.state.error, contains('$maxRules'));
+      expect(c.state.error!(englishL10n), contains('$maxRules'));
       expect(repo.saved, isNull);
       await c.close();
     });

@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/presentation/bubble_frame.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/presentation/bubble_look.dart';
@@ -67,7 +68,7 @@ void main() {
         );
         expect(
           find.bySemanticsLabel(
-            BubbleModel.collapsedLabel(152, 4328, v, tapHint: tap),
+            BubbleModel.collapsedLabel(englishL10n, 152, 4328, v, tapHint: tap),
           ),
           findsOneWidget,
           reason: why,
@@ -79,7 +80,7 @@ void main() {
         await tester.pump();
         expect(_frame(tester).expand, 1, reason: why);
         expect(
-          find.bySemanticsLabel(BubbleModel.openLabel(4328)),
+          find.bySemanticsLabel(BubbleModel.openLabel(englishL10n, 4328)),
           findsOneWidget,
           reason: why,
         );
@@ -94,7 +95,10 @@ void main() {
 
     await tester.tap(find.byType(BubblePreview));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel(BubbleModel.openLabel(4328)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(BubbleModel.openLabel(englishL10n, 4328)),
+      findsOneWidget,
+    );
     expect(key.currentState!.isOpen, isTrue);
     expect(_frame(tester).expand, 1);
 
@@ -102,7 +106,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.bySemanticsLabel(
-        BubbleModel.collapsedLabel(152, 4328, BubbleVariant.mascot),
+        BubbleModel.collapsedLabel(
+          englishL10n,
+          152,
+          4328,
+          BubbleVariant.mascot,
+        ),
       ),
       findsOneWidget,
     );
@@ -195,6 +204,7 @@ void main() {
     expect(
       find.bySemanticsLabel(
         BubbleModel.collapsedLabel(
+          englishL10n,
           152,
           4328,
           BubbleVariant.mascot,
@@ -303,7 +313,12 @@ void main() {
     );
     expect(
       find.bySemanticsLabel(
-        BubbleModel.collapsedLabel(200, 4328, BubbleVariant.mascot),
+        BubbleModel.collapsedLabel(
+          englishL10n,
+          200,
+          4328,
+          BubbleVariant.mascot,
+        ),
       ),
       findsOneWidget,
     );

@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/entities/popular_site.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/entities/web_block_entry.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/entities/web_block_stats.dart';
@@ -32,7 +33,7 @@ class WebBlockState extends Equatable {
   final String query;
 
   /// Transient validation / failure message (shown once, then cleared).
-  final String? error;
+  final L10nText? error;
 
   /// EVO-047: labels of installed browsers the engine cannot read, so the
   /// screen can name what it does NOT cover. Empty means either "all covered"
@@ -84,7 +85,7 @@ class WebBlockState extends Equatable {
     bool? blockAdult,
     bool? blockForApps,
     String? query,
-    String? error,
+    L10nText? error,
     bool clearError = false,
     bool? loadFailed,
     List<String>? unsupportedBrowsers,

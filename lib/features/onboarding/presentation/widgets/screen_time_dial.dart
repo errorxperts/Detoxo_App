@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
@@ -111,11 +112,11 @@ class _ScreenTimeDialState extends State<ScreenTimeDial> {
     return Semantics(
       slider: true,
       label: 'Daily limit',
-      value: formatHm(widget.value),
+      value: formatHm(context.l10n, widget.value),
       // Both or neither: a slider announcing its value must announce the
       // step either way too (the framework asserts on it).
-      increasedValue: formatHm(_stepped(1)),
-      decreasedValue: formatHm(_stepped(-1)),
+      increasedValue: formatHm(context.l10n, _stepped(1)),
+      decreasedValue: formatHm(context.l10n, _stepped(-1)),
       onIncrease: () => _nudge(1),
       onDecrease: () => _nudge(-1),
       child: GestureDetector(
@@ -214,7 +215,7 @@ class _ScreenTimeDialState extends State<ScreenTimeDial> {
         Text('PER DAY', style: AppTypography.eyebrow.copyWith(color: t.ink2)),
         const SizedBox(height: 6),
         Text(
-          formatHm(widget.value),
+          formatHm(context.l10n, widget.value),
           style: AppTypography.number.copyWith(color: t.ink),
         ),
         const SizedBox(height: AppSpacing.xs),

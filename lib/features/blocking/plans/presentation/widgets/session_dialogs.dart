@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
@@ -167,7 +168,7 @@ class _ConsciousLive extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     const every = SessionDefaults.consciousEarnDivisor;
-    final cap = formatHm(SessionDefaults.consciousMaxBank);
+    final cap = formatHm(context.l10n, SessionDefaults.consciousMaxBank);
     return BlocBuilder<ConsciousCubit, ConsciousState>(
       builder: (context, state) {
         final status = state.watching

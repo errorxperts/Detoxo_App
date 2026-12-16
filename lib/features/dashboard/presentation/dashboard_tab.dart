@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/additional_feature/app_feedback/app_feedback.dart';
 import 'package:detoxo/features/additional_feature/showcase_view/showcase_view.dart';
 import 'package:detoxo/features/blocking/engine/presentation/service_cubit.dart';
@@ -82,7 +83,8 @@ class _DashboardTabState extends State<DashboardTab> {
   Widget build(BuildContext context) {
     return BlocListener<SettingsCubit, AppSettings>(
       // Replay edge: Settings flips the flag true→false to request a fresh run.
-      listenWhen: (p, c) => p.hasSeenFeatureShowcase && !c.hasSeenFeatureShowcase,
+      listenWhen: (p, c) =>
+          p.hasSeenFeatureShowcase && !c.hasSeenFeatureShowcase,
       listener: (_, _) => _queueTour(),
       child: RefreshIndicator(
         onRefresh: () => Future.wait([
@@ -114,7 +116,9 @@ class _DashboardTabState extends State<DashboardTab> {
                     const SizedBox(height: AppSpacing.gap),
                     const _TodayLive().entrance(),
                     const SizedBox(height: AppSpacing.section),
-                    const BlockerSection().entrance(delay: AppDurations.stagger),
+                    const BlockerSection().entrance(
+                      delay: AppDurations.stagger,
+                    ),
                   ],
                 ),
               ),
@@ -264,6 +268,7 @@ class _TodayLiveState extends State<_TodayLive> {
               : (left: settings.reelAllowance, total: settings.reelAllowance)
         : null;
     final face = ringFace(
+      context.l10n,
       loaded: loaded,
       measured: measured,
       spent: spent,
@@ -273,13 +278,16 @@ class _TodayLiveState extends State<_TodayLive> {
       reels: reels,
     );
     final copy = modeCopy(
+      context.l10n,
       index: lit,
       masterOn: settings.masterEnabled,
       now: now,
       pause: pause,
       reels: reels,
       // Only Conscious shows the bank, so only it rebuilds on the bank's tick.
-      conscious: lit == 1 ? context.select((ConsciousCubit c) => c.state) : null,
+      conscious: lit == 1
+          ? context.select((ConsciousCubit c) => c.state)
+          : null,
     );
     // The stored streak isn't reconciled while counting is off (a resumed
     // gap resets it), so its provisional count would go stale — dash it.
@@ -309,8 +317,11 @@ class _TodayLiveState extends State<_TodayLive> {
           title: copy?.title,
           detail: copy?.detail,
           // Spotlights each mode during the feature tour; identity otherwise.
-          decorateOption: (i, option) =>
-              showcaseTarget(step: featureShowcaseSteps[i], index: i, child: option),
+          decorateOption: (i, option) => showcaseTarget(
+            step: featureShowcaseSteps[i],
+            index: i,
+            child: option,
+          ),
         ),
       ],
     );

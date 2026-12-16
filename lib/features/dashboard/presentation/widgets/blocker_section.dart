@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
@@ -201,7 +202,7 @@ class _BlockerSectionState extends State<BlockerSection> {
                   glow: t.tileApp,
                   stack: apps.shown,
                   more: apps.more,
-                  countLabel: RuleSummary.count(apps.total, 'app', 'apps'),
+                  countLabel: context.l10n.countApps(apps.total),
                   onTap: () => _open(Routes.appBlock),
                 ),
               ),
@@ -218,7 +219,7 @@ class _BlockerSectionState extends State<BlockerSection> {
                   roundStack: true,
                   countLabel: sites.total == 0
                       ? null
-                      : RuleSummary.count(sites.total, 'site', 'sites'),
+                      : context.l10n.countSites(sites.total),
                   note: _protections > 0 ? 'Protection on' : null,
                   onTap: () => _open(Routes.webBlock),
                 ),
@@ -230,6 +231,7 @@ class _BlockerSectionState extends State<BlockerSection> {
         BlocBuilder<RulesCubit, RulesState>(
           builder: (context, state) => BlockerRulesRow(
             summary: RuleSummary.nextEvent(
+              context.l10n,
               state.rules,
               state.statuses,
               DateTime.now(),

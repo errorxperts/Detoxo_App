@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:detoxo/core/constants/app_constants.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/storage/local_store.dart';
@@ -255,7 +256,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       FeatureTile(
                         icon: Icons.tune,
                         title: 'Nudge me every',
-                        subtitle: _nudgeTitle(settings),
+                        subtitle: _nudgeTitle(context.l10n, settings),
                         onTap: _openNudgeThreshold,
                       ),
                   ],
@@ -567,8 +568,8 @@ class _VersionRow extends StatelessWidget {
 const _nudgeMinutes = <int>[5, 10, 15, 30];
 const _nudgeCaps = <int>[2, 4, 6, 10];
 
-String _nudgeTitle(AppSettings s) =>
-    '${formatHm(Duration(minutes: s.nudgeThresholdMinutes))} · up to '
+String _nudgeTitle(AppLocalizations l10n, AppSettings s) =>
+    '${formatHm(l10n, Duration(minutes: s.nudgeThresholdMinutes))} · up to '
     '${s.nudgeDailyCap} per app a day';
 
 IconData _themeIcon(AppThemeMode m) => switch (m) {
@@ -785,7 +786,7 @@ class _NudgeThresholdSheetState extends State<_NudgeThresholdSheet> {
               children: [
                 for (final m in _nudgeMinutes)
                   GlassListTile(
-                    title: formatHm(Duration(minutes: m)),
+                    title: formatHm(context.l10n, Duration(minutes: m)),
                     selected: settings.nudgeThresholdMinutes == m,
                     onTap: () {
                       unawaited(cubit.setNudgeThresholdMinutes(m));

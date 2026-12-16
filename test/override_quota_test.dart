@@ -4,6 +4,7 @@
 
 import 'dart:convert';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -206,7 +207,7 @@ void main() {
     });
 
     test('every validation runs, and refuses before any write', () {
-      String? check({
+      L10nText? check({
         List<BypassEntry> entries = const [],
         OverrideReason? reason = OverrideReason.family,
         int startMs = 0,

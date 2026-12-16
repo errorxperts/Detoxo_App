@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/bubble_model.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/entities/bubble_style.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/presentation/bubble_face.dart';
@@ -309,7 +310,7 @@ class BubblePreviewState extends State<BubblePreview>
     final pct = BubbleModel.pct(count);
     final countText = BubbleModel.countText(count);
     final clock = BubbleModel.clock(seconds);
-    final shortTime = BubbleModel.shortTime(seconds);
+    final shortTime = BubbleModel.shortTime(context.l10n, seconds);
     final area = widget.area;
     final height = widget.height ?? area;
     final fit = !widget.interactive;
@@ -382,8 +383,9 @@ class BubblePreviewState extends State<BubblePreview>
     if (widget.excludeFromSemantics) return ExcludeSemantics(child: preview);
     return Semantics(
       label: _open
-          ? BubbleModel.openLabel(seconds)
+          ? BubbleModel.openLabel(context.l10n, seconds)
           : BubbleModel.collapsedLabel(
+              context.l10n,
               count,
               seconds,
               style.variant,

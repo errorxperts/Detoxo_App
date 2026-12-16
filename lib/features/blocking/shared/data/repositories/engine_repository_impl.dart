@@ -152,6 +152,8 @@ class EngineRepositoryImpl implements EngineRepository {
       'suppressNotifications': settings.suppressNotifications,
       // The block screen's light/dark look follows the app's theme, not the phone's.
       'themeMode': settings.themeMode.wire,
+      // Every native surface speaks the app's language, not the phone's.
+      'language': settings.language.wire,
     });
   }
 

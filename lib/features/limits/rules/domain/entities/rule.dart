@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:equatable/equatable.dart';
 
 /// Hard cap on stored rules: the native engine iterates the pushed snapshot
@@ -33,10 +34,10 @@ enum RuleKind {
   /// Limits are metered from UsageStats; a schedule is pure calendar.
   bool get isLimit => this != RuleKind.schedule;
 
-  String get label => switch (this) {
-    RuleKind.schedule => 'Schedule',
-    RuleKind.timeLimit => 'Daily time limit',
-    RuleKind.openLimit => 'Open limit',
+  String label(AppLocalizations l10n) => switch (this) {
+    RuleKind.schedule => l10n.ruleKindSchedule,
+    RuleKind.timeLimit => l10n.ruleKindTimeLimit,
+    RuleKind.openLimit => l10n.ruleKindOpenLimit,
   };
 }
 
@@ -242,28 +243,34 @@ class Rule extends Equatable {
   /// `save` — the web blocker's shared-helper idiom (`DomainValidator.check`),
   /// so the two can never drift. Returns the user-facing reason, or null when
   /// the rule is savable.
-  String? validate() {
+  L10nText? validate() {
     if (kind == RuleKind.schedule) {
       final s = schedule;
-      if (s == null || s.days.isEmpty) return 'Pick at least one day.';
+      if (s == null || s.days.isEmpty) return _noDay;
       if (s.startMin == s.endMin) {
-        return 'Start and end cannot be the same time.';
+        return _sameTime;
       }
     }
     // `resolveSnapshot` emits no entry at all for a budget of zero, so such a
     // rule lists as "0m a day" and blocks nothing. Unreachable from the
     // sliders; reachable from a restored document whose budget map is gone.
     if (kind == RuleKind.timeLimit && thresholdMs <= 0) {
-      return 'Pick a daily budget.';
+      return _noBudget;
     }
     if (kind == RuleKind.openLimit && maxOpens <= 0) {
-      return 'Pick how many opens a day.';
+      return _noOpens;
     }
     if (selection.isEmpty) {
-      return 'Pick at least one app, category, site or reel feed.';
+      return _noTarget;
     }
     return null;
   }
+
+  static String _noDay(AppLocalizations l) => l.ruleProblemNoDay;
+  static String _sameTime(AppLocalizations l) => l.ruleProblemSameTime;
+  static String _noBudget(AppLocalizations l) => l.ruleProblemNoBudget;
+  static String _noOpens(AppLocalizations l) => l.ruleProblemNoOpens;
+  static String _noTarget(AppLocalizations l) => l.ruleProblemNoTarget;
 
   final String id;
   final String name;

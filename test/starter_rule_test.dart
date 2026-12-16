@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:detoxo/features/onboarding/domain/entities/onboarding_progress.dart';
 import 'package:detoxo/features/onboarding/domain/starter_rule.dart';
@@ -7,6 +8,7 @@ void main() {
   const platforms = {'ig_reel', 'yt_shorts'};
 
   Rule build(MattersMost matters) => starterRule(
+    englishL10n,
     mattersMost: matters,
     platforms: platforms,
     id: 'starter-1',

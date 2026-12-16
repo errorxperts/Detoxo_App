@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:detoxo/core/l10n/app_language.dart';
 import 'package:detoxo/features/blocking/plans/domain/entities/reel_session_state.dart';
 import 'package:detoxo/features/blocking/plans/domain/entities/sessions.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/app_settings.dart';
@@ -138,6 +139,10 @@ class SettingsCubit extends Cubit<AppSettings> {
   /// screen follows it, light or dark.
   Future<void> setThemeMode(AppThemeMode mode) =>
       _commit((s) => s.copyWith(themeMode: mode));
+
+  /// The app's language. The same push carries it to the native surfaces.
+  Future<void> setLanguage(AppLanguage language) =>
+      _commit((s) => s.copyWith(language: language));
 
   Future<void> setOnboarded({required bool value}) =>
       _commit((s) => s.copyWith(onboarded: value));

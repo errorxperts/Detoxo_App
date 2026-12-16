@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/blocking/plans/domain/entities/conscious_state.dart';
 import 'package:detoxo/features/dashboard/dashboard.dart';
@@ -22,6 +23,7 @@ RingFace _ring({
   PauseSession? pause,
   ({int left, int total})? reels,
 }) => ringFace(
+  englishL10n,
   loaded: loaded,
   measured: measured,
   spent: spent,
@@ -40,6 +42,7 @@ ModeCopy? _copy(
   ({int left, int total})? reels,
   ConsciousState? conscious,
 }) => modeCopy(
+  englishL10n,
   index: index,
   masterOn: masterOn,
   now: _now,

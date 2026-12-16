@@ -1,6 +1,7 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/storage/local_store.dart';
@@ -596,7 +597,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       when(() => rules.remove('r1')).thenAnswer((_) async => false);
       await openAndSlide(tester);
-      expect(find.text(RulesCubit.saveFailed), findsOneWidget);
+      expect(find.text(RulesCubit.saveFailed(englishL10n)), findsOneWidget);
       expect(find.text('Work hours deleted'), findsNothing);
       expect(find.text('Delete rule'), findsOneWidget);
       await _drainToast(tester);

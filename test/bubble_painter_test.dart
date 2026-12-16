@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/bubble_model.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/presentation/bubble_brush.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/presentation/bubble_face.dart';
@@ -49,7 +50,7 @@ BubbleFrame frameFor(
     pct: BubbleModel.pct(count),
     countText: BubbleModel.countText(count),
     clock: BubbleModel.clock(seconds),
-    shortTime: BubbleModel.shortTime(seconds),
+    shortTime: BubbleModel.shortTime(englishL10n, seconds),
     expand: expand,
     pop: pop,
     pulse: pulse,

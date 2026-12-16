@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/tokens/app_tokens.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_core/domain/entities/counter_style_enums.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/entities/widget_payload.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/widget_model.dart';
@@ -87,6 +88,7 @@ class _WidgetPreviewState extends State<WidgetPreview>
   var _brandLight = 0;
   var _brandDark = 0;
   var _use24h = false;
+  var _l10n = englishL10n;
   var _reduceMotion = false;
 
   bool get _still =>
@@ -98,6 +100,7 @@ class _WidgetPreviewState extends State<WidgetPreview>
     _platformDark =
         MediaQuery.maybePlatformBrightnessOf(context) == Brightness.dark;
     _use24h = MediaQuery.maybeAlwaysUse24HourFormatOf(context) ?? false;
+    _l10n = context.l10n;
     _reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     _brandLight = AppTokens.light.brand.main.toARGB32();
     _brandDark = AppTokens.dark.brand.main.toARGB32();
@@ -130,13 +133,15 @@ class _WidgetPreviewState extends State<WidgetPreview>
         old.payload != widget.payload ||
         old.dark != dark ||
         old.brand != brand ||
-        old.use24h != _use24h) {
+        old.use24h != _use24h ||
+        old.l10n != _l10n) {
       final shown = old == null || _still ? null : _shown(old);
       _target = _Target(
         widget.payload,
         dark: dark,
         brand: brand,
         use24h: _use24h,
+        l10n: _l10n,
       );
       _from = shown;
       if (shown != null) {
@@ -244,12 +249,14 @@ final class _Target {
     required this.dark,
     required this.brand,
     required this.use24h,
+    required this.l10n,
   }) : _now = DateTime.now();
 
   final WidgetPayload payload;
   final bool dark;
   final int brand;
   final bool use24h;
+  final AppLocalizations l10n;
   final DateTime _now;
 
   late final WidgetModel model = _model(payload);
@@ -271,6 +278,7 @@ final class _Target {
   );
 
   WidgetModel _model(WidgetPayload p) => WidgetModel(
+    l10n,
     p,
     nowMs: _now.millisecondsSinceEpoch,
     zoneOffsetMin: _now.timeZoneOffset.inMinutes,

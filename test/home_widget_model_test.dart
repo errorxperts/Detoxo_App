@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
 import 'package:detoxo/features/content_counter/content_counter_core/domain/entities/counter_style_enums.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/domain/entities/plan_state.dart';
@@ -25,6 +26,7 @@ void main() {
   for (final c in cases) {
     test(c['name'] as String, () {
       final m = WidgetModel(
+        englishL10n,
         WidgetPayload.parse(jsonEncode(c['payload'])),
         nowMs: c['nowMs'] as int,
         zoneOffsetMin: c['zoneOffsetMin'] as int,
@@ -52,6 +54,7 @@ void main() {
   test('a limit built in code past a day reads as the day, not wrapped', () {
     // 2^62 minutes × 60 wraps to 0 in a 64-bit int: no limit at all.
     final m = WidgetModel(
+      englishL10n,
       const WidgetPayload(limitMinutes: 1 << 62, watchSeconds: 60),
       nowMs: 0,
       zoneOffsetMin: 0,
@@ -67,6 +70,7 @@ void main() {
       (c) => c['name'] == 'dst_spring_yesterday_is_empty',
     );
     WidgetModel model({int? updatedZoneOffsetMin}) => WidgetModel(
+      englishL10n,
       WidgetPayload.parse(jsonEncode(spring['payload'])),
       nowMs: spring['nowMs'] as int,
       zoneOffsetMin: 60,
@@ -99,6 +103,7 @@ void main() {
     test('plan ${c['name']}', () {
       final s = c['state'] as Map<String, dynamic>;
       final m = WidgetModel(
+        englishL10n,
         WidgetPayload.empty,
         nowMs: c['nowMs'] as int,
         zoneOffsetMin: c['zoneOffsetMin'] as int,
@@ -135,6 +140,7 @@ void main() {
 
   test('the plan line takes no tracking or stale note', () {
     final m = WidgetModel(
+      englishL10n,
       const WidgetPayload(updatedAt: 1, trackingEnabled: false),
       nowMs: 36000000,
       zoneOffsetMin: 0,
@@ -151,6 +157,7 @@ void main() {
     // `curious` is the wire token only; every Plan string a user sees or
     // hears says "Conscious".
     final m = WidgetModel(
+      englishL10n,
       WidgetPayload.empty,
       nowMs: 0,
       zoneOffsetMin: 0,

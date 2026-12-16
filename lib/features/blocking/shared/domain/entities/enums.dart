@@ -4,6 +4,8 @@
 // `platforms_config.json` / settings) so JSON (de)serialization is explicit
 // and resilient to ordering changes.
 
+import 'package:detoxo/generated/l10n/app_localizations.dart';
+
 /// The user's active high-level blocking strategy.
 enum BlockingPlan {
   blockAll('BLOCK_ALL'),
@@ -24,12 +26,16 @@ enum BlockingPlan {
 /// `BlockingPlan.curious` is the legacy wire for **Conscious** and must never
 /// be shown; `oneReel` is "One Reel" for an allowance of 1 and "Unblock" for
 /// more (the dashboard's rule). Null → '' (no label).
-String planLabel(BlockingPlan? plan, {int allowance = 1}) => switch (plan) {
+String planLabel(
+  AppLocalizations l10n,
+  BlockingPlan? plan, {
+  int allowance = 1,
+}) => switch (plan) {
   null => '',
-  BlockingPlan.curious => 'Conscious',
-  BlockingPlan.oneReel => allowance <= 1 ? 'One Reel' : 'Unblock',
-  BlockingPlan.blockAll => 'Block All',
-  BlockingPlan.paused => 'Paused',
+  BlockingPlan.curious => l10n.planConscious,
+  BlockingPlan.oneReel => allowance <= 1 ? l10n.planOneReel : l10n.planUnblock,
+  BlockingPlan.blockAll => l10n.planBlockAll,
+  BlockingPlan.paused => l10n.planPaused,
 };
 
 /// What happens when short content is detected.

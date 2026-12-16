@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/bypass_config.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/bypass_entry.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/temporary_unblock.dart';
@@ -154,7 +155,7 @@ abstract final class UnblockQuota {
   /// now, so spending one on a schedule that is closed (or a limit whose budget
   /// is not spent) costs a scarce resource and lifts nothing. The rule was
   /// simply going to let you in anyway.
-  static String? validateOverride({
+  static L10nText? validateOverride({
     required List<BypassEntry> entries,
     required BypassConfig config,
     required OverrideReason? reason,
@@ -186,12 +187,11 @@ abstract final class UnblockQuota {
     ];
   }
 
-  static const String notBlockingNow =
-      "That rule isn't blocking right now — you don't need an override.";
-  static const String noOverridesLeft = 'No overrides left this week.';
-  static const String reasonRequired = 'Pick a reason first.';
-  static const String windowInverted = 'That window ends before it starts.';
-  static const String windowTooLong = 'That is longer than an override allows.';
+  static String notBlockingNow(AppLocalizations l) => l.overrideNotBlocking;
+  static String noOverridesLeft(AppLocalizations l) => l.overrideNoneLeftWeek;
+  static String reasonRequired(AppLocalizations l) => l.overrideReasonRequired;
+  static String windowInverted(AppLocalizations l) => l.overrideWindowInverted;
+  static String windowTooLong(AppLocalizations l) => l.overrideWindowTooLong;
 
   static List<BypassEntry> _countedInPeriod(
     List<BypassEntry> entries,

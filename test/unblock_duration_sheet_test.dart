@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:detoxo/gen/assets.gen.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ void main() {
   testWidgets('no allowances left: a toast, and no sheet', (tester) async {
     final result = await _open(tester, remaining: 0);
     expect(await result, isNull);
-    expect(find.text(UnblockCubit.noGrantsLeft), findsOneWidget);
+    expect(find.text(UnblockCubit.noGrantsLeft(englishL10n)), findsOneWidget);
     expect(find.text('Unblock YouTube?'), findsNothing);
   });
 

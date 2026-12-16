@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
 import 'package:detoxo/features/content_counter/home_content_counter/presentation/faces/plan_face.dart';
@@ -254,6 +255,7 @@ void main() {
     ];
     for (final plan in plans) {
       final m = WidgetModel(
+        englishL10n,
         WidgetPayload.empty,
         nowMs: now,
         zoneOffsetMin: 0,

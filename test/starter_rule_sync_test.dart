@@ -1,4 +1,5 @@
 import 'package:detoxo/app/starter_rule_sync.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:detoxo/features/onboarding/onboarding.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,7 @@ void main() {
   /// The real `applyStarterRule`, with its two collaborators faked.
   Future<void> run({bool accept = true, bool mounted = true}) =>
       applyStarterRule(
+        englishL10n,
         repo: repo,
         save: (rule) async {
           if (!accept) return false;
@@ -141,6 +143,7 @@ void main() {
       // This runs behind the app's first real screen.
       expect(
         applyStarterRule(
+          englishL10n,
           repo: _ThrowingRepo(),
           save: (_) async => true,
           isMounted: () => true,
@@ -181,6 +184,7 @@ void main() {
     ]) {
       test('${answer?.name ?? 'skipped'} → a rule that can actually block', () {
         final rule = starterRule(
+          englishL10n,
           mattersMost: answer,
           platforms: {'instagram_reels'},
           id: 'r1',

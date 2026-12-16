@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/limits/daily_limit/domain/repositories/daily_limit_repository.dart';
@@ -38,7 +39,7 @@ class RulesState extends Equatable {
   /// Tri-state Usage Access grant (null = unknown / not needed); read only
   /// while a limit rule exists.
   final bool? hasUsageAccess;
-  final String? error;
+  final L10nText? error;
 
   int get enabledCount => rules.where((r) => r.enabled).length;
 
@@ -55,7 +56,7 @@ class RulesState extends Equatable {
     List<Rule>? rules,
     Map<String, RuleStatus>? statuses,
     bool? hasUsageAccess,
-    String? error,
+    L10nText? error,
     bool clearError = false,
   }) => RulesState(
     isLoading: isLoading ?? this.isLoading,
@@ -119,15 +120,16 @@ class RulesCubit extends Cubit<RulesState> {
   Timer? _timer;
   RulesSnapshot? _lastSnapshot;
 
-  static const String saveFailed = "Couldn't save — try again";
+  static String saveFailed(AppLocalizations l) => l.commonSaveFailed;
 
   /// Shown when the 50-rule cap is hit — by the cubit AND by the screen's
   /// pre-check, so the two cannot drift.
-  static const String capReached = 'You can have up to $maxRules rules';
+  static String capReached(AppLocalizations l) => l.rulesCapReached(maxRules);
 
   /// Shown when a mutation is refused because the list never loaded.
-  static const String loadFailed =
-      "Your rules didn't load — reopen Detoxo before changing them";
+  static String loadFailed(AppLocalizations l) => l.rulesLoadFailedEdit;
+
+  static String _readFailed(AppLocalizations l) => l.rulesLoadFailed;
 
   Future<void> load() async {
     try {
@@ -142,7 +144,7 @@ class RulesCubit extends Cubit<RulesState> {
       );
     } on Object catch (e, s) {
       AppLogger.e('rules load failed', e, s);
-      emit(state.copyWith(isLoading: false, error: "Couldn't load your rules"));
+      emit(state.copyWith(isLoading: false, error: _readFailed));
       return;
     }
     await resync();

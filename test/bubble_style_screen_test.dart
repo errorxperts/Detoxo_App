@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/bubble_style_screen.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/widgets/stage_carousel.dart';
@@ -131,7 +132,10 @@ void main() {
     await _settle(tester);
     expect(appearance.bubbles.last.variant, BubbleVariant.ring);
     expect(
-      find.text('Ring · ${BubbleModel.nextLine(137)}', findRichText: true),
+      find.text(
+        'Ring · ${BubbleModel.nextLine(englishL10n, 137)}',
+        findRichText: true,
+      ),
       findsOneWidget,
     );
     expect(_page(tester), BubbleVariant.ring.index);
@@ -147,7 +151,7 @@ void main() {
     final v = BubbleVariant.values[1];
     expect(
       find.text(
-        '${v.label} · ${BubbleModel.nextLine(137)}',
+        '${v.label} · ${BubbleModel.nextLine(englishL10n, 137)}',
         findRichText: true,
       ),
       findsOneWidget,
@@ -157,7 +161,7 @@ void main() {
   testWidgets('the mascot shows its mood line', (tester) async {
     await pumpScreen(tester);
     // The seeded 137 reels is past tier 0, so the line is that tier's mood.
-    final line = BubbleModel.mascotLine(BubbleModel.tier(137));
+    final line = BubbleModel.mascotLine(englishL10n, BubbleModel.tier(137));
     expect(find.text('Mascot · $line', findRichText: true), findsOneWidget);
     expect(line, isNot(contains('happy to see you')));
   });

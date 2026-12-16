@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/bypass_config.dart';
@@ -97,7 +98,7 @@ class UnblockState extends Equatable {
   /// A wall the user tapped "Allow for a while" on, waiting for the sheet.
   final PendingUnblock? pending;
 
-  final String? error;
+  final L10nText? error;
 
   TemporaryUnblock? activeFor(UnblockTargetType type, String id, int nowMs) =>
       UnblockQuota.activeFor(active, type, id, nowMs);
@@ -115,7 +116,7 @@ class UnblockState extends Equatable {
     bool clearGrantsLeft = false,
     PendingUnblock? pending,
     bool clearPending = false,
-    String? error,
+    L10nText? error,
     bool clearError = false,
   }) => UnblockState(
     loaded: loaded ?? this.loaded,
@@ -169,14 +170,12 @@ class UnblockCubit extends Cubit<UnblockState> {
 
   Timer? _timer;
 
-  static const String saveFailed = "Couldn't save — try again";
-  static const String loadFailed =
-      "Your unblocks didn't load — reopen Detoxo before changing them";
+  static String saveFailed(AppLocalizations l) => l.commonSaveFailed;
+  static String loadFailed(AppLocalizations l) => l.unblocksLoadFailed;
 
   /// EVO-053. Says what ran out and when it comes back — a refusal the user
   /// cannot date is indistinguishable from a bug.
-  static const String noGrantsLeft =
-      "You've used today's allowances. They come back tomorrow.";
+  static String noGrantsLeft(AppLocalizations l) => l.unblocksNoneLeft;
 
   /// Cold start and every post-wipe reload.
   Future<void> load() async {
@@ -430,7 +429,7 @@ class UnblockCubit extends Cubit<UnblockState> {
   /// Every validation runs BEFORE anything is written: a refusal must never
   /// leave a half-spent quota behind. The caller re-pushes the rules snapshot
   /// (`RulesCubit.resync`), which subtracts the window from that rule.
-  Future<String?> requestOverride({
+  Future<L10nText?> requestOverride({
     required String ruleId,
     required OverrideReason? reason,
     required Duration window,

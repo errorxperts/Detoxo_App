@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_copy.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_payload.dart';
 import 'package:detoxo/features/blocking/block_screen/domain/entities/block_screen_style.dart';
@@ -38,7 +39,7 @@ class BlockScreenPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = (payload ?? BlockScreenPayload.preview()).sanitised();
     final t = context.tokens;
-    final copy = BlockScreenCopy.from(p, style);
+    final copy = BlockScreenCopy.from(context.l10n, p, style);
     final board = compact ? _compactBoard : _board;
     final off = !style.enabled;
 

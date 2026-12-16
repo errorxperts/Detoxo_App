@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/core/widgets/app_picker_sheet.dart';
@@ -165,7 +166,11 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     final ink2 = context.tokens.ink2;
     return GlassScaffold(
       appBar: GlassAppBar(
-        title: Text(_isEdit ? 'Edit rule' : 'New ${_kind.label.toLowerCase()}'),
+        title: Text(
+          _isEdit
+              ? 'Edit rule'
+              : 'New ${_kind.label(context.l10n).toLowerCase()}',
+        ),
       ),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
@@ -191,7 +196,8 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
           ...switch (_kind) {
             RuleKind.schedule => _scheduleSection(),
             RuleKind.timeLimit => _budgetSection(
-              headline: '${formatHm(Duration(minutes: _minutes))} a day',
+              headline:
+                  '${formatHm(context.l10n, Duration(minutes: _minutes))} a day',
               hint: 'Once the budget is spent, the apps block until midnight.',
               slider: Slider(
                 value: _minutes.toDouble(),
@@ -203,7 +209,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
               ),
             ),
             RuleKind.openLimit => _budgetSection(
-              headline: '${RuleSummary.count(_opens, 'open', 'opens')} a day',
+              headline: context.l10n.countOpensADay(_opens),
               hint: 'After that many launches, the apps block until midnight.',
               slider: Slider(
                 value: _opens.toDouble(),
@@ -227,7 +233,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
                   title: 'Apps',
                   subtitle: _apps.isEmpty
                       ? 'None selected'
-                      : _count(_apps.length, 'app'),
+                      : context.l10n.ruleAppsSelected(_apps.length),
                   trailing: Icon(Icons.add_circle_outline, color: ink2),
                   onTap: _pickApps,
                 ),
@@ -245,7 +251,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
                   title: 'Reel feeds',
                   subtitle: _platforms.isEmpty
                       ? 'None selected'
-                      : _count(_platforms.length, 'feed'),
+                      : context.l10n.ruleFeedsSelected(_platforms.length),
                   trailing: Icon(Icons.add_circle_outline, color: ink2),
                   onTap: _pickPlatforms,
                 ),
@@ -255,7 +261,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
                     title: 'Websites',
                     subtitle: _websites.isEmpty
                         ? 'None selected'
-                        : _count(_websites.length, 'site'),
+                        : context.l10n.ruleSitesSelected(_websites.length),
                     trailing: Icon(Icons.add_circle_outline, color: ink2),
                     onTap: _pickWebsites,
                   ),
@@ -373,7 +379,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
               children: [
                 for (var d = 1; d <= 7; d++)
                   AppChip(
-                    label: RuleSummary.dayLabel(d),
+                    label: RuleSummary.dayLabel(context.l10n, d),
                     // Full weekday for screen readers: "Mon" is a glyph, not a
                     // word.
                     semanticLabel: _weekdayNames[d - 1],
@@ -654,7 +660,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
     // Same check the cubit re-runs before it persists — one helper, no copies.
     final error = rule.validate();
     if (error != null) {
-      GlassToast.show(context, error, tone: AppTone.warning);
+      GlassToast.show(context, error(context.l10n), tone: AppTone.warning);
       return;
     }
     setState(() => _saving = true);
@@ -667,7 +673,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
       // from here alone, so it is this screen's to consume.
       final message = cubit.state.error ?? RulesCubit.saveFailed;
       cubit.clearError();
-      GlassToast.show(context, message, tone: AppTone.warning);
+      GlassToast.show(context, message(context.l10n), tone: AppTone.warning);
       return;
     }
     GlassToast.show(
@@ -705,10 +711,7 @@ class _RuleEditorScreenState extends State<RuleEditorScreen> {
       // "couldn't save — try again".
       final message = cubit.state.error ?? RulesCubit.saveFailed;
       cubit.clearError();
-      GlassToast.show(context, message, tone: AppTone.warning);
+      GlassToast.show(context, message(context.l10n), tone: AppTone.warning);
     }
   }
-
-  static String _count(int n, String noun) =>
-      '${RuleSummary.count(n, noun, '${noun}s')} selected';
 }

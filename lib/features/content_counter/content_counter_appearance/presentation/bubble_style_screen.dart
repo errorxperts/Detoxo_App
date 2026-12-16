@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_appearance/presentation/widgets/stage_carousel.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/bubble_model.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/entities/bubble_style.dart';
@@ -335,8 +336,8 @@ class _Caption extends StatelessWidget {
       valueListenable: count,
       builder: (context, n, _) {
         final line = variant == BubbleVariant.mascot
-            ? BubbleModel.mascotLine(BubbleModel.tier(n))
-            : BubbleModel.nextLine(n);
+            ? BubbleModel.mascotLine(context.l10n, BubbleModel.tier(n))
+            : BubbleModel.nextLine(context.l10n, n);
         return AnimatedSwitcher(
           duration: context.motion(const Duration(milliseconds: 220)),
           child: Text.rich(

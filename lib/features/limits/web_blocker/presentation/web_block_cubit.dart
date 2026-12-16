@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/app_settings.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
@@ -238,11 +239,11 @@ class WebBlockCubit extends Cubit<WebBlockState> {
 
   void clearError() => emit(state.copyWith(clearError: true));
 
-  static const _saveFailed = "Couldn't save — try again";
+  static String _saveFailed(AppLocalizations l) => l.commonSaveFailed;
 
   /// Never the raw exception: `e.toString()` here reaches a user-facing toast
   /// as `FormatException: Unexpected character…`.
-  static const _loadFailed = "Couldn't open your blocklist";
+  static String _loadFailed(AppLocalizations l) => l.webLoadFailed;
 
   /// Persists + pushes; on failure reverts the optimistic emit and surfaces the
   /// error (a green "Blocked X" over a failed save is worse than an error).

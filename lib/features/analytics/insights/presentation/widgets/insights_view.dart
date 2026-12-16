@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/features/analytics/insights/domain/entities/daily_stats.dart';
 import 'package:detoxo/features/analytics/insights/presentation/insights_cubit.dart';
@@ -159,7 +160,7 @@ class _DistractionCard extends StatelessWidget {
     final quiet = stats.screenTimeMs == 0;
     final line = quiet
         ? 'Nothing yet today'
-        : '${formatHm(stats.distraction)} · $share% of screen time';
+        : '${formatHm(context.l10n, stats.distraction)} · $share% of screen time';
     return GlassCard(
       flat: true,
       // The flat tiles keep their own `sm` padding; the bar block takes the

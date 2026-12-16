@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/platform_channels/engine_channel.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/blocking/shared/data/repositories/engine_repository_impl.dart';
@@ -101,19 +102,22 @@ void main() {
 
   group('planLabel', () {
     test('maps every plan to its user-facing name', () {
-      expect(planLabel(BlockingPlan.curious), 'Conscious');
-      expect(planLabel(BlockingPlan.oneReel), 'One Reel');
-      expect(planLabel(BlockingPlan.oneReel, allowance: 5), 'Unblock');
-      expect(planLabel(BlockingPlan.blockAll), 'Block All');
-      expect(planLabel(BlockingPlan.paused), 'Paused');
-      expect(planLabel(null), '');
+      expect(planLabel(englishL10n, BlockingPlan.curious), 'Conscious');
+      expect(planLabel(englishL10n, BlockingPlan.oneReel), 'One Reel');
+      expect(
+        planLabel(englishL10n, BlockingPlan.oneReel, allowance: 5),
+        'Unblock',
+      );
+      expect(planLabel(englishL10n, BlockingPlan.blockAll), 'Block All');
+      expect(planLabel(englishL10n, BlockingPlan.paused), 'Paused');
+      expect(planLabel(englishL10n, null), '');
     });
 
     test('the wire token never reaches a label', () {
       for (final plan in [...BlockingPlan.values, null]) {
         for (final allowance in [1, 5]) {
           expect(
-            planLabel(plan, allowance: allowance).toLowerCase(),
+            planLabel(englishL10n, plan, allowance: allowance).toLowerCase(),
             isNot(contains('curious')),
           );
         }
@@ -126,6 +130,7 @@ void main() {
 
     test('a Conscious reel block reads as Conscious, never curious', () {
       final copy = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview(plan: BlockingPlan.curious, todayCount: 7),
         style,
       );
@@ -143,7 +148,11 @@ void main() {
     test(
       'a reel wall: Home icon, Open Detoxo filled, the way back counted',
       () {
-        final copy = BlockScreenCopy.from(BlockScreenPayload.preview(), style);
+        final copy = BlockScreenCopy.from(
+          englishL10n,
+          BlockScreenPayload.preview(),
+          style,
+        );
         expect(copy.buttons.map((b) => b.label), [
           'Go home',
           'Open Detoxo',
@@ -164,6 +173,7 @@ void main() {
       'the ghost exit is locked while its countdown runs, instant when off',
       () {
         final counting = BlockScreenCopy.from(
+          englishL10n,
           BlockScreenPayload.preview(),
           style,
         );
@@ -175,6 +185,7 @@ void main() {
         expect(counting.buttons.where((b) => b.locked).length, 1);
 
         final instant = BlockScreenCopy.from(
+          englishL10n,
           BlockScreenPayload.preview(),
           style.copyWith(backDelaySec: 0),
         );
@@ -185,16 +196,19 @@ void main() {
 
     test('the opens line follows the usage layer and its toggle', () {
       final one = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview().copyWith(opensToday: 1),
         style,
       );
       expect(one.stats.last, 'Instagram opened 1 time today');
       final unknown = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview().copyWith(opensToday: -1),
         style,
       );
       expect(unknown.stats, ['12 reels today']);
       final off = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview(),
         style.copyWith(showOpens: false),
       );
@@ -203,12 +217,14 @@ void main() {
 
     test('an Unblock-5 block names the allowance', () {
       final copy = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview(plan: BlockingPlan.oneReel, allowance: 5),
         style,
       );
       expect(copy.reason, 'You’ve watched your 5 reels');
       expect(copy.stats[1], '0 reels left');
       final one = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview(plan: BlockingPlan.oneReel, todayCount: 1),
         style,
       );
@@ -225,12 +241,13 @@ void main() {
         blockReason: BlockReason.appBlock,
         plan: BlockingPlan.blockAll,
       );
-      final copy = BlockScreenCopy.from(p.sanitised(), style);
+      final copy = BlockScreenCopy.from(englishL10n, p.sanitised(), style);
       expect(copy.reason, 'Locked in your App Blocker');
       expect(copy.stats, isEmpty);
       expect(copy.meta, 'Locked in your App Blocker');
       expect(copy.buttons.map((b) => b.label), ['Go home', 'Open Detoxo']);
       final allow = BlockScreenCopy.from(
+        englishL10n,
         p.copyWith(offersUnblock: true).sanitised(),
         style,
       );
@@ -252,7 +269,7 @@ void main() {
         blockReason: BlockReason.adult,
         offersUnblock: true,
       );
-      final copy = BlockScreenCopy.from(p.sanitised(), style);
+      final copy = BlockScreenCopy.from(englishL10n, p.sanitised(), style);
       expect(copy.headline, 'Adult site blocked by Detoxo');
       expect(copy.headline, isNot(contains('example.test')));
       expect(copy.reason, 'Adult content (18+)');
@@ -274,13 +291,14 @@ void main() {
         appLabel: 'Chrome',
         blockReason: BlockReason.webRule,
       );
-      final copy = BlockScreenCopy.from(web, style);
+      final copy = BlockScreenCopy.from(englishL10n, web, style);
       expect(copy.line, 'reddit.com can wait. Your peace can’t.');
       expect(copy.reason, 'On your Web Blocker list');
     });
 
     test('showCount off drops the count line only', () {
       final copy = BlockScreenCopy.from(
+        englishL10n,
         BlockScreenPayload.preview(plan: BlockingPlan.curious, todayCount: 7),
         style.copyWith(showCount: false),
       );
@@ -291,7 +309,11 @@ void main() {
     });
 
     test('meta is the reason and every stat on one line', () {
-      final copy = BlockScreenCopy.from(BlockScreenPayload.preview(), style);
+      final copy = BlockScreenCopy.from(
+        englishL10n,
+        BlockScreenPayload.preview(),
+        style,
+      );
       expect(
         copy.meta,
         'Block All is on · 12 reels today · Instagram opened 7 times today',

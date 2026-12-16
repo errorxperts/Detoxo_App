@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/routes.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
@@ -65,7 +66,11 @@ class _RulesScreenState extends State<RulesScreen> {
           // generic "Couldn't save". The editor owns its own errors; this
           // listener speaks only while the list is the screen on top.
           if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
-          GlassToast.show(context, state.error!, tone: AppTone.danger);
+          GlassToast.show(
+            context,
+            state.error!(context.l10n),
+            tone: AppTone.danger,
+          );
           context.read<RulesCubit>().clearError();
         },
         builder: (context, state) {
@@ -129,7 +134,11 @@ class _RulesScreenState extends State<RulesScreen> {
   Future<void> _newRule(BuildContext context) async {
     final cubit = context.read<RulesCubit>();
     if (cubit.state.rules.length >= maxRules) {
-      GlassToast.show(context, RulesCubit.capReached, tone: AppTone.warning);
+      GlassToast.show(
+        context,
+        RulesCubit.capReached(context.l10n),
+        tone: AppTone.warning,
+      );
       return;
     }
     final kind = await GlassBottomSheet.show<RuleKind>(
@@ -141,7 +150,7 @@ class _RulesScreenState extends State<RulesScreen> {
           for (final k in RuleKind.values)
             GlassListTile(
               leading: Icon(ruleKindIcon(k), color: context.tokens.ink2),
-              title: k.label,
+              title: k.label(context.l10n),
               subtitle: _kindHint(k),
               onTap: () => Navigator.of(context).pop(k),
             ),
@@ -174,14 +183,15 @@ class _PresetTile extends StatelessWidget {
       ruleKindIcon(preset.template.kind),
       color: context.tokens.ink2,
     ),
-    title: preset.template.name,
-    subtitle: preset.describe(localTimeFormat(context)),
+    title: preset.name(context.l10n),
+    subtitle: preset.describe(context.l10n, localTimeFormat(context)),
     trailing: Icon(Icons.add_circle_outline, color: context.tokens.ink2),
     onTap: () => context.push(
       Routes.ruleEditor,
       extra: RuleEditorArgs(
         kind: preset.template.kind,
         rule: preset.stamp(
+          context.l10n,
           id: const Uuid().v4(),
           createdAtMs: DateTime.now().millisecondsSinceEpoch,
         ),
@@ -204,7 +214,13 @@ class _RuleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final time = localTimeFormat(context);
-    final label = RuleSummary.status(rule, status, now, time: time);
+    final label = RuleSummary.status(
+      context.l10n,
+      rule,
+      status,
+      now,
+      time: time,
+    );
     final tone = !rule.enabled
         ? AppTone.neutral
         : status.isLifted
@@ -222,7 +238,7 @@ class _RuleTile extends StatelessWidget {
         color: context.tokens.ink2,
       ),
       title: rule.name,
-      subtitle: RuleSummary.describe(rule, time: time),
+      subtitle: RuleSummary.describe(context.l10n, rule, time: time),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -327,7 +343,8 @@ class _DailyReelLimitRow extends StatelessWidget {
             const SectionHeader('Daily reel limit'),
             GlassListTile(
               leading: Icon(Icons.timelapse, color: t.ink2),
-              title: 'Reels · ${formatHm(limit.limit)} a day',
+              title:
+                  'Reels · ${context.l10n.commonTimeADay(formatHm(context.l10n, limit.limit))}',
               subtitle: count.enabled
                   ? 'Blocks every reel feed at the limit, until midnight'
                   : 'Reel counter is off, so the limit can’t be enforced',
@@ -337,8 +354,10 @@ class _DailyReelLimitRow extends StatelessWidget {
                   Pill(
                     label: reached
                         ? 'Limit reached'
-                        : '${formatHm(count.timeToday)} of '
-                              '${formatHm(limit.limit)}',
+                        : context.l10n.commonTimeOfTotal(
+                            formatHm(context.l10n, count.timeToday),
+                            formatHm(context.l10n, limit.limit),
+                          ),
                     tone: reached
                         ? AppTone.warning
                         : count.enabled

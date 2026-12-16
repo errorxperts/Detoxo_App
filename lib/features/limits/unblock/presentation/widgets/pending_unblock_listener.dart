@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/navigation/app_gate.dart';
 import 'package:detoxo/core/navigation/app_router.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/temporary_unblock.dart';
@@ -121,7 +122,7 @@ class _PendingUnblockListenerState extends State<PendingUnblockListener> {
         // had one: `saveFailed` was emitted and rendered nowhere while the
         // caller cheerfully toasted success.
         final error = state.error;
-        if (error != null) _toast(error, AppTone.danger);
+        if (error != null) _toast(error(context.l10n), AppTone.danger);
         final pending = state.pending;
         // Otherwise it stays in state, and `_onGate` picks it up the moment the
         // gate opens.

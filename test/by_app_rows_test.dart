@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/analytics/analytics.dart';
 import 'package:detoxo/features/analytics/presentation/widgets/by_app_section.dart';
 import 'package:detoxo/features/content_counter/content_counter.dart';
@@ -18,6 +19,7 @@ void main() {
   group('rowsFor', () {
     test('reels keep the counter order, carry names, and speak', () {
       final rows = ByAppSection.rowsFor(
+        englishL10n,
         ByAppSegment.reels,
         count: ContentCount(perAppToday: [_reel('a', 4), _reel('b', 1)]),
         blocks: const {},
@@ -31,6 +33,7 @@ void main() {
 
     test('blocks are most-blocked first, bars relative to the busiest', () {
       final rows = ByAppSection.rowsFor(
+        englishL10n,
         ByAppSegment.blocks,
         count: const ContentCount(),
         blocks: const {'b': 3, 'a': 9, 'c': 1},
@@ -45,6 +48,7 @@ void main() {
 
     test('time draws five of the stored ten, formatted', () {
       final rows = ByAppSection.rowsFor(
+        englishL10n,
         ByAppSegment.time,
         count: const ContentCount(),
         blocks: const {},
@@ -66,6 +70,7 @@ void main() {
     test('an empty tally yields no rows and no division by zero', () {
       expect(
         ByAppSection.rowsFor(
+          englishL10n,
           ByAppSegment.time,
           count: const ContentCount(),
           blocks: const {},
@@ -73,6 +78,7 @@ void main() {
         isEmpty,
       );
       final zero = ByAppSection.rowsFor(
+        englishL10n,
         ByAppSegment.blocks,
         count: const ContentCount(),
         blocks: const {'a': 0},

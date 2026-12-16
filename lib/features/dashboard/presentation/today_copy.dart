@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/duration_format.dart';
 import 'package:detoxo/core/widgets/common_widgets.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
@@ -28,16 +29,15 @@ typedef RingFace = ({
   double? progress,
 });
 
-String _hm(int minutes) => formatHm(Duration(minutes: minutes));
 String _clock(int seconds) => formatCountdown(Duration(seconds: seconds));
 String _plain(int n) => '$n';
-String _reels(int n) => n == 1 ? '1 reel' : '$n reels';
 
 /// The ring for a live [pause], an N-reel unblock ([reels] left of total),
 /// or today's time against the daily [limit], first match wins. Before the
 /// first counter read ([loaded] false) `measured` is a placeholder, so the
 /// ring reads normally rather than "Counting is off".
-RingFace ringFace({
+RingFace ringFace(
+  AppLocalizations l10n, {
   required bool loaded,
   required bool measured,
   required Duration spent,
@@ -50,11 +50,11 @@ RingFace ringFace({
     final total = pause.pauseDuration;
     final left = pause.remainingIn(now);
     return (
-      eyebrow: 'Reels allowed',
+      eyebrow: l10n.todayReelsAllowed,
       live: true,
       value: left.inSeconds,
       format: _clock,
-      sub: 'of a ${total.inMinutes} min break',
+      sub: l10n.todayOfBreak(total.inMinutes),
       progress: total > Duration.zero
           ? (left.inMilliseconds / total.inMilliseconds).clamp(0.0, 1.0)
           : 0.0,
@@ -62,11 +62,11 @@ RingFace ringFace({
   }
   if (reels != null) {
     return (
-      eyebrow: 'Reels allowed',
+      eyebrow: l10n.todayReelsAllowed,
       live: true,
       value: reels.left,
       format: _plain,
-      sub: 'of ${_reels(reels.total)}',
+      sub: l10n.todayOfReels(reels.total),
       progress: reels.total > 0
           ? (reels.left / reels.total).clamp(0.0, 1.0)
           : 0.0,
@@ -76,31 +76,31 @@ RingFace ringFace({
     eyebrow: eyebrow,
     live: false,
     value: value,
-    format: _hm,
+    format: (minutes) => formatHm(l10n, Duration(minutes: minutes)),
     sub: sub,
     progress: progress,
   );
   // "Count short videos" off also stops usage-time accrual: show it as
   // unmeasured, never as a reassuring "0m".
   if (loaded && !measured) {
-    return time('Time left', null, 'Counting is off', null);
+    return time(l10n.todayTimeLeft, null, l10n.todayCountingOff, null);
   }
   if (limit <= Duration.zero) {
-    return time('Today', spent.inMinutes, 'No daily limit', null);
+    return time(l10n.todayToday, spent.inMinutes, l10n.todayNoLimit, null);
   }
   if (spent >= limit) {
     return time(
-      'Time left',
+      l10n.todayTimeLeft,
       0,
-      '${formatHm(spent - limit)} over your ${formatHm(limit)} limit',
+      l10n.todayOverLimit(formatHm(l10n, spent - limit), formatHm(l10n, limit)),
       0,
     );
   }
   final left = limit - spent;
   return time(
-    'Time left',
+    l10n.todayTimeLeft,
     left.inMinutes,
-    '${formatHm(spent)} of ${formatHm(limit)} used',
+    l10n.todayUsed(formatHm(l10n, spent), formatHm(l10n, limit)),
     left.inSeconds / limit.inSeconds,
   );
 }
@@ -111,7 +111,8 @@ typedef ModeCopy = ({String title, String detail});
 /// The description under lit mode [index] ([modeIndex]), or none for Block
 /// All, which needs no words. With blocking off it says so, so it never
 /// claims reels are blocked.
-ModeCopy? modeCopy({
+ModeCopy? modeCopy(
+  AppLocalizations l10n, {
   required int index,
   required bool masterOn,
   required DateTime now,
@@ -120,32 +121,36 @@ ModeCopy? modeCopy({
   ConsciousState? conscious,
 }) {
   if (!masterOn) {
-    return (title: 'Blocking is off', detail: 'Turn it on in Settings');
+    return (title: l10n.todayBlockingOff, detail: l10n.todayBlockingOffHint);
   }
   return switch (index) {
-    1 => (title: 'Conscious mode', detail: _consciousDetail(conscious)),
-    2 => (title: 'One reel left', detail: 'Blocked again once it ends'),
+    1 => (
+      title: l10n.todayConsciousMode,
+      detail: _consciousDetail(l10n, conscious),
+    ),
+    2 => (title: l10n.todayOneReelLeft, detail: l10n.todayOneReelHint),
     3 when pause != null => (
-      title: 'Reels allowed',
-      detail: 'Blocking resumes in ${formatCountdown(pause.remainingIn(now))}',
+      title: l10n.todayReelsAllowed,
+      detail: l10n.todayBlockingResumes(
+        formatCountdown(pause.remainingIn(now)),
+      ),
     ),
     4 when reels != null => (
-      title: 'Reels allowed',
-      detail: '${_reels(reels.left)} left, then blocked again',
+      title: l10n.todayReelsAllowed,
+      detail: l10n.todayReelsLeftThenBlocked(reels.left),
     ),
     _ => null,
   };
 }
 
-String _consciousDetail(ConsciousState? c) {
+String _consciousDetail(AppLocalizations l10n, ConsciousState? c) {
   if (c != null && c.watching) {
-    return 'Spending banked time, ${formatCountdown(c.banked)} left';
+    return l10n.todayBankSpending(formatCountdown(c.banked));
   }
   if (c != null && c.hasAllowance) {
-    return '${formatCountdown(c.banked)} banked to spend';
+    return l10n.todayBankReady(formatCountdown(c.banked));
   }
-  return 'Earning 1 min for every ${SessionDefaults.consciousEarnDivisor} '
-      'min away';
+  return l10n.todayBankEarning(SessionDefaults.consciousEarnDivisor);
 }
 
 /// A blocker tile's status: nothing on its list is Not set up; the master

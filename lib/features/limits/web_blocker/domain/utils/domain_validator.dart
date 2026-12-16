@@ -1,3 +1,5 @@
+import 'package:detoxo/core/l10n/l10n.dart';
+
 /// Normalizes and validates user-entered website domains before they become
 /// blocklist entries. Accepts `example.com`, `www.example.com`,
 /// `sub.example.com`, trailing-dot FQDNs and full URLs (with scheme, userinfo,
@@ -22,13 +24,14 @@ abstract final class DomainValidator {
   /// Longest legal fully-qualified hostname (RFC 1035).
   static const _maxHostLength = 253;
 
-  static const invalidMessage = 'Enter a valid domain like youtube.com';
+  static String invalidMessage(AppLocalizations l) => l.webDomainInvalid;
 
-  static String duplicateMessage(String host) => '$host is already blocked';
+  static L10nText duplicateMessage(String host) =>
+      (l) => l.webDomainDuplicate(host);
 
   /// The single validate+dedupe rule shared by the add/edit sheet and the
   /// cubit. Returns the normalized host, or an error message.
-  static ({String? host, String? error}) check(
+  static ({String? host, L10nText? error}) check(
     String input,
     Iterable<String> existingPatterns, {
     String? ignoring,

@@ -1,4 +1,5 @@
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/app_logger.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:detoxo/features/onboarding/onboarding.dart';
@@ -46,7 +47,8 @@ StarterRuleAction starterRuleAction(OnboardingProgress progress) =>
 ///
 /// Never throws: this runs behind the app's first real screen.
 @visibleForTesting
-Future<void> applyStarterRule({
+Future<void> applyStarterRule(
+  AppLocalizations l10n, {
   required OnboardingRepository repo,
   required Future<bool> Function(Rule rule) save,
   required bool Function() isMounted,
@@ -71,6 +73,7 @@ Future<void> applyStarterRule({
 
     if (progress.platforms.isNotEmpty) {
       final rule = starterRule(
+        l10n,
         // Null only when the survey was skipped; `starterRule` maps that to the
         // same budget the commitment screen promised.
         mattersMost: progress.mattersMost,
@@ -138,14 +141,15 @@ class _StarterRuleSyncState extends State<StarterRuleSync> {
   void _maybeRun(BuildContext context) {
     if (!context.read<PermissionsCubit>().allRequiredGranted) return;
     if (!context.read<RulesCubit>().state.loaded) return;
-    _onGranted(context.read<RulesCubit>());
+    _onGranted(context.l10n, context.read<RulesCubit>());
   }
 
-  Future<void> _onGranted(RulesCubit rules) async {
+  Future<void> _onGranted(AppLocalizations l10n, RulesCubit rules) async {
     if (_writing) return;
     _writing = true;
     try {
       await applyStarterRule(
+        l10n,
         repo: sl<OnboardingRepository>(),
         save: rules.save,
         isMounted: () => mounted,

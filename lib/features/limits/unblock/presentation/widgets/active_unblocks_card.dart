@@ -1,4 +1,5 @@
 import 'package:detoxo/core/design_system/design_system.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/core/utils/clock_format.dart';
 import 'package:detoxo/features/limits/rules/domain/usecases/rule_summary.dart';
 import 'package:detoxo/features/limits/unblock/domain/entities/temporary_unblock.dart';
@@ -45,7 +46,12 @@ class ActiveUnblocksCard extends StatelessWidget {
                 _Row(
                   grant: g,
                   name: nameOf?.call(g) ?? g.targetId,
-                  until: RuleSummary.clock(g.endMs, now, time: time),
+                  until: RuleSummary.clock(
+                    context.l10n,
+                    g.endMs,
+                    now,
+                    time: time,
+                  ),
                   ink2: ink2,
                 ),
             ],

@@ -1,5 +1,6 @@
 import 'package:detoxo/core/design_system/design_system.dart';
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/shared/domain/repositories/blocking_repositories.dart';
 import 'package:detoxo/features/limits/app_blocker/domain/repositories/app_block_repository.dart';
 import 'package:detoxo/features/limits/web_blocker/domain/repositories/web_block_repository.dart';
@@ -82,7 +83,11 @@ class _WebProtectionView extends StatelessWidget {
         child: BlocConsumer<WebBlockCubit, WebBlockState>(
           listenWhen: (p, c) => p.error != c.error && c.error != null,
           listener: (context, state) {
-            GlassToast.show(context, state.error!, tone: AppTone.danger);
+            GlassToast.show(
+              context,
+              state.error!(context.l10n),
+              tone: AppTone.danger,
+            );
             context.read<WebBlockCubit>().clearError();
           },
           builder: (context, state) {

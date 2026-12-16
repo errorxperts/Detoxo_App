@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/limits/rules/domain/entities/rule.dart';
 
 /// The locked-rule invariant, enforced in the DOMAIN layer (M8).
@@ -32,7 +33,7 @@ abstract final class LockGuard {
   ///
   /// What it still allows: renaming, and WIDENING the selection or the lock
   /// scope. Tightening a commitment is never the thing you regret at 1 a.m.
-  static String? check(List<Rule> previous, List<Rule> next) {
+  static L10nText? check(List<Rule> previous, List<Rule> next) {
     if (previous.isEmpty) return null;
     final after = {for (final r in next) r.id: r};
     for (final before in previous) {
@@ -76,20 +77,11 @@ abstract final class LockGuard {
       // every target it named. That is a narrowing wearing a different hat.
       before.mode != after.mode;
 
-  static const String deleteRefused =
-      'This rule is locked. It can be lifted for a while with an override, but '
-      'not deleted.';
-  static const String disableRefused =
-      'This rule is locked. Use an override to lift it for a while.';
-  static const String unlockRefused =
-      'A locked rule stays locked. Use an override to lift it for a while.';
-  static const String narrowRefused =
-      'A locked rule can be widened, never narrowed.';
-  static const String scheduleRefused =
-      "A locked rule's hours are fixed. Use an override to get through once.";
-  static const String budgetRefused =
-      "A locked rule's limit can be tightened, never loosened — and never to "
-      'nothing.';
-  static const String kindRefused =
-      'A locked rule cannot be turned into a different kind of rule.';
+  static String deleteRefused(AppLocalizations l) => l.lockDeleteRefused;
+  static String disableRefused(AppLocalizations l) => l.lockDisableRefused;
+  static String unlockRefused(AppLocalizations l) => l.lockUnlockRefused;
+  static String narrowRefused(AppLocalizations l) => l.lockNarrowRefused;
+  static String scheduleRefused(AppLocalizations l) => l.lockScheduleRefused;
+  static String budgetRefused(AppLocalizations l) => l.lockBudgetRefused;
+  static String kindRefused(AppLocalizations l) => l.lockKindRefused;
 }

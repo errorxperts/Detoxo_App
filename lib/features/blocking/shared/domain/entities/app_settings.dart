@@ -1,3 +1,4 @@
+import 'package:detoxo/core/l10n/app_language.dart';
 import 'package:detoxo/features/blocking/plans/domain/entities/sessions.dart';
 import 'package:detoxo/features/blocking/shared/domain/entities/enums.dart';
 import 'package:equatable/equatable.dart';
@@ -27,6 +28,7 @@ class AppSettings extends Equatable {
     this.onboarded = false,
     this.hasSeenFeatureShowcase = false,
     this.themeMode = AppThemeMode.dark,
+    this.language = AppLanguage.system,
     this.blockAdultWebsites = false,
     this.blockWebsitesForBlockedApps = false,
     this.showFeedbackButton = false,
@@ -68,6 +70,7 @@ class AppSettings extends Equatable {
       onboarded: json['onboarded'] as bool? ?? false,
       hasSeenFeatureShowcase: json['hasSeenFeatureShowcase'] as bool? ?? false,
       themeMode: AppThemeMode.fromWire(json['themeMode'] as String?),
+      language: AppLanguage.fromWire(json['language'] as String?),
       blockAdultWebsites: json['blockAdultWebsites'] as bool? ?? false,
       blockWebsitesForBlockedApps:
           json['blockWebsitesForBlockedApps'] as bool? ?? false,
@@ -114,6 +117,10 @@ class AppSettings extends Equatable {
 
   /// Appearance preference (drives the Flutter `ThemeMode` in the UI layer).
   final AppThemeMode themeMode;
+
+  /// The language of every surface. Pushed to native too: the block screen,
+  /// widgets and notifications speak it while the app is closed.
+  final AppLanguage language;
 
   /// Website-blocker toggles, pushed to native via [toJson]/pushSettings. The
   /// variable-length blocklist itself ships separately (pushWebBlocklist); these
@@ -193,6 +200,7 @@ class AppSettings extends Equatable {
     bool? onboarded,
     bool? hasSeenFeatureShowcase,
     AppThemeMode? themeMode,
+    AppLanguage? language,
     bool? blockAdultWebsites,
     bool? blockWebsitesForBlockedApps,
     bool? showFeedbackButton,
@@ -216,6 +224,7 @@ class AppSettings extends Equatable {
       hasSeenFeatureShowcase:
           hasSeenFeatureShowcase ?? this.hasSeenFeatureShowcase,
       themeMode: themeMode ?? this.themeMode,
+      language: language ?? this.language,
       blockAdultWebsites: blockAdultWebsites ?? this.blockAdultWebsites,
       blockWebsitesForBlockedApps:
           blockWebsitesForBlockedApps ?? this.blockWebsitesForBlockedApps,
@@ -241,6 +250,7 @@ class AppSettings extends Equatable {
     'onboarded': onboarded,
     'hasSeenFeatureShowcase': hasSeenFeatureShowcase,
     'themeMode': themeMode.wire,
+    'language': language.wire,
     'blockAdultWebsites': blockAdultWebsites,
     'blockWebsitesForBlockedApps': blockWebsitesForBlockedApps,
     'showFeedbackButton': showFeedbackButton,
@@ -263,6 +273,7 @@ class AppSettings extends Equatable {
     onboarded,
     hasSeenFeatureShowcase,
     themeMode,
+    language,
     blockAdultWebsites,
     blockWebsitesForBlockedApps,
     showFeedbackButton,

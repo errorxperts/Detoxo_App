@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/content_counter/content_counter_bubble/domain/bubble_model.dart';
 import 'package:detoxo/features/content_counter/content_counter_core/domain/entities/counter_style_enums.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,18 +52,23 @@ Map<String, Object?> _fields(int count, int seconds, BubbleVariant v) {
   return {
     'tier': tier,
     'countText': BubbleModel.countText(count),
-    'shortTime': BubbleModel.shortTime(seconds),
+    'shortTime': BubbleModel.shortTime(englishL10n, seconds),
     'clock': BubbleModel.clock(seconds),
     'pct': pct,
     'toNext': BubbleModel.toNext(count),
-    'nextLine': BubbleModel.nextLine(count),
+    'nextLine': BubbleModel.nextLine(englishL10n, count),
     'isDial': BubbleModel.isDial(v),
     'timerWidth': BubbleModel.timerWidth(seconds, v),
-    'collapsedLabel': BubbleModel.collapsedLabel(count, seconds, v),
-    'openLabel': BubbleModel.openLabel(seconds),
+    'collapsedLabel': BubbleModel.collapsedLabel(
+      englishL10n,
+      count,
+      seconds,
+      v,
+    ),
+    'openLabel': BubbleModel.openLabel(englishL10n, seconds),
     'bezelLit': BubbleModel.bezelLit(count),
     'sandTop': BubbleModel.sandTop(pct),
     'sandBottom': BubbleModel.sandBottom(pct),
-    'mascotLine': BubbleModel.mascotLine(tier),
+    'mascotLine': BubbleModel.mascotLine(englishL10n, tier),
   };
 }
