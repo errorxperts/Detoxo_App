@@ -255,9 +255,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo నోటిఫికేషన్ సైలెన్స్';
 
   @override
-  String get deviceAdminLabel => 'Detoxo అన్‌ఇన్‌స్టాల్ రక్షణ';
-
-  @override
   String get deviceAdminDescription =>
       'రక్షణ ఆన్‌లో ఉన్నప్పుడు యాప్‌ను తీసేయకుండా ఆపుతుంది.';
 

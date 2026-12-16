@@ -257,9 +257,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo அறிவிப்பு மியூட்';
 
   @override
-  String get deviceAdminLabel => 'Detoxo அன்இன்ஸ்டால் பாதுகாப்பு';
-
-  @override
   String get deviceAdminDescription =>
       'பாதுகாப்பு ஆனில் இருக்கும்போது ஆப் அகற்றப்படுவதைத் தடுக்கும்.';
 

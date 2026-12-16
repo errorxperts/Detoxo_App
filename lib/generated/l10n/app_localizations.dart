@@ -436,12 +436,6 @@ abstract class AppLocalizations {
   /// **'Detoxo Notification Silence'**
   String get notificationListenerLabel;
 
-  /// No description provided for @deviceAdminLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Detoxo Uninstall Protection'**
-  String get deviceAdminLabel;
-
   /// No description provided for @deviceAdminDescription.
   ///
   /// In en, this message translates to:

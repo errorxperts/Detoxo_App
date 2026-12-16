@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">మీ యాప్స్‌లోని షార్ట్ వీడియోలను (రీల్స్, షార్ట్స్) గుర్తించి, వాటిని బ్లాక్ చేయడానికి Detoxo యాక్సెసిబిలిటీ సర్వీస్‌ను ఉపయోగిస్తుంది. దీని వల్ల మీరు ఫోకస్‌తో ఉండగలరు. డిస్ట్రాక్ట్ చేసే ఫీడ్స్‌ను కనుగొని బ్లాక్ చేయడానికి మాత్రమే ఇది స్క్రీన్‌పై ఉన్న కంటెంట్‌ను చదువుతుంది; మీ స్క్రీన్ కంటెంట్‌ను సేకరించదు, ఎక్కడికీ పంపదు.</string>
     <string name="accessibility_service_summary">రీల్స్, షార్ట్స్, అంతులేని ఫీడ్స్‌ను గుర్తించి బ్లాక్ చేస్తుంది.</string>
     <string name="notification_listener_label">Detoxo నోటిఫికేషన్ సైలెన్స్</string>
-    <string name="device_admin_label">Detoxo అన్‌ఇన్‌స్టాల్ రక్షణ</string>
     <string name="device_admin_description">రక్షణ ఆన్‌లో ఉన్నప్పుడు యాప్‌ను తీసేయకుండా ఆపుతుంది.</string>
     <string name="fgs_channel_name">Detoxo సర్వీస్ స్టేటస్</string>
     <string name="fgs_channel_description">ఫోకస్ రక్షణ ఆన్‌లో ఉంది</string>

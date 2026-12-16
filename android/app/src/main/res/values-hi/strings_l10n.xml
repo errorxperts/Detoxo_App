@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">Detoxo आपके ऐप में छोटे वीडियो (रील, शॉर्ट्स) का पता लगाने और उन्हें ब्लॉक करने के लिए सुलभता सेवा का इस्तेमाल करता है, ताकि आपका फ़ोकस बना रहे। यह स्क्रीन पर दिख रहा कॉन्टेंट सिर्फ़ ध्यान भटकाने वाली फ़ीड को ढूँढने और ब्लॉक करने के लिए पढ़ता है; यह आपकी स्क्रीन का कॉन्टेंट न तो इकट्ठा करता है और न ही कहीं भेजता है।</string>
     <string name="accessibility_service_summary">रील, शॉर्ट्स और कभी खत्म न होने वाली फ़ीड का पता लगाएँ और उन्हें ब्लॉक करें।</string>
     <string name="notification_listener_label">Detoxo नोटिफ़िकेशन म्यूट</string>
-    <string name="device_admin_label">Detoxo अनइंस्टॉल सुरक्षा</string>
     <string name="device_admin_description">जब तक सुरक्षा चालू है, ऐप को हटाए जाने से रोकता है।</string>
     <string name="fgs_channel_name">Detoxo सेवा की स्थिति</string>
     <string name="fgs_channel_description">फ़ोकस सुरक्षा चालू है</string>

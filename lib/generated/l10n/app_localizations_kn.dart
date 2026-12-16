@@ -255,9 +255,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo ನೋಟಿಫಿಕೇಶನ್ ಮ್ಯೂಟ್';
 
   @override
-  String get deviceAdminLabel => 'Detoxo ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ರಕ್ಷಣೆ';
-
-  @override
   String get deviceAdminDescription =>
       'ರಕ್ಷಣೆ ಆನ್ ಇರುವಾಗ ಆ್ಯಪ್ ಅನ್ನು ತೆಗೆದುಹಾಕದಂತೆ ತಡೆಯುತ್ತದೆ.';
 

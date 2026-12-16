@@ -18,6 +18,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
 import com.errorxperts.detoxo.MainActivity
+import com.errorxperts.detoxo.R
 import com.errorxperts.detoxo.accessibility.DetoxoAccessibilityService
 import com.errorxperts.detoxo.admin.DetoxoDeviceAdminReceiver
 import com.errorxperts.detoxo.engine.AccessibilityCheck
@@ -27,6 +28,7 @@ import com.errorxperts.detoxo.engine.ContentCounterStore
 import com.errorxperts.detoxo.engine.DateKeys
 import com.errorxperts.detoxo.engine.NotificationListenerCheck
 import com.errorxperts.detoxo.engine.UsageQuery
+import com.errorxperts.detoxo.l10n.inAppLanguage
 import com.errorxperts.detoxo.notifications.DetoxoNotificationListener
 import com.errorxperts.detoxo.overlay.BlockScreenOverlay
 import com.errorxperts.detoxo.overlay.BlockScreenPayload
@@ -782,7 +784,7 @@ class CommandHandler(
             )
             putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Enable to protect Detoxo from being uninstalled while active.",
+                context.inAppLanguage().getString(R.string.device_admin_description),
             )
         }
         return launch(intent)

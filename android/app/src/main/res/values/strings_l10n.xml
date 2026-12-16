@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">Detoxo uses the Accessibility Service to detect short-form video (reels, shorts) in your apps and block it so you can stay focused. It reads on-screen content only to find and block distracting feeds; it does not collect or transmit your screen content.</string>
     <string name="accessibility_service_summary">Detect and block reels, shorts and infinite feeds.</string>
     <string name="notification_listener_label">Detoxo Notification Silence</string>
-    <string name="device_admin_label">Detoxo Uninstall Protection</string>
     <string name="device_admin_description">Prevents the app from being removed while protection is active.</string>
     <string name="fgs_channel_name">Detoxo Service Status</string>
     <string name="fgs_channel_description">Focus protection active</string>

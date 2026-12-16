@@ -255,9 +255,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo അറിയിപ്പ് മ്യൂട്ട്';
 
   @override
-  String get deviceAdminLabel => 'Detoxo അൺഇൻസ്റ്റാൾ സംരക്ഷണം';
-
-  @override
   String get deviceAdminDescription =>
       'സംരക്ഷണം ഓണായിരിക്കുമ്പോൾ ആപ്പ് നീക്കം ചെയ്യുന്നത് തടയുന്നു.';
 

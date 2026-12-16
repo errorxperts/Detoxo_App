@@ -66,7 +66,8 @@ A rule created from a preset keeps the name it was created with: it is the user'
   channels and redraws the bubble and the widgets; `WidgetPayload.visibleKey` includes the language.
 
 **Drawn by Android, so always in the phone's language:** Detoxo's entry in the Accessibility settings,
-the device-admin page, and the names in the widget picker. On Android 14 and older the picker's
+the frame of the device-admin page (its explanation is ours, in the app's language), and the names in
+the widget picker. On Android 14 and older the picker's
 pictures are bundled PNGs with English words; from Android 15 they are rendered live, in the app's
 language.
 

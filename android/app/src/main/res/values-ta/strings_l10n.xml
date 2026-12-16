@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">உங்கள் ஆப்ஸில் வரும் ஷார்ட் வீடியோக்களை (ரீல்ஸ், ஷார்ட்ஸ்) கண்டறிந்து பிளாக் செய்ய Detoxo அணுகல்தன்மை சேவையைப் பயன்படுத்துகிறது; இதனால் நீங்கள் கவனம் சிதறாமல் இருக்கலாம். கவனத்தைச் சிதறடிக்கும் ஃபீடுகளைக் கண்டறிந்து பிளாக் செய்ய மட்டுமே இது திரையில் உள்ளவற்றைப் படிக்கிறது; உங்கள் திரையில் உள்ளவற்றை இது சேகரிப்பதோ அனுப்புவதோ இல்லை.</string>
     <string name="accessibility_service_summary">ரீல்ஸ், ஷார்ட்ஸ், முடிவில்லா ஃபீடுகளைக் கண்டறிந்து பிளாக் செய்யும்.</string>
     <string name="notification_listener_label">Detoxo அறிவிப்பு மியூட்</string>
-    <string name="device_admin_label">Detoxo அன்இன்ஸ்டால் பாதுகாப்பு</string>
     <string name="device_admin_description">பாதுகாப்பு ஆனில் இருக்கும்போது ஆப் அகற்றப்படுவதைத் தடுக்கும்.</string>
     <string name="fgs_channel_name">Detoxo சேவை நிலை</string>
     <string name="fgs_channel_description">கவனப் பாதுகாப்பு செயலில் உள்ளது</string>

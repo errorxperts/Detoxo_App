@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">तुमच्या ॲप्समधील शॉर्ट व्हिडिओ (रील, शॉर्ट्स) ओळखून ते ब्लॉक करण्यासाठी Detoxo अ‍ॅक्सेसिबिलिटी सेवा वापरते, म्हणजे तुम्हाला लक्ष केंद्रित ठेवता येते. ते स्क्रीनवरील कंटेंट फक्त लक्ष विचलित करणारी फीड शोधण्यासाठी आणि ब्लॉक करण्यासाठी वाचते; ते तुमच्या स्क्रीनवरील कंटेंट गोळा करत नाही किंवा पाठवत नाही.</string>
     <string name="accessibility_service_summary">रील, शॉर्ट्स आणि न संपणारी फीड ओळखा आणि ब्लॉक करा.</string>
     <string name="notification_listener_label">Detoxo नोटिफिकेशन म्यूट</string>
-    <string name="device_admin_label">Detoxo अनइंस्टॉल संरक्षण</string>
     <string name="device_admin_description">संरक्षण सुरू असताना हे ॲप काढून टाकता येत नाही.</string>
     <string name="fgs_channel_name">Detoxo सेवेची स्थिती</string>
     <string name="fgs_channel_description">फोकस संरक्षण सुरू आहे</string>

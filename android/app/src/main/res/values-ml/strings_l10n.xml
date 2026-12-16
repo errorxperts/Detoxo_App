@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">നിങ്ങളുടെ ആപ്പുകളിലെ ഷോർട്ട് വീഡിയോകൾ (റീലുകൾ, ഷോർട്സ്) കണ്ടെത്തി ബ്ലോക്ക് ചെയ്യാനും അതുവഴി നിങ്ങളുടെ ശ്രദ്ധ നിലനിർത്താനുമാണ് Detoxo ഉപയോഗസഹായി സേവനം ഉപയോഗിക്കുന്നത്. ശ്രദ്ധ തെറ്റിക്കുന്ന ഫീഡുകൾ കണ്ടെത്തി ബ്ലോക്ക് ചെയ്യാൻ മാത്രമേ ഇത് സ്ക്രീനിലെ ഉള്ളടക്കം വായിക്കൂ; നിങ്ങളുടെ സ്ക്രീനിലെ ഉള്ളടക്കം ശേഖരിക്കുകയോ അയയ്ക്കുകയോ ചെയ്യുന്നില്ല.</string>
     <string name="accessibility_service_summary">റീലുകളും ഷോർട്സും അവസാനമില്ലാത്ത ഫീഡുകളും കണ്ടെത്തി ബ്ലോക്ക് ചെയ്യുന്നു.</string>
     <string name="notification_listener_label">Detoxo അറിയിപ്പ് മ്യൂട്ട്</string>
-    <string name="device_admin_label">Detoxo അൺഇൻസ്റ്റാൾ സംരക്ഷണം</string>
     <string name="device_admin_description">സംരക്ഷണം ഓണായിരിക്കുമ്പോൾ ആപ്പ് നീക്കം ചെയ്യുന്നത് തടയുന്നു.</string>
     <string name="fgs_channel_name">Detoxo സേവന നില</string>
     <string name="fgs_channel_description">ഫോക്കസ് സംരക്ഷണം ഓണാണ്</string>

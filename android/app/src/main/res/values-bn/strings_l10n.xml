@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">আপনার অ্যাপগুলোতে ছোট ভিডিও (রিল, শর্টস) শনাক্ত করে ব্লক করার জন্য Detoxo অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে, যাতে আপনি মনোযোগ ধরে রাখতে পারেন। এটি স্ক্রিনের কনটেন্ট পড়ে শুধু মনোযোগ নষ্ট করা ফিড খুঁজে ব্লক করার জন্য; এটি আপনার স্ক্রিনের কনটেন্ট সংগ্রহ করে না বা কোথাও পাঠায় না।</string>
     <string name="accessibility_service_summary">রিল, শর্টস ও অন্তহীন ফিড শনাক্ত করে ব্লক করে।</string>
     <string name="notification_listener_label">Detoxo নোটিফিকেশন মিউট</string>
-    <string name="device_admin_label">Detoxo আনইনস্টল সুরক্ষা</string>
     <string name="device_admin_description">সুরক্ষা চালু থাকলে অ্যাপটি সরিয়ে ফেলা আটকায়।</string>
     <string name="fgs_channel_name">Detoxo পরিষেবার স্ট্যাটাস</string>
     <string name="fgs_channel_description">মনোযোগের সুরক্ষা চালু আছে</string>

@@ -255,9 +255,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo નોટિફિકેશન મ્યૂટ';
 
   @override
-  String get deviceAdminLabel => 'Detoxo અનઇન્સ્ટૉલ સામે સુરક્ષા';
-
-  @override
   String get deviceAdminDescription =>
       'સુરક્ષા ચાલુ હોય ત્યાં સુધી ઍપને દૂર થતી અટકાવે છે.';
 

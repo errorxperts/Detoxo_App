@@ -215,6 +215,29 @@ void main() {
     expect(found, isEmpty, reason: 'move these to lib/l10n/app_en.arb');
   });
 
+  test('no user-visible English is written in the native code', () {
+    final developer = RegExp(
+      r'/\*[\s\S]*?\*/|//.*$|\b(?:Log\.\w+|result\.error)\([\s\S]*?\)$|'
+      r'@\w+\(.*\)$|\b(?:require|error)\(.*$|\bthrow .*$',
+      multiLine: true,
+    );
+    final found = [
+      for (final f in Directory(
+        'android/app/src/main/kotlin',
+      ).listSync(recursive: true).whereType<File>())
+        for (final m in RegExp(
+          r'"(?:[^"\\\n]|\\.)*"',
+        ).allMatches(f.readAsStringSync().replaceAll(developer, '')))
+          if (m[0]!.contains(RegExp('[A-Za-z]{2,} [A-Za-z]{2,}')))
+            '${f.path}: ${m[0]}',
+    ];
+    expect(
+      found,
+      isEmpty,
+      reason: 'give these an "x-android" key in app_en.arb',
+    );
+  });
+
   group('the language setting', () {
     test('is stored, and an unknown one follows the phone', () {
       final hindi = const AppSettings().copyWith(language: AppLanguage.hindi);

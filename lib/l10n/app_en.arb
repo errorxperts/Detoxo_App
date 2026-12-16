@@ -394,10 +394,6 @@
     "description": "Detoxo's name in Android's Notification access list.",
     "x-android": true
   },
-  "deviceAdminLabel": "Detoxo Uninstall Protection",
-  "@deviceAdminLabel": {
-    "x-android": true
-  },
   "deviceAdminDescription": "Prevents the app from being removed while protection is active.",
   "@deviceAdminDescription": {
     "x-android": true

@@ -255,9 +255,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationListenerLabel => 'Detoxo Notification Silence';
 
   @override
-  String get deviceAdminLabel => 'Detoxo Uninstall Protection';
-
-  @override
   String get deviceAdminDescription =>
       'Prevents the app from being removed while protection is active.';
 

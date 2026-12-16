@@ -76,7 +76,6 @@
     <string name="accessibility_service_description">ನೀವು ಗಮನ ಕಳೆದುಕೊಳ್ಳದೆ ಇರಲು, ನಿಮ್ಮ ಆ್ಯಪ್‌ಗಳಲ್ಲಿನ ಚಿಕ್ಕ ವೀಡಿಯೊಗಳನ್ನು (ರೀಲ್ಸ್, ಶಾರ್ಟ್ಸ್) ಪತ್ತೆಹಚ್ಚಿ ಬ್ಲಾಕ್ ಮಾಡಲು Detoxo ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ಸೇವೆಯನ್ನು ಬಳಸುತ್ತದೆ. ಗಮನ ಕೆಡಿಸುವ ಫೀಡ್‌ಗಳನ್ನು ಹುಡುಕಿ ಬ್ಲಾಕ್ ಮಾಡಲು ಮಾತ್ರ ಅದು ಸ್ಕ್ರೀನ್ ಮೇಲಿನ ವಿಷಯವನ್ನು ಓದುತ್ತದೆ; ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ಮೇಲಿನ ವಿಷಯವನ್ನು ಅದು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
     <string name="accessibility_service_summary">ರೀಲ್ಸ್, ಶಾರ್ಟ್ಸ್ ಮತ್ತು ಕೊನೆಯಿಲ್ಲದ ಫೀಡ್‌ಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಿ ಬ್ಲಾಕ್ ಮಾಡುತ್ತದೆ.</string>
     <string name="notification_listener_label">Detoxo ನೋಟಿಫಿಕೇಶನ್ ಮ್ಯೂಟ್</string>
-    <string name="device_admin_label">Detoxo ಅನ್‌ಇನ್‌ಸ್ಟಾಲ್ ರಕ್ಷಣೆ</string>
     <string name="device_admin_description">ರಕ್ಷಣೆ ಆನ್ ಇರುವಾಗ ಆ್ಯಪ್ ಅನ್ನು ತೆಗೆದುಹಾಕದಂತೆ ತಡೆಯುತ್ತದೆ.</string>
     <string name="fgs_channel_name">Detoxo ಸೇವೆಯ ಸ್ಥಿತಿ</string>
     <string name="fgs_channel_description">ಗಮನದ ರಕ್ಷಣೆ ಆನ್ ಆಗಿದೆ</string>
