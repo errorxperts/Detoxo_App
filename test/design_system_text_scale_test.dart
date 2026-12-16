@@ -35,7 +35,7 @@ Future<void> _pumpLarge(WidgetTester tester, Widget child) async {
 void main() {
   group('2.0x text on a 360 dp screen', () {
     testWidgets(
-      'a three-label GlassSegmented ellipsizes instead of overflowing',
+      'a three-label GlassSegmented shrinks instead of overflowing',
       (tester) async {
         // The widget screen's size and theme pickers, which overflowed by 21 and
         // 16 px — plus an icon, which must survive the squeeze.
@@ -73,7 +73,7 @@ void main() {
     );
 
     testWidgets(
-      'a long PrimaryButton label ellipsizes instead of overflowing',
+      'a long PrimaryButton label shrinks instead of overflowing',
       (tester) async {
         await _pumpLarge(
           tester,

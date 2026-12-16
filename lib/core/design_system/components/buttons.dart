@@ -103,8 +103,8 @@ class _Press extends StatelessWidget {
 }
 
 /// A label with an optional leading icon on one line. At 2.0x text a long
-/// label ("Add to home screen") is wider than its button: it ellipsizes and
-/// the icon stays.
+/// label ("Add to home screen") is wider than its button: it shrinks to fit,
+/// so no word is lost, and the icon stays.
 class _Label extends StatelessWidget {
   const _Label({required this.label, required this.style, this.leading});
 
@@ -124,11 +124,9 @@ class _Label extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
       ],
       Flexible(
-        child: Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: style,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(label, maxLines: 1, style: style),
         ),
       ),
     ],

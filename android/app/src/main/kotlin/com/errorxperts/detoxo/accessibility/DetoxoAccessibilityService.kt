@@ -501,7 +501,8 @@ class DetoxoAccessibilityService : AccessibilityService() {
      * and the caller redraws the widgets ([ReelWidgetSync]).
      */
     fun onLanguageChanged() {
-        startAsForeground() // also renames the notification channel
+        startAsForeground() // also renames its notification channel
+        WatchdogJobService.onLanguageChanged(this)
         contentCounter.onStyleChanged()
     }
 

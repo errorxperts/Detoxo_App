@@ -13,6 +13,7 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import com.errorxperts.detoxo.R
 import com.errorxperts.detoxo.accessibility.DetoxoAccessibilityService
@@ -198,6 +199,21 @@ class WatchdogJobService : JobService() {
             }
         }
 
+        /** Re-words the alerts channel once it exists; Android keeps the user's own settings for it. */
+        fun onLanguageChanged(context: Context) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+            val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            if (nm.getNotificationChannel(CHANNEL_ID) == null) return
+            nm.createNotificationChannel(channel(context.inAppLanguage()))
+        }
+
+        @RequiresApi(Build.VERSION_CODES.O)
+        private fun channel(words: Context) = NotificationChannel(
+            CHANNEL_ID,
+            words.getString(R.string.watchdog_channel_name),
+            NotificationManager.IMPORTANCE_DEFAULT,
+        ).apply { description = words.getString(R.string.watchdog_channel_description) }
+
         /** Returns true only when the notification was actually handed to the shade. */
         private fun notifyProtectionStopped(context: Context): Boolean {
             try {
@@ -206,16 +222,7 @@ class WatchdogJobService : JobService() {
                 if (!nm.areNotificationsEnabled()) return false
                 val words = context.inAppLanguage()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    nm.createNotificationChannel(
-                        NotificationChannel(
-                            CHANNEL_ID,
-                            words.getString(R.string.watchdog_channel_name),
-                            NotificationManager.IMPORTANCE_DEFAULT,
-                        ).apply {
-                            description =
-                                words.getString(R.string.watchdog_channel_description)
-                        },
-                    )
+                    nm.createNotificationChannel(channel(words))
                     // A user-blocked channel drops the notification as
                     // silently as a missing permission.
                     val ch = nm.getNotificationChannel(CHANNEL_ID)

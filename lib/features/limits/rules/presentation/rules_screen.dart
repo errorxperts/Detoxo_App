@@ -296,14 +296,12 @@ class _UsageAccessHint extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.sm),
-      child: Row(
+      // The button drops under the notice when both do not fit one line.
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Expanded(
-            child: Pill(
-              label: context.l10n.ruleUsageNeeded,
-              tone: AppTone.warning,
-            ),
-          ),
+          Pill(label: context.l10n.ruleUsageNeeded, tone: AppTone.warning),
           SecondaryButton(
             label: context.l10n.commonGrant,
             // The one entry point: disclosure, the restricted-settings

@@ -118,8 +118,8 @@ language.
 - Indic text runs longer than English. Labels marked "Little space" in the template need the
   shortest natural word.
 - Shared components give way instead of cutting: row subtitles and `ConfirmSheet` texts have no line
-  cap, `Pill` takes a second line, and page titles, mode labels, carousel labels and the permission
-  pill shrink to fit. Do not add `maxLines: 1` with an ellipsis to translated text.
+  cap, `Pill` and `AppChip` take a second line, and page titles, buttons, segments, tabs, mode and
+  carousel labels shrink to fit. Do not add `maxLines: 1` with an ellipsis to translated text.
 - Names of Android screens and switches (Accessibility, Display over other apps, Usage access…) are
   the ones Android 14 shows in that language, so people can find them. Other versions and phone
   makers may word some differently.

@@ -1583,7 +1583,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get showcaseAppBlocker =>
-      'Detoxo કઈ ઍપ પર નજર રાખે તે તમે જ નક્કી કરો. બ્લૉક કરેલી ઍપ મેનેજ કરવા ગમે ત્યારે ટૅપ કરો.';
+      'Detoxo કઈ ઍપ બ્લૉક કરે તે તમે જ નક્કી કરો. બ્લૉક કરેલી ઍપ મેનેજ કરવા ગમે ત્યારે ટૅપ કરો.';
 
   @override
   String get showcaseWebBlocker =>
@@ -2139,7 +2139,7 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get onbNothingBody =>
-      'Detoxo જેના પર નજર રાખે છે એવી કોઈ ઍપ ઇન્સ્ટૉલ કરેલી નથી. ઇન્સ્ટૉલ કરશો એટલે અહીં દેખાશે — અથવા પછીથી બ્લૉકલિસ્ટમાંથી ફીડ ઉમેરો.';
+      'Detoxo જેની ફીડ બ્લૉક કરે છે એમાંથી કોઈ ઍપ ઇન્સ્ટૉલ કરેલી નથી. ઇન્સ્ટૉલ કરશો એટલે અહીં દેખાશે — અથવા પછીથી બ્લૉકલિસ્ટમાંથી ફીડ ઉમેરો.';
 
   @override
   String get onbAppsFailedTitle => 'તમારી ઍપનું લિસ્ટ વાંચી શકાયું નહીં';

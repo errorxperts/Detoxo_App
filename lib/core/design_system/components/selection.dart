@@ -221,8 +221,8 @@ class _SegmentLabel extends StatelessWidget {
               Icon(segment.icon, size: 18, color: color),
               const SizedBox(width: AppSpacing.xs),
             ],
-            // Flexible, so the ellipsis below can engage: at 2.0x text a
-            // 360 dp screen's third of the track is narrower than "Medium".
+            // Flexible, so the label can shrink: at 2.0x text a 360 dp
+            // screen's third of the track is narrower than "Medium".
             Flexible(
               child: Padding(
                 // Breathing room so a label never touches the chip's rim
@@ -231,11 +231,13 @@ class _SegmentLabel extends StatelessWidget {
                 padding: EdgeInsets.symmetric(
                   horizontal: AppSpacing.xs + (on ? 0 : _checkRoom / 2),
                 ),
-                child: Text(
-                  segment.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: style.copyWith(color: color),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    segment.label,
+                    maxLines: 1,
+                    style: style.copyWith(color: color),
+                  ),
                 ),
               ),
             ),
@@ -321,7 +323,13 @@ class AppChip extends StatelessWidget {
                   Icon(icon, size: 16, color: ink),
                   const SizedBox(width: AppSpacing.xxs),
                 ],
-                Text(label, style: AppTypography.label.copyWith(color: ink)),
+                // Wraps in a chip as wide as its parent (large text).
+                Flexible(
+                  child: Text(
+                    label,
+                    style: AppTypography.label.copyWith(color: ink),
+                  ),
+                ),
               ],
             ),
           );

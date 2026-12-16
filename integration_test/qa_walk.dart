@@ -11,7 +11,7 @@
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:detoxo/main.dart' as app;
-import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Fixed-frame settle — the repo-wide substitute for `pumpAndSettle`.
@@ -23,6 +23,12 @@ Future<void> settle(WidgetTester tester, {int frames = 6}) async {
     await tester.pump(const Duration(milliseconds: 120));
   }
 }
+
+/// The texts on screen that lose words to a line cap.
+Set<String> cutTexts(WidgetTester tester) => {
+  for (final p in tester.allRenderObjects.whereType<RenderParagraph>())
+    if (p.attached && p.hasSize && p.didExceedMaxLines) p.text.toPlainText(),
+};
 
 /// Pumps real frames until [finder] matches or [timeout] elapses.
 Future<bool> waitFor(

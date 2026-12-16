@@ -165,12 +165,14 @@ class _Tab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 2),
-          Text(
-            item.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.tab.copyWith(
-              color: Color.lerp(t.ink2, labelColor, v),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              item.label,
+              maxLines: 1,
+              style: AppTypography.tab.copyWith(
+                color: Color.lerp(t.ink2, labelColor, v),
+              ),
             ),
           ),
         ],

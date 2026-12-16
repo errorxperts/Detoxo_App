@@ -677,11 +677,13 @@ class _SessionSheetState extends State<_SessionSheet> {
                       const SizedBox(width: AppSpacing.xs),
                     ],
                     Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.button.copyWith(color: ink),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          style: AppTypography.button.copyWith(color: ink),
+                        ),
                       ),
                     ),
                   ],

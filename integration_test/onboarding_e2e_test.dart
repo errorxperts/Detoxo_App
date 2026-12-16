@@ -1,6 +1,7 @@
-// Real-boot walk of every onboarding step, with a screenshot at each. Runs on
-// an attached Android device that is NOT yet onboarded — a fresh install, or
-// after `bash tool/qa.sh -d <serial> --reset prep`:
+// Real-boot walk of every onboarding step, with a screenshot at each in every
+// language (a text cut in a translation prints as QA_CUT). Runs on an attached
+// Android device that is NOT yet onboarded — a fresh install, or after
+// `bash tool/qa.sh -d <serial> --reset prep`:
 //
 //   E2E_TEST=integration_test/onboarding_e2e_test.dart \
 //     SHOTS=build/qa/shots-onboarding bash tool/qa.sh -d <serial> e2e
@@ -8,9 +9,11 @@
 // ONE `testWidgets` only, never `pumpAndSettle` — see app_e2e_test.dart. The
 // walk ends on the permissions hand-off and grants nothing.
 import 'package:detoxo/core/di/injector.dart';
+import 'package:detoxo/core/l10n/l10n.dart';
 import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/onboarding/presentation/widgets/screen_time_dial.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -22,12 +25,35 @@ import 'qa_walk.dart';
 /// the framebuffer is grabbed.
 Future<void> landed(WidgetTester tester) => settle(tester, frames: 12);
 
-/// Taps Next and waits for the next step's marker to render.
-Future<void> next(WidgetTester tester, String marker) async {
+/// [step] in English, then in every other language, back in English at the end.
+Future<void> stepInEach(WidgetTester tester, String name) async {
+  await step(tester, name);
+  final english = cutTexts(tester).length;
+  final settings = BlocProvider.of<SettingsCubit>(
+    tester.element(find.byType(Scaffold).first),
+  );
+  for (final language in AppLanguage.shipped.skip(1)) {
+    await settings.setLanguage(language);
+    await landed(tester);
+    await step(tester, '$name-${language.wire}');
+    final cut = cutTexts(tester);
+    if (cut.length > english) {
+      debugPrint('QA_CUT:$name-${language.wire}: ${cut.join(' | ')}');
+    }
+  }
+  await settings.setLanguage(AppLanguage.english);
+  await landed(tester);
+}
+
+/// Taps Next and waits for the next step's marker ([or] its other title).
+Future<void> next(WidgetTester tester, String marker, {String? or}) async {
   await tester.tap(find.text('Next'));
   expect(
-    await waitFor(tester, find.text(marker)),
-    isTrue,
+    await waitForAny(tester, [
+      find.text(marker),
+      if (or != null) find.text(or),
+    ]),
+    isNot(-1),
     reason: 'Next did not reach "$marker"',
   );
   await landed(tester);
@@ -53,7 +79,7 @@ void main() {
           '(bash tool/qa.sh -d <serial> --reset prep)',
     );
     await landed(tester);
-    await step(tester, 'onb-language');
+    await stepInEach(tester, 'onb-language');
 
     // A tap switches the whole app at once, this screen included.
     await tester.tap(find.text('हिन्दी'));
@@ -64,10 +90,10 @@ void main() {
     await landed(tester);
 
     await next(tester, 'Take your time back');
-    await step(tester, 'onb-welcome');
+    await stepInEach(tester, 'onb-welcome');
 
     await next(tester, 'A few quick things');
-    await step(tester, 'onb-survey');
+    await stepInEach(tester, 'onb-survey');
     // One card at a time: Continue leaves the name, and each pick moves on by
     // itself after a beat.
     await tester.enterText(find.byType(TextField), 'Sam');
@@ -79,15 +105,20 @@ void main() {
     await tester.tap(find.text('Sleep'));
     await landed(tester);
     expect(find.text('You’re all set, Sam'), findsOneWidget);
-    await step(tester, 'onb-survey-answered');
+    await stepInEach(tester, 'onb-survey-answered');
 
-    await next(tester, 'What should Detoxo guard?');
-    await step(tester, 'onb-selection');
+    // The second on a device without one app Detoxo knows (an emulator).
+    await next(
+      tester,
+      'What should Detoxo guard?',
+      or: 'Nothing to protect yet',
+    );
+    await stepInEach(tester, 'onb-selection');
 
     // SectionHeader uppercases: the marker is the rendered string.
     await next(tester, 'DAILY CEILING');
     expect(find.text('Here’s the deal, Sam'), findsOneWidget);
-    await step(tester, 'onb-commitment');
+    await stepInEach(tester, 'onb-commitment');
     // A tap at 12 o'clock on the dial's 270° arc lands mid-range, away from
     // the 1 h 30 m default.
     final dial = find.byType(ScreenTimeDial);
@@ -107,7 +138,7 @@ void main() {
       reason: 'Get started did not hand off to permissions',
     );
     await landed(tester);
-    await step(tester, 'onb-handoff');
+    await stepInEach(tester, 'onb-handoff');
 
     // A new install starts with the wall's "opened N times today" line off;
     // the debounced push has long landed after the settles above.

@@ -1,4 +1,5 @@
-// Real-boot walk of every screen in every language, with a screenshot of each:
+// Real-boot walk of every screen in every language, with a screenshot of each
+// (onboarding has its own: onboarding_e2e_test.dart):
 //
 //   E2E_TEST=integration_test/l10n_e2e_test.dart \
 //     SHOTS=build/qa/shots-l10n bash tool/qa.sh -d <serial> e2e
@@ -18,7 +19,6 @@ import 'package:detoxo/features/blocking/blocking.dart';
 import 'package:detoxo/features/blocking/plans/presentation/widgets/session_dialogs.dart';
 import 'package:detoxo/features/limits/limits.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -95,16 +95,7 @@ void main() {
       debugPrint('QA_SHOT:$where');
       await settle(tester, frames: 10);
 
-      final cut = <String>{};
-      void collect() {
-        for (final p in tester.allRenderObjects.whereType<RenderParagraph>()) {
-          if (p.attached && p.hasSize && p.didExceedMaxLines) {
-            cut.add(p.text.toPlainText());
-          }
-        }
-      }
-
-      collect();
+      final cut = cutTexts(tester);
       final lists = find.byType(Scrollable).hitTestable();
       for (var i = 0; i < lists.evaluate().length && i < 6; i++) {
         final position = tester.state<ScrollableState>(lists.at(i)).position;
@@ -118,7 +109,7 @@ void main() {
             ),
           );
           await settle(tester, frames: 3);
-          collect();
+          cut.addAll(cutTexts(tester));
           if (page < 4) {
             page++;
             debugPrint('QA_SHOT:$where-$page');
